@@ -68,6 +68,7 @@ final class PosterBoardViewController: UIViewController {
         styleRow.onChoose = { [weak self] index in self?.restyle(PosterTitleStyle.allCases[index]) }
         shoot.onEvent = { [weak self] event in self?.handle(event) }
         Task { await self.loadSavedPanels() }
+        describeSavedPoster()
         refreshControls()
         rerender(animated: false)
     }
@@ -230,6 +231,19 @@ final class PosterBoardViewController: UIViewController {
         retryButton.isHidden = !retry
         UIAccessibility.post(notification: .announcement, argument: text)
         refreshControls()
+    }
+
+    /// A poster opened from Your posters says whether it is finished, or offers to paint what is still missing.
+    private func describeSavedPoster() {
+        guard pendingSlots.isEmpty, statusLabel.text?.isEmpty ?? true else { return }
+        let missing = project.missingSlots.count
+        if missing == 0 {
+            statusLabel.text = String(localized: "Your poster is ready. Tap a panel to reshoot it.")
+        } else {
+            statusLabel.text = String(localized: "This layout has \(missing) more panels to paint · \(EditPrice.label(edits: missing))")
+            retryButton.title = String(localized: "Paint \(missing) More")
+            retryButton.isHidden = false
+        }
     }
 
     private func start(_ slots: [Int]) {
