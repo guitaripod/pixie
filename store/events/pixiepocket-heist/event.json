@@ -1,0 +1,136 @@
+{
+  "referenceName": "Heist Poster launch — Dec 2026",
+  "badge": "MAJOR_UPDATE",
+  "purpose": "ATTRACT_NEW_USERS",
+  "priority": "HIGH",
+  "primaryLocale": "en-US",
+  "deepLink": "pixie://poster",
+  "purchaseRequirement": "NO_COST_ASSOCIATED",
+  "schedule": {
+    "publishStart": "2026-11-28T09:00:00Z",
+    "eventStart": "2026-11-29T00:00:00Z",
+    "eventEnd": "2026-12-29T23:00:00Z"
+  },
+  "localizations": {
+    "en-US": {
+      "name": "Star in Your Own Heist",
+      "shortDescription": "Paint a crime-caper poster of you and a friend",
+      "longDescription": "Pick scenes like a sunset getaway or the vault, and Pixie paints a poster where every panel keeps your face."
+    },
+    "en-GB": {
+      "name": "Star in Your Own Heist",
+      "shortDescription": "Paint a crime-caper poster of you and a friend",
+      "longDescription": "Pick scenes like a sunset getaway or the vault, and Pixie paints a poster where every panel keeps your face."
+    },
+    "en-AU": {
+      "name": "Star in Your Own Heist",
+      "shortDescription": "Paint a crime-caper poster of you and a friend",
+      "longDescription": "Pick scenes like a sunset getaway or the vault, and Pixie paints a poster where every panel keeps your face."
+    },
+    "ar-SA": {
+      "name": "كن نجم سطوك الخاص",
+      "shortDescription": "ارسم ملصق سطو لك ولصديقك",
+      "longDescription": "اختر مشاهد مثل هروب الغروب أو الخزنة، وسيرسم Pixie ملصقاً تحتفظ فيه كل لوحة بملامحك."
+    },
+    "da": {
+      "name": "Vær stjerne i dit eget røveri",
+      "shortDescription": "Mal en kriminalplakat af dig og en ven",
+      "longDescription": "Vælg scener som en flugt ved solnedgang eller hvælvet, så maler Pixie en plakat, hvor hvert billede beholder dit ansigt."
+    },
+    "de-DE": {
+      "name": "Star in deinem Raubzug",
+      "shortDescription": "Male ein Krimi-Poster von dir und einem Freund",
+      "longDescription": "Wähle Szenen wie Sonnenuntergang-Flucht oder den Tresor: Pixie malt ein Poster, auf dem jedes Bild dein Gesicht behält."
+    },
+    "es-ES": {
+      "name": "Protagoniza tu propio atraco",
+      "shortDescription": "Pinta un póster de atraco contigo y un amigo",
+      "longDescription": "Elige escenas como una huida al atardecer o la bóveda, y Pixie pinta un póster en el que cada viñeta conserva tu cara."
+    },
+    "es-MX": {
+      "name": "Protagoniza tu propio atraco",
+      "shortDescription": "Pinta un póster de atraco contigo y un amigo",
+      "longDescription": "Elige escenas como una huida al atardecer o la bóveda, y Pixie pinta un póster donde cada cuadro conserva tu cara."
+    },
+    "fi": {
+      "name": "Tähti omassa rosvoretkessäsi",
+      "shortDescription": "Maalaa rikoskomediajuliste itsestäsi ja ystävästä",
+      "longDescription": "Valitse auringonlaskun pakomatka tai holvi: Pixie maalaa julisteen, jossa jokainen ruutu säilyttää kasvosi."
+    },
+    "fr-FR": {
+      "name": "Vous êtes la star du braquage",
+      "shortDescription": "Peignez une affiche de braquage avec un ami",
+      "longDescription": "Choisissez une cavale au soleil couchant ou la chambre forte : Pixie peint une affiche où chaque case garde vos traits."
+    },
+    "id": {
+      "name": "Jadi Bintang Perampokanmu",
+      "shortDescription": "Lukis poster perampokan Anda dan seorang teman",
+      "longDescription": "Pilih adegan seperti pelarian matahari terbenam atau brankas, Pixie melukis poster dengan wajah Anda di setiap panel."
+    },
+    "it": {
+      "name": "Protagonista della tua rapina",
+      "shortDescription": "Dipingi un poster della rapina con un amico",
+      "longDescription": "Scegli scene come una fuga al tramonto o il caveau: Pixie dipinge un poster in cui ogni riquadro mantiene il tuo volto."
+    },
+    "ja": {
+      "name": "あなたが主役のハイスト",
+      "shortDescription": "友だちとクライム風のポスターを描こう",
+      "longDescription": "サンセットの逃走や金庫などのシーンを選ぶと、Pixieがすべてのコマで顔を保ったポスターを描きます。"
+    },
+    "ko": {
+      "name": "강도극의 주인공이 되세요",
+      "shortDescription": "친구와 함께하는 범죄 활극 포스터를 그려 보세요",
+      "longDescription": "선셋 도주나 금고 같은 장면을 고르면 Pixie가 모든 컷에 얼굴이 남은 포스터를 그려 드립니다."
+    },
+    "no": {
+      "name": "Vær stjerne i ditt eget ran",
+      "shortDescription": "Mal en kriminalplakat av deg og en venn",
+      "longDescription": "Velg scener som en solnedgangsrømning eller hvelvet, så maler Pixie en plakat der hvert bilde beholder ansiktet ditt."
+    },
+    "pl": {
+      "name": "Główna rola w twoim napadzie",
+      "shortDescription": "Namaluj plakat z napadem z sobą i kumplem",
+      "longDescription": "Wybierz zachód słońca w ucieczce lub skarbiec, a Pixie namaluje plakat, w którym każdy kadr zachowuje twoją twarz."
+    },
+    "pt-BR": {
+      "name": "Seja a estrela do seu assalto",
+      "shortDescription": "Pinte um pôster de assalto com um amigo",
+      "longDescription": "Escolha cenas como uma fuga no pôr do sol ou o cofre, e o Pixie pinta um pôster em que cada quadro mantém o seu rosto."
+    },
+    "ru": {
+      "name": "Станьте героем ограбления",
+      "shortDescription": "Нарисуйте постер ограбления с другом",
+      "longDescription": "Выбирайте закат во время побега или хранилище: Pixie нарисует постер, где в каждом кадре сохраняется ваше лицо."
+    },
+    "sv": {
+      "name": "Var stjärna i ditt eget rån",
+      "shortDescription": "Måla en brottsaffisch av dig och en vän",
+      "longDescription": "Välj scener som en solnedgångsflykt eller valvet, så målar Pixie en affisch där varje ruta behåller ditt ansikte."
+    },
+    "th": {
+      "name": "เป็นดาวเด่นในการปล้นของคุณ",
+      "shortDescription": "วาดโปสเตอร์ปล้นของคุณกับเพื่อน",
+      "longDescription": "เลือกฉาก เช่น หนีตอนพระอาทิตย์ตกหรือห้องนิรภัย แล้ว Pixie จะวาดโปสเตอร์ที่ทุกช่องยังคงมีใบหน้าของคุณ"
+    },
+    "tr": {
+      "name": "Kendi soygununda yıldız ol",
+      "shortDescription": "Sen ve bir arkadaşın için soygun posteri çizin",
+      "longDescription": "Gün batımı kaçışı ya da kasa gibi sahneler seçin; Pixie her karesinde yüzünüzü koruyan bir poster çizsin."
+    },
+    "vi": {
+      "name": "Ngôi sao của vụ cướp",
+      "shortDescription": "Vẽ poster cướp cùng bạn bè",
+      "longDescription": "Chọn cảnh như trốn chạy lúc hoàng hôn hay hầm két, Pixie sẽ vẽ poster mà mỗi khung đều giữ khuôn mặt bạn."
+    },
+    "zh-Hans": {
+      "name": "做你自己的大劫案主角",
+      "shortDescription": "与好友一起绘制你们的劫案海报",
+      "longDescription": "选择日落逃亡、霓虹之夜或金库等场景，Pixie 会绘制每个画格都保留你面孔的海报。"
+    },
+    "zh-Hant": {
+      "name": "成為你的大劫案主角",
+      "shortDescription": "與好友一起繪製你們的劫案海報",
+      "longDescription": "選擇日落逃亡、霓虹之夜或金庫等場景，Pixie 會繪製每個畫格都保留你臉孔的海報。"
+    }
+  }
+}

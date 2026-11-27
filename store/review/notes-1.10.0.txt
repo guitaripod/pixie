@@ -1,0 +1,20 @@
+What changed in 1.10.0: Heist Poster, a new way to make a multi-panel illustrated poster from your own photos.
+
+• New: Heist Poster. A person adds a photo of themselves, or two photos (themselves and a partner), picks a layout (Classic, Hero, Six Shots or Story), picks scenes from twelve (a sunset drive, a neon club, a swamp airboat, a bank vault and others) and types a title. The app paints one panel per scene with the same AI image models as every other edit, then lays the panels out with the title on the device. Every panel is one Standard edit, paid exactly like any edit: Plus or the Pixie Week first, then bought edits; a declined or failed panel costs nothing.
+• The art style is original: a bright hand-painted illustration look. The app's instruction to the model forbids text, letters, logos, brand names, signs with writing, watermarks and weapons, and asks for original characters and places only. No game, studio, film or franchise is named anywhere in the app or the listing. The title is set by the app in system fonts, exactly as typed.
+• Only photos the person picks are used. The screen asks them to add only people who are happy to be in the poster. Faces are found on the device (Vision) only to warn about an unclear photo and to frame each panel.
+• On the finished poster: tap a panel to paint it again or choose another scene, switch layout and lettering for free, Save to Photos, Share, or Make a Video (a vertical video made on the device, shared through the system share sheet).
+• The gallery scrolls more smoothly and uses less memory.
+
+How to test (iPhone or iPad):
+1. Finish the welcome pages and agree to send photos to the AI providers (Guideline 5.1.2(i)), as in earlier versions.
+2. On the main screen, tap the "Heist Poster" card (marked New), or open pixie://poster (the link of the in-app event submitted with this version).
+3. Keep "Just me", tap the "You" tile and pick any photo with a face (picking needs no photo-library permission). The tile says "Face found".
+4. Leave the Classic layout (4 edits) or pick Hero or Story (3 edits), then tap "Make My Poster". Panels appear one by one, about 15-20 seconds each. The line above the button says how it is paid.
+5. When it says "Your poster is ready", try Make a Video, Save and Share, switch the layout and lettering, or tap a panel and choose "Reshoot".
+
+Pixie Week: the first successful edit starts it; 5 Standard edits a day are free for 7 days, decided by our server, so a 4-panel poster fits in one day. A device that first edited while reviewing 1.9.2 (November 22 or 23) is still in its week; a device that reviewed 1.9.1 or earlier has finished it, and "Make My Poster" then opens the store, where a pack of 10 edits ($2.99, sandbox) covers two posters.
+
+Prices (US), unchanged: Plus is a weekly auto-renewing subscription at $6.99 a week, 60 edits a week, no free trial. Packs: 10 edits $2.99, 40 edits $9.99, 120 edits $24.99. An image costs 1 edit on Standard, 5 on Max.
+
+No account or sign-in is required; the app starts anonymously. Images are private to each user; there is no public gallery. Every request passes provider moderation.
