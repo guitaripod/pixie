@@ -108,7 +108,7 @@ public enum PosterLayout: String, Codable, Sendable, CaseIterable {
         let gap = Self.gutter
         switch self {
         case .classic:
-            let leftWidth = ((area.width - gap) * 0.58).rounded()
+            let leftWidth = ((area.width - gap) * 0.6).rounded()
             let rightWidth = area.width - gap - leftWidth
             let rightX = area.minX + leftWidth + gap
             let rowHeight = (area.height - gap * 2) / 3

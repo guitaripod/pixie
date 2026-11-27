@@ -27,7 +27,16 @@ struct PosterTests {
         #expect(PosterLayout.hero.shapes == [.landscape, .square, .square])
         #expect(PosterLayout.six.shapes == Array(repeating: .portrait, count: 6))
         #expect(PosterLayout.story.shapes == [.landscape, .landscape, .landscape])
-        #expect(PosterLayout.story.canvasSize.width / PosterLayout.story.canvasSize.height == 9.0 / 16.0)
+        let story = PosterLayout.story.canvasSize
+        #expect(abs(story.width / story.height - 9.0 / 16.0) < 0.0001, "\(story)")
+        for layout in PosterLayout.allCases {
+            for slot in layout.slots {
+                let aspect = slot.width / slot.height
+                let shape = PanelShape.nearest(toAspect: aspect)
+                let margin = PanelShape.allCases.filter { $0 != shape }.map { abs(log($0.aspect / aspect)) - abs(log(shape.aspect / aspect)) }.min() ?? 1
+                #expect(margin > 0.04, "\(layout) slot \(slot) sits between two shapes")
+            }
+        }
     }
 
     @Test func shapesMapToTheSizesMakoTurnsIntoAspectRatios() {
