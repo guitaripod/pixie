@@ -45,9 +45,6 @@ final class PosterBoardViewController: UIViewController {
         self.cast = cast
         pendingSlots = shootSlots
         super.init(nibName: nil, bundle: nil)
-        for panel in project.panels {
-            imagesByFile[panel.file] = PosterLibrary.shared.image(of: panel, in: project)
-        }
     }
 
     @available(*, unavailable)
@@ -64,7 +61,7 @@ final class PosterBoardViewController: UIViewController {
         layoutRow.onChoose = { [weak self] index in self?.relayout(to: PosterLayout.allCases[index]) }
         styleRow.onChoose = { [weak self] index in self?.restyle(PosterTitleStyle.allCases[index]) }
         shoot.onEvent = { [weak self] event in self?.handle(event) }
-        Task { await self.detectMissingFaces() }
+        Task { await self.loadSavedPanels() }
         refreshControls()
         rerender(animated: false)
     }
@@ -168,8 +165,11 @@ final class PosterBoardViewController: UIViewController {
         posterAspect?.isActive = true
     }
 
+    /// Every slot of the layout has a panel and its image is in memory, so saving, sharing and the video show it.
     private var isComplete: Bool {
-        project.missingSlots.isEmpty
+        project.missingSlots.isEmpty && (0..<project.layout.panelCount).allSatisfy { slot in
+            project.panel(forSlot: slot).map { imagesByFile[$0.file] != nil } ?? false
+        }
     }
 
     private func refreshControls() {
@@ -301,8 +301,18 @@ final class PosterBoardViewController: UIViewController {
         }
     }
 
-    /// Faces of panels made in an earlier session are found again here, since only the images are kept.
-    private func detectMissingFaces() async {
+    /// Reads the panels made in an earlier session off the main thread and finds their faces again, since only the
+    /// images are kept.
+    private func loadSavedPanels() async {
+        let project = project
+        let missing = project.panels.filter { imagesByFile[$0.file] == nil }
+        let loaded = await Task.detached(priority: .userInitiated) {
+            missing.compactMap { panel in PosterLibrary.shared.image(of: panel, in: project)?.preparingForDisplay().map { (panel.file, $0) } }
+        }.value
+        for (file, image) in loaded where imagesByFile[file] == nil {
+            imagesByFile[file] = image
+        }
+        refreshControls()
         for (file, image) in imagesByFile where facesByFile[file] == nil {
             facesByFile[file] = await PosterFaces.faces(in: image)
         }

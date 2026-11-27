@@ -34,6 +34,8 @@ final class PosterStudioViewController: UIViewController {
     private var sceneIDs: [String] = PosterScene.filled([], count: PosterLayout.classic.panelCount)
     private var style: PosterTitleStyle = .sunset
     private var pickingSlot = 0
+    private var previewTicket = 0
+    private var keyboardOverlap: CGFloat = 0
     private var balanceObserver: AnyCancellable?
 
     @discardableResult
@@ -64,6 +66,7 @@ final class PosterStudioViewController: UIViewController {
             self?.refreshCost()
         }
         Task { await CreditBalanceStore.shared.refresh() }
+        observeKeyboard()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -109,7 +112,7 @@ final class PosterStudioViewController: UIViewController {
             bottomBar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             bottomBar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             barStack.topAnchor.constraint(equalTo: bottomBar.contentView.topAnchor, constant: Theme.Space.md),
-            barStack.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor, constant: -Theme.Space.md),
+            barStack.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Theme.Space.md),
             barStack.centerXAnchor.constraint(equalTo: bottomBar.contentView.centerXAnchor),
             barStack.widthAnchor.constraint(lessThanOrEqualToConstant: Theme.Width.button),
             barStack.widthAnchor.constraint(lessThanOrEqualTo: bottomBar.contentView.widthAnchor, constant: -Theme.Space.xl * 2),
@@ -132,15 +135,39 @@ final class PosterStudioViewController: UIViewController {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        let barHeight = bottomBar.bounds.height
-        if scrollView.contentInset.bottom != barHeight {
-            scrollView.contentInset.bottom = barHeight
-            scrollView.verticalScrollIndicatorInsets.bottom = barHeight
+        applyBottomInset()
+    }
+
+    /// The scroll content clears the bottom bar, or the keyboard when it is taller. The keyboard is followed through
+    /// its notifications rather than the keyboard layout guide, which costs a slow phone a frame on every push.
+    private func applyBottomInset() {
+        let inset = max(bottomBar.bounds.height, keyboardOverlap)
+        guard scrollView.contentInset.bottom != inset else { return }
+        scrollView.contentInset.bottom = inset
+        scrollView.verticalScrollIndicatorInsets.bottom = inset
+    }
+
+    private func observeKeyboard() {
+        NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main) { [weak self] note in
+            let frame = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue
+            MainActor.assumeIsolated {
+                guard let self, let frame, let window = self.view.window else { return }
+                let local = self.view.convert(frame, from: window.screen.coordinateSpace)
+                self.keyboardOverlap = max(0, self.view.bounds.maxY - local.minY)
+                self.applyBottomInset()
+                if let field = [self.titleField, self.namesField].first(where: \.isFirstResponder) {
+                    self.scrollView.scrollRectToVisible(field.convert(field.bounds, to: self.scrollView).insetBy(dx: 0, dy: -Theme.Space.lg), animated: true)
+                }
+            }
         }
     }
 
     private func makeHero() -> UIView {
-        let art = UIImageView(image: UIImage(named: "poster_example"))
+        let art = UIImageView()
+        Task.detached(priority: .userInitiated) {
+            let prepared = UIImage(named: "poster_example")?.preparingForDisplay()
+            await MainActor.run { art.image = prepared }
+        }
         art.contentMode = .scaleAspectFill
         art.clipsToBounds = true
         art.layer.cornerRadius = Theme.Radius.md
@@ -336,19 +363,34 @@ final class PosterStudioViewController: UIViewController {
         scenesHeader.setStyledText(String(localized: "Scenes · \(sceneIDs.count) of \(layout.panelCount)"), .title2)
     }
 
+    /// Sets the lettering off the main thread, since its glow and shadows cost a slow phone a frame or more per
+    /// keystroke; only the newest request lands.
     private func refreshTitlePreview() {
         let title = PosterTitle.clean(titleField.text ?? "")
         let names = PosterTitle.clean(namesField.text ?? "", limit: PosterTitle.maxNamesLength)
         let style = style
+        previewTicket += 1
+        let ticket = previewTicket
+        titlePreview.accessibilityLabel = String(localized: "Title preview: \(title)")
+        Task.detached(priority: .userInitiated) {
+            let image = Self.renderTitlePreview(title: title, names: names, style: style)
+            await MainActor.run { [weak self] in
+                guard let self, ticket == self.previewTicket else { return }
+                self.titlePreview.image = image
+            }
+        }
+    }
+
+    private nonisolated static func renderTitlePreview(title: String, names: String, style: PosterTitleStyle) -> UIImage {
         let size = CGSize(width: 1032, height: 212)
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
-        titlePreview.image = UIGraphicsImageRenderer(size: size, format: format).image { renderer in
+        format.opaque = true
+        return UIGraphicsImageRenderer(size: size, format: format).image { renderer in
             UIColor(hex: 0x07050C).setFill()
             renderer.cgContext.fill(CGRect(origin: .zero, size: size))
             PosterTitleLockup.draw(title: title, names: names, style: style, in: CGRect(origin: .zero, size: size).insetBy(dx: 0, dy: 8), context: renderer.cgContext)
         }
-        titlePreview.accessibilityLabel = String(localized: "Title preview: \(title)")
     }
 
     private func refreshCost() {

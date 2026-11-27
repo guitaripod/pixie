@@ -4,7 +4,8 @@ import UIKit
 final class PosterBannerCell: UICollectionViewCell {
     static let reuseIdentifier = "PosterBannerCell"
     private let gradient = CAGradientLayer()
-    private let art = UIImageView(image: UIImage(named: "poster_example"))
+    private let art = UIImageView(image: PosterBannerCell.preparedArt)
+    private static var preparedArt: UIImage?
     private let artHolder = UIView()
     private let badge = UILabel()
     private let titleLabel = UILabel()
@@ -28,6 +29,7 @@ final class PosterBannerCell: UICollectionViewCell {
         gradient.endPoint = CGPoint(x: 1, y: 1)
         contentView.layer.addSublayer(gradient)
 
+        loadArtIfNeeded()
         art.contentMode = .scaleAspectFill
         art.clipsToBounds = true
         art.layer.cornerRadius = 6
@@ -87,6 +89,18 @@ final class PosterBannerCell: UICollectionViewCell {
 
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError() }
+
+    /// Decodes the example poster off the main thread once, so the home screen never waits on it.
+    private func loadArtIfNeeded() {
+        guard Self.preparedArt == nil else { return }
+        Task.detached(priority: .userInitiated) {
+            let prepared = UIImage(named: "poster_example")?.preparingForDisplay()
+            await MainActor.run { [weak self] in
+                Self.preparedArt = prepared
+                self?.art.image = prepared
+            }
+        }
+    }
 
     override func layoutSubviews() {
         super.layoutSubviews()

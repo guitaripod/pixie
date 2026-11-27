@@ -1,11 +1,13 @@
 #if DEBUG
+import MidgarCore
 import PixiepocketCore
 import UIKit
 
 /// Heist Poster in store captures (`PX_DEMO=poster`, `posterboard`, `posterpaint`): the two demo people as partners
 /// in crime with panels painted ahead of time, so nothing reaches a server. `PX_POSTER_EXPORT=<path>` also writes
 /// the finished poster in every lettering as PNGs (and the reel with `PX_POSTER_REEL=1`), which is how the bundled
-/// example art and the localized store panels are made.
+/// example art and the localized store panels are made. `PX_POSTER_PUSH_DELAY=<seconds>` opens the studio, or pushes
+/// the board, that long after launch with its animation, so a device frame watch sees it apart from the launch.
 enum DemoPoster {
     static let sceneIDs = ["getaway", "neon", "swamp", "vault"]
     static let names = "ANA & LEO"
@@ -21,10 +23,16 @@ enum DemoPoster {
     }
 
     static func presentStudio(from presenter: UIViewController) {
-        guard let studio = PosterStudioViewController.present(from: presenter, animated: false) else { return }
-        studio.loadViewIfNeeded()
-        studio.applyDemo(cast: .duo, photos: [DemoMode.image("demo_selfie"), DemoMode.image("demo_man")], layout: .classic, sceneIDs: sceneIDs,
-                         title: String(localized: "Partners in Crime"), names: names)
+        let delay = ProcessInfo.processInfo.environment["PX_POSTER_PUSH_DELAY"].flatMap(Double.init)
+        Task { @MainActor in
+            if let delay {
+                try? await Task.sleep(for: .seconds(delay))
+            }
+            guard let studio = PosterStudioViewController.present(from: presenter, animated: delay != nil) else { return }
+            studio.loadViewIfNeeded()
+            studio.applyDemo(cast: .duo, photos: [DemoMode.image("demo_selfie"), DemoMode.image("demo_man")], layout: .classic, sceneIDs: sceneIDs,
+                             title: String(localized: "Partners in Crime"), names: names)
+        }
     }
 
     static func presentBoard(from presenter: UIViewController, painting: Bool) {
@@ -33,9 +41,15 @@ enum DemoPoster {
         if painting {
             project.panels = Array(project.panels.prefix(2))
         }
-        let board = PosterBoardViewController.demo(project: project, images: images(), activeSlot: painting ? 2 : nil)
-        studio.navigationController?.pushViewController(board, animated: false)
-        exportIfAsked(project: project)
+        let delay = ProcessInfo.processInfo.environment["PX_POSTER_PUSH_DELAY"].flatMap(Double.init)
+        Task { @MainActor in
+            if let delay {
+                try? await Task.sleep(for: .seconds(delay))
+            }
+            let board = PosterBoardViewController.demo(project: project, images: images(), activeSlot: painting ? 2 : nil)
+            studio.navigationController?.pushViewController(board, animated: delay != nil)
+            exportIfAsked(project: project)
+        }
     }
 
     /// `PX_POSTER_LIVE=solo|duo[,layout]` paints a real poster of the demo people against the server the simulator
@@ -62,8 +76,18 @@ enum DemoPoster {
         }
     }
 
+    /// An absolute path is used as it is (a simulator writes to the Mac); a relative one lands in the app's caches,
+    /// which a device run copies back with `devicectl device copy from`.
+    private static func exportFolder(_ raw: String) -> String {
+        guard !raw.hasPrefix("/") else { return raw }
+        let folder = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent(raw, isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder.path
+    }
+
     private static func exportIfAsked(project: PosterProject) {
-        guard let path = ProcessInfo.processInfo.environment["PX_POSTER_EXPORT"], !path.isEmpty else { return }
+        guard let raw = ProcessInfo.processInfo.environment["PX_POSTER_EXPORT"], !raw.isEmpty else { return }
+        let path = exportFolder(raw)
         let images = images()
         var panels: [Int: UIImage] = [:]
         for panel in project.panels {
@@ -74,13 +98,17 @@ enum DemoPoster {
             for (slot, image) in panels {
                 faces[slot] = await PosterFaces.faces(in: image)
             }
+            let renderStart = Date()
             for style in PosterTitleStyle.allCases {
                 let artwork = PosterArtwork(layout: project.layout, panels: panels, faces: faces, sceneIDs: project.sceneIDs, title: project.title,
                                             names: project.names, style: style, activeSlot: nil)
                 let image = PosterRenderer.render(artwork, width: PosterRenderer.exportWidth)
                 try? image.pngData()?.write(to: URL(fileURLWithPath: path).appendingPathComponent("poster-\(style.rawValue).png"))
             }
+            MidgarLog.info("Demo poster: three letterings rendered at \(Int(PosterRenderer.exportWidth)) px in \(Int(Date().timeIntervalSince(renderStart) * 1000)) ms", category: .poster)
             if ProcessInfo.processInfo.environment["PX_POSTER_REEL"] == "1" {
+                let reelStart = Date()
+                defer { MidgarLog.info("Demo poster: reel written in \(Int(Date().timeIntervalSince(reelStart) * 1000)) ms", category: .poster) }
                 let poster = PosterRenderer.render(PosterArtwork(layout: project.layout, panels: panels, faces: faces, sceneIDs: project.sceneIDs, title: project.title,
                                                                  names: project.names, style: .sunset, activeSlot: nil), width: PosterReel.size.width)
                 let ordered = (0..<project.layout.panelCount).compactMap { panels[$0] }
