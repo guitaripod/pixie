@@ -91,6 +91,7 @@ final class AccountDeletionService {
         await CacheManager.shared.clearCache()
         CacheManager.shared.clearImageCache()
         GalleryCache.shared.clearCache()
+        PosterLibrary.shared.deleteAll()
         removeSharedContainerFiles()
 
         if let domain = Bundle.main.bundleIdentifier {

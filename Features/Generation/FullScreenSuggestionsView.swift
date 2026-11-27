@@ -55,6 +55,7 @@ class FullScreenSuggestionsView: UIView {
     var onPhotoIdeasAgreed: (() -> Void)?
     var onPhotoIdeasAsked: (() -> Void)?
     var onPlusWanted: (() -> Void)?
+    var onPosterTapped: (() -> Void)?
     /// Whether a picked photo is looked at for ideas without a further tap, which the picker's line then says.
     var suggestsFromPickedPhoto = false {
         didSet {
@@ -66,6 +67,7 @@ class FullScreenSuggestionsView: UIView {
     }
     private var photoIdeas: PhotoIdeasState = .hidden
     private static let addImageItem = "add_image"
+    private static let posterItem = "poster_banner"
 
     /// Today, or a DEBUG capture's `PX_DATE`.
     private static var presetDate: Date {
@@ -123,6 +125,7 @@ class FullScreenSuggestionsView: UIView {
         collectionView.register(PhotoDropZoneCell.self, forCellWithReuseIdentifier: PhotoDropZoneCell.reuseIdentifier)
         collectionView.register(SampleTileCell.self, forCellWithReuseIdentifier: SampleTileCell.reuseIdentifier)
         collectionView.register(PresetCell.self, forCellWithReuseIdentifier: PresetCell.reuseIdentifier)
+        collectionView.register(PosterBannerCell.self, forCellWithReuseIdentifier: PosterBannerCell.reuseIdentifier)
         collectionView.register(MoreEditCell.self, forCellWithReuseIdentifier: MoreEditCell.reuseIdentifier)
         collectionView.register(QuickActionCell.self, forCellWithReuseIdentifier: QuickActionCell.reuseIdentifier)
         collectionView.register(PromptCardCell.self, forCellWithReuseIdentifier: PromptCardCell.reuseIdentifier)
@@ -217,7 +220,7 @@ class FullScreenSuggestionsView: UIView {
     }
 
     private static func maxContentWidth(of section: SuggestionsSection) -> CGFloat {
-        section == .editImage || section == .photoIdeas ? Theme.Width.form : Theme.Width.grid
+        section == .editImage || section == .photoIdeas || section == .feature ? Theme.Width.form : Theme.Width.grid
     }
 
     private func createLayout() -> UICollectionViewLayout {
@@ -242,6 +245,8 @@ class FullScreenSuggestionsView: UIView {
                 return self.createPromptModifiersSection(environment: environment)
             case .photoIdeas:
                 return self.createPhotoIdeasSection(environment: environment)
+            case .feature:
+                return self.createFeatureSection(environment: environment)
             }
         }
         let config = UICollectionViewCompositionalLayoutConfiguration()
@@ -310,6 +315,15 @@ class FullScreenSuggestionsView: UIView {
         let section = NSCollectionLayoutSection(group: group)
         section.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: metrics.sideInset, bottom: 0, trailing: metrics.sideInset)
         section.boundarySupplementaryItems = [sectionHeader()]
+        return section
+    }
+    private func createFeatureSection(environment: NSCollectionLayoutEnvironment) -> NSCollectionLayoutSection {
+        let metrics = Metrics(environment, maxWidth: Theme.Width.form)
+        let height = PosterBannerCell.height(forWidth: metrics.contentWidth, traits: environment.traitCollection)
+        let size = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .absolute(height))
+        let group = NSCollectionLayoutGroup.horizontal(layoutSize: size, subitems: [NSCollectionLayoutItem(layoutSize: size)])
+        let section = NSCollectionLayoutSection(group: group)
+        section.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: metrics.sideInset, bottom: 0, trailing: metrics.sideInset)
         return section
     }
     private func createRecentsSection(environment: NSCollectionLayoutEnvironment) -> NSCollectionLayoutSection {
@@ -485,6 +499,8 @@ class FullScreenSuggestionsView: UIView {
                 let dropZone = collectionView.dequeueReusableCell(withReuseIdentifier: PhotoDropZoneCell.reuseIdentifier, for: indexPath) as! PhotoDropZoneCell
                 dropZone.configure(compact: self.isCompactHeight, stacksVertically: self.sharesRowWithSample && !self.isVeryShort)
                 return dropZone
+            case .feature:
+                return collectionView.dequeueReusableCell(withReuseIdentifier: PosterBannerCell.reuseIdentifier, for: indexPath)
             case .recents:
                 let cell = collectionView.dequeueReusableCell(withReuseIdentifier: ImageCell.reuseIdentifier, for: indexPath) as! ImageCell
                 cell.configure(with: item.image)
@@ -636,6 +652,10 @@ class FullScreenSuggestionsView: UIView {
             snapshot.appendItems(ideaItems.map(SuggestionItem.init), toSection: .photoIdeas)
             snapshot.reloadSections([.photoIdeas])
         }
+        if !isVeryShort && ModelFeatures.isAvailable {
+            snapshot.appendSections([.feature])
+            snapshot.appendItems([SuggestionItem(Self.posterItem)], toSection: .feature)
+        }
         if !recentImages.isEmpty && !isCompactHeight {
             snapshot.appendSections([.recents])
             snapshot.appendItems(recentImages.prefix(10).map(SuggestionItem.init), toSection: .recents)
@@ -717,6 +737,8 @@ extension FullScreenSuggestionsView: UICollectionViewDelegate {
             } else if item?.marker == Self.sampleTileItem {
                 onSampleTapped?()
             }
+        case .feature:
+            onPosterTapped?()
         case .recents:
             if let image = dataSource.itemIdentifier(for: indexPath)?.image {
                 onImageTapped?(image)
@@ -874,4 +896,5 @@ nonisolated enum SuggestionsSection: Int, CaseIterable {
     case stylePresets
     case promptModifiers
     case photoIdeas
+    case feature
 }

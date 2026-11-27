@@ -29,6 +29,9 @@ nonisolated enum DemoMode: String {
     case splash
     case generating
     case notice
+    case poster
+    case posterboard
+    case posterpaint
 
     static var current: DemoMode? {
         guard let raw = ProcessInfo.processInfo.environment["PX_DEMO"] else { return nil }
@@ -390,6 +393,12 @@ enum DemoRootBuilder {
             return split(DemoLaunch(scenario: .home(DemoMode.image("demo_selfie"))) { split, _ in
                 _ = AIConsentViewController.presentIfNeeded(from: split, onContinue: {})
             })
+        case .poster:
+            return split(DemoLaunch(scenario: .fresh) { split, _ in DemoPoster.presentStudio(from: split) })
+        case .posterboard:
+            return split(DemoLaunch(scenario: .fresh) { split, _ in DemoPoster.presentBoard(from: split, painting: false) })
+        case .posterpaint:
+            return split(DemoLaunch(scenario: .fresh) { split, _ in DemoPoster.presentBoard(from: split, painting: true) })
         }
     }
 

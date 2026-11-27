@@ -44,6 +44,7 @@ class ChatGenerationViewController: UIViewController {
     private let bottomFade = EdgeFadeView(edge: .bottom)
     private var notificationObserver: NSObjectProtocol?
     private var presetLinkObserver: NSObjectProtocol?
+    private var posterLinkObserver: NSObjectProtocol?
     var pendingPreset: EditPreset?
     var comparisonTask: Task<Void, Never>?
     var leadingConstraint: NSLayoutConstraint!
@@ -114,6 +115,13 @@ class ChatGenerationViewController: UIViewController {
         #endif
         presentOnboardingIfNeeded()
         consumePresetLink()
+        consumePosterLink()
+    }
+
+    /// Opens Heist Poster from a `pixie://poster` link once nothing is covering this screen.
+    private func consumePosterLink() {
+        guard viewIfLoaded?.window != nil, presentedViewController == nil, PosterLink.take() else { return }
+        PosterStudioViewController.present(from: self)
     }
 
     /// Starts a preset that arrived through a `pixie://preset/…` link once nothing is
@@ -208,6 +216,9 @@ class ChatGenerationViewController: UIViewController {
             NotificationCenter.default.removeObserver(observer)
         }
         if let observer = presetLinkObserver {
+            NotificationCenter.default.removeObserver(observer)
+        }
+        if let observer = posterLinkObserver {
             NotificationCenter.default.removeObserver(observer)
         }
     }
@@ -504,6 +515,10 @@ class ChatGenerationViewController: UIViewController {
         suggestionsView.onSampleTapped = { [weak self] in
             self?.sampleTapped()
         }
+        suggestionsView.onPosterTapped = { [weak self] in
+            guard let self else { return }
+            PosterStudioViewController.present(from: self)
+        }
         inputBar.onClearEditImage = { [weak self] in
             self?.switchToGenerateMode()
         }
@@ -601,6 +616,13 @@ class ChatGenerationViewController: UIViewController {
             queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated { self?.consumePresetLink() }
+        }
+        posterLinkObserver = NotificationCenter.default.addObserver(
+            forName: PosterLink.didArrive,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.consumePosterLink() }
         }
         notificationObserver = NotificationCenter.default.addObserver(
             forName: .openChatFromNotification,

@@ -191,7 +191,7 @@ class GenerationService {
                 
             } catch {
                 print("🚀 GenerationService: Error occurred: \(error)")
-                let generationError = self.mapError(error)
+                let generationError = Self.mapError(error)
                 print("🚀 GenerationService: Mapped error: \(generationError)")
                 stateSubject.send(.failed(error: generationError))
                 delegate?.generationService(self, didFailWithError: generationError)
@@ -274,7 +274,7 @@ class GenerationService {
                 completion(.success(images))
                 
             } catch {
-                let generationError = self.mapError(error)
+                let generationError = Self.mapError(error)
                 stateSubject.send(.failed(error: generationError))
                 delegate?.generationService(self, didFailWithError: generationError)
                 hapticManager.impact(.error)
@@ -333,7 +333,7 @@ class GenerationService {
         progressSubject.send(0)
     }
     
-    private func mapError(_ error: Error) -> GenerationError {
+    static func mapError(_ error: Error) -> GenerationError {
         if let networkError = error as? NetworkError {
             switch networkError {
             case .unauthorized:

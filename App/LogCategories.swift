@@ -6,4 +6,5 @@ nonisolated extension MidgarLog.Category {
     static let review = MidgarLog.Category("review")
     static let credits = MidgarLog.Category("credits")
     static let auth = MidgarLog.Category("auth")
+    static let poster = MidgarLog.Category("poster")
 }

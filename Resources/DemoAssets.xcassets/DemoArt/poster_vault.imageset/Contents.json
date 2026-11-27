@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "poster_vault.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

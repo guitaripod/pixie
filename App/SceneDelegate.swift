@@ -52,6 +52,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     
     private func handleUniversalLink(_ url: URL) {
         if PresetLink.handle(url) { return }
+        if PosterLink.handle(url) { return }
         if url.scheme == "pixie", url.host == "chat" {
             NotificationCenter.default.post(
                 name: .openChatFromNotification, object: nil,
@@ -67,6 +68,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if DebugUtils.isRunningInSimulator && !Self.simulatesBootstrapFailure {
             adoptSimulatorAPIKey()
             showMainInterface()
+            DemoPoster.runLiveIfAsked(in: window)
             return
         }
         if CommandLine.arguments.contains("--aicredits-reset") {
