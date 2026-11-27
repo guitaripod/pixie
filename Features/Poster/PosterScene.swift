@@ -32,13 +32,13 @@ nonisolated struct PosterScene: Hashable, Sendable {
 
     static let catalog: [PosterScene] = [
         PosterScene(id: "getaway", symbol: "car.side.fill", title: String(localized: "Getaway"),
-                    prompt: "driving a vintage pink convertible at sunset along an ocean causeway lined with palm trees, wind in their hair, a duffel bag stuffed with cash on the back seat"),
+                    prompt: "leaning back against the hood of a vintage pink convertible parked on an ocean causeway at sunset, palm trees and glowing water behind them, a duffel bag stuffed with cash on the hood beside them"),
         PosterScene(id: "neon", symbol: "sparkles", title: String(localized: "Neon Night"),
                     prompt: "in a packed neon-lit nightclub with pink and cyan lights and a mirror ball, dressed to impress, looking back over the shoulder with a knowing smile"),
         PosterScene(id: "swamp", symbol: "water.waves", title: String(localized: "Swamp Run"),
-                    prompt: "speeding through a misty swamp on an airboat between cypress trees at dawn, an alligator watching from the water"),
+                    prompt: "standing at the front of a flat-bottomed airboat gliding through a misty cypress swamp at dawn, the big caged fan behind them, an alligator watching from the water"),
         PosterScene(id: "vault", symbol: "lock.open.fill", title: String(localized: "The Vault"),
-                    prompt: "inside a bank vault lit by the glow of an open round steel door, stacks of cash on the shelves, dressed in sleek black with gloves"),
+                    prompt: "walking out of a bank vault toward the viewer, one huge round steel vault door swung wide open behind them, each carrying a duffel bag of cash, dressed in sleek black with gloves"),
         PosterScene(id: "beach", symbol: "sun.max.fill", title: String(localized: "Beach Day"),
                     prompt: "on a sunny beach boardwalk by a striped lifeguard tower, palm trees and turquoise water behind, sunglasses on, a jet ski on the sand"),
         PosterScene(id: "yacht", symbol: "sailboat.fill", title: String(localized: "Yacht Party"),
