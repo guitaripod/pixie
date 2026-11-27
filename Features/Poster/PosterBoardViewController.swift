@@ -18,6 +18,12 @@ final class PosterBoardViewController: UIViewController {
     private let shoot = PosterShoot()
 
     private let scrollView = UIScrollView()
+    private let outer = UIStackView()
+    private var widthLimit: NSLayoutConstraint?
+    private var tallInColumn: NSLayoutConstraint?
+    private var tallBeside: NSLayoutConstraint?
+    private var sideBySide = false
+    private var controlsWidth: NSLayoutConstraint?
     private let posterView = UIImageView()
     private var posterAspect: NSLayoutConstraint?
     private let spinner = UIActivityIndicatorView(style: .medium)
@@ -118,7 +124,7 @@ final class PosterBoardViewController: UIViewController {
         let posterHolder = UIView()
         posterHolder.addSubview(posterView)
         let fill = posterView.widthAnchor.constraint(equalTo: posterHolder.widthAnchor)
-        fill.priority = .required - 1
+        fill.priority = .defaultHigh
         NSLayoutConstraint.activate([
             posterView.topAnchor.constraint(equalTo: posterHolder.topAnchor),
             posterView.bottomAnchor.constraint(equalTo: posterHolder.bottomAnchor),
@@ -126,13 +132,18 @@ final class PosterBoardViewController: UIViewController {
             posterView.widthAnchor.constraint(lessThanOrEqualTo: posterHolder.widthAnchor),
             fill
         ])
-        let column = UIStackView(arrangedSubviews: [posterHolder, statusColumn, videoButton, shareRow, layoutLabel, layoutRow, styleHeader, styleRow])
+        let controls = UIStackView(arrangedSubviews: [statusColumn, videoButton, shareRow, layoutLabel, layoutRow, styleHeader, styleRow])
+        controls.axis = .vertical
+        controls.spacing = Theme.Space.md
+        controls.setCustomSpacing(Theme.Space.lg, after: statusColumn)
+        controls.setCustomSpacing(Theme.Space.xxl, after: shareRow)
+        controls.setCustomSpacing(Theme.Space.xl, after: layoutRow)
+        controlsWidth = controls.widthAnchor.constraint(equalToConstant: Theme.Width.button)
+        let column = outer
+        column.addArrangedSubview(posterHolder)
+        column.addArrangedSubview(controls)
         column.axis = .vertical
-        column.spacing = Theme.Space.md
-        column.setCustomSpacing(Theme.Space.lg, after: posterHolder)
-        column.setCustomSpacing(Theme.Space.lg, after: statusColumn)
-        column.setCustomSpacing(Theme.Space.xxl, after: shareRow)
-        column.setCustomSpacing(Theme.Space.xl, after: layoutRow)
+        column.spacing = Theme.Space.lg
         column.translatesAutoresizingMaskIntoConstraints = false
         scrollView.addSubview(column)
 
@@ -140,16 +151,41 @@ final class PosterBoardViewController: UIViewController {
         readable.priority = .required - 1
         let inside = column.widthAnchor.constraint(lessThanOrEqualTo: scrollView.frameLayoutGuide.widthAnchor, constant: -Theme.Space.xl * 2)
         let tall = posterView.heightAnchor.constraint(lessThanOrEqualTo: scrollView.frameLayoutGuide.heightAnchor, multiplier: 0.66)
+        tallInColumn = tall
+        tallBeside = posterView.heightAnchor.constraint(lessThanOrEqualTo: scrollView.safeAreaLayoutGuide.heightAnchor, constant: -Theme.Space.xxl * 2)
+        let limit = column.widthAnchor.constraint(lessThanOrEqualToConstant: Theme.Width.form)
+        widthLimit = limit
         NSLayoutConstraint.activate([
             column.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: Theme.Space.md),
             column.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -Theme.Space.xxl),
             column.centerXAnchor.constraint(equalTo: scrollView.frameLayoutGuide.centerXAnchor),
-            column.widthAnchor.constraint(lessThanOrEqualToConstant: Theme.Width.form),
+            limit,
             readable,
             inside,
             tall
         ])
         applyPosterAspect()
+    }
+
+    override func viewWillLayoutSubviews() {
+        super.viewWillLayoutSubviews()
+        applyArrangement()
+    }
+
+    /// A wide window (an iPad in landscape, a large split) puts the poster beside its controls, filling the height,
+    /// instead of shrinking it above them; a phone or a narrow window keeps one column.
+    private func applyArrangement() {
+        let size = view.bounds.size
+        let wide = traitCollection.horizontalSizeClass == .regular && size.width > size.height && size.width >= 900
+        guard wide != sideBySide || outer.axis == (wide ? .vertical : .horizontal) else { return }
+        sideBySide = wide
+        outer.axis = wide ? .horizontal : .vertical
+        outer.alignment = wide ? .center : .fill
+        outer.spacing = wide ? Theme.Space.xxxl : Theme.Space.lg
+        widthLimit?.constant = wide ? Theme.Width.grid : Theme.Width.form
+        tallInColumn?.isActive = !wide
+        tallBeside?.isActive = wide
+        controlsWidth?.isActive = wide
     }
 
     private func caption(_ text: String) -> UILabel {
