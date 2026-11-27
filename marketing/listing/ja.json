@@ -1,7 +1,25 @@
 {
   "screenshots": [
     {
-      "file": "01_headshot",
+      "file": "01_poster",
+      "panel": "beforeafter",
+      "before": [
+        "demo_selfie",
+        "demo_man"
+      ],
+      "after_raw": "poster-sunset",
+      "tag": "Heist Poster",
+      "headline": "自分が主役のクライム映画風ポスター",
+      "subhead": "ふたりの手描き風ポスターを"
+    },
+    {
+      "file": "02_posterboard",
+      "screen": "posterboard",
+      "headline": "どのコマもあなたの顔のまま",
+      "subhead": "動画にしてどこでもシェア"
+    },
+    {
+      "file": "03_headshot",
       "panel": "beforeafter",
       "before": "demo_selfie",
       "after": "demo_headshot",
@@ -10,13 +28,13 @@
       "subhead": "ワンタップでプロ級仕上げ"
     },
     {
-      "file": "02_presets",
+      "file": "04_presets",
       "screen": "home",
       "headline": "ワンタップで写真編集",
       "subhead": "証明写真も修復もフィギュアも"
     },
     {
-      "file": "03_restore",
+      "file": "05_restore",
       "panel": "beforeafter",
       "before": "demo_oldphoto",
       "after": "demo_restored",
@@ -25,7 +43,7 @@
       "subhead": "傷を消して色を取り戻す"
     },
     {
-      "file": "04_figurine",
+      "file": "06_figurine",
       "panel": "beforeafter",
       "before": "demo_man",
       "after": "demo_figurine",
@@ -34,19 +52,19 @@
       "subhead": "話題のあの姿、ワンタップで"
     },
     {
-      "file": "05_refine",
+      "file": "07_refine",
       "screen": "refine",
       "headline": "あとはチャットで調整",
       "subhead": "メッセージごとに直前の画像を編集"
     },
     {
-      "file": "06_pack",
+      "file": "08_pack",
       "screen": "pack",
       "headline": "証明写真が一度に4枚",
       "subhead": "お気に入りをLinkedInに"
     },
     {
-      "file": "07_pet",
+      "file": "09_pet",
       "panel": "beforeafter",
       "before": "demo_dog",
       "after": "demo_royal_dog",
@@ -55,16 +73,10 @@
       "subhead": "他にも思いのままに描写OK"
     },
     {
-      "file": "08_gallery",
+      "file": "10_gallery",
       "screen": "gallery",
       "headline": "最初の1週間は無料",
       "subhead": "毎日5回まで無料、登録不要"
-    },
-    {
-      "file": "09_sample",
-      "screen": "start",
-      "headline": "ワンタップで試してみて",
-      "subhead": "サンプル写真で無料開始"
     }
   ],
   "labels": {

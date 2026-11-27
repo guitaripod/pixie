@@ -1,7 +1,25 @@
 {
   "screenshots": [
     {
-      "file": "01_headshot",
+      "file": "01_poster",
+      "panel": "beforeafter",
+      "before": [
+        "demo_selfie",
+        "demo_man"
+      ],
+      "after_raw": "poster-sunset",
+      "tag": "Heist Poster",
+      "headline": "Tähdeksi omaan rikoskeikkaan",
+      "subhead": "Käsinmaalattu juliste teistä kahdesta"
+    },
+    {
+      "file": "02_posterboard",
+      "screen": "posterboard",
+      "headline": "Jokainen kuva säilyttää kasvosi",
+      "subhead": "Tee siitä video ja jaa minne vain"
+    },
+    {
+      "file": "03_headshot",
       "panel": "beforeafter",
       "before": "demo_selfie",
       "after": "demo_headshot",
@@ -10,13 +28,13 @@
       "subhead": "Yksi napautus, ammattimainen tulos"
     },
     {
-      "file": "02_presets",
+      "file": "04_presets",
       "screen": "home",
       "headline": "Muokkaa mitä tahansa kuvaa yhdellä napautuksella",
       "subhead": "Muotokuvat, kuvien restaurointi, figuurit ja paljon muuta"
     },
     {
-      "file": "03_restore",
+      "file": "05_restore",
       "panel": "beforeafter",
       "before": "demo_oldphoto",
       "after": "demo_restored",
@@ -25,7 +43,7 @@
       "subhead": "Naarmut pois, värit takaisin"
     },
     {
-      "file": "04_figurine",
+      "file": "06_figurine",
       "panel": "beforeafter",
       "before": "demo_man",
       "after": "demo_figurine",
@@ -34,19 +52,19 @@
       "subhead": "Viraali look yhdellä napautuksella"
     },
     {
-      "file": "05_refine",
+      "file": "07_refine",
       "screen": "refine",
       "headline": "Tarkenna sitten chatilla",
       "subhead": "Jokainen viesti muokkaa uusinta kuvaasi"
     },
     {
-      "file": "06_pack",
+      "file": "08_pack",
       "screen": "pack",
       "headline": "Neljä studiomuotokuvaa kerralla",
       "subhead": "Valitse suosikkisi LinkedIniin"
     },
     {
-      "file": "07_pet",
+      "file": "09_pet",
       "panel": "beforeafter",
       "before": "demo_dog",
       "after": "demo_royal_dog",
@@ -55,16 +73,10 @@
       "subhead": "Tai mitä tahansa muuta, minkä voit kuvailla"
     },
     {
-      "file": "08_gallery",
+      "file": "10_gallery",
       "screen": "gallery",
       "headline": "Ensimmäinen viikko on ilmainen",
       "subhead": "5 ilmaista muokkausta päivässä, ei rekisteröitymistä"
-    },
-    {
-      "file": "09_sample",
-      "screen": "start",
-      "headline": "Näe se toimivan yhdellä napautuksella",
-      "subhead": "Aloita esimerkkikuvalla, ei rekisteröitymistä"
     }
   ],
   "labels": {

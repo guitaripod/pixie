@@ -1,7 +1,25 @@
 {
   "screenshots": [
     {
-      "file": "01_headshot",
+      "file": "01_poster",
+      "panel": "beforeafter",
+      "before": [
+        "demo_selfie",
+        "demo_man"
+      ],
+      "after_raw": "poster-sunset",
+      "tag": "Heist Poster",
+      "headline": "Bliv stjernen i dit eget kup",
+      "subhead": "En håndmalet plakat af jer to"
+    },
+    {
+      "file": "02_posterboard",
+      "screen": "posterboard",
+      "headline": "Hvert felt bevarer dit ansigt",
+      "subhead": "Lav en video, du kan dele overalt"
+    },
+    {
+      "file": "03_headshot",
       "panel": "beforeafter",
       "before": "demo_selfie",
       "after": "demo_headshot",
@@ -10,13 +28,13 @@
       "subhead": "Ét tryk, pro-resultat"
     },
     {
-      "file": "02_presets",
+      "file": "04_presets",
       "screen": "home",
       "headline": "Redigeringer med ét tryk til ethvert foto",
       "subhead": "Portrætter, restaurering, figurer og meget mere"
     },
     {
-      "file": "03_restore",
+      "file": "05_restore",
       "panel": "beforeafter",
       "before": "demo_oldphoto",
       "after": "demo_restored",
@@ -25,7 +43,7 @@
       "subhead": "Ridser væk, farver på"
     },
     {
-      "file": "04_figurine",
+      "file": "06_figurine",
       "panel": "beforeafter",
       "before": "demo_man",
       "after": "demo_figurine",
@@ -34,19 +52,19 @@
       "subhead": "Det virale look med ét tryk"
     },
     {
-      "file": "05_refine",
+      "file": "07_refine",
       "screen": "refine",
       "headline": "Forfin den derefter via chat",
       "subhead": "Hver besked redigerer dit seneste billede"
     },
     {
-      "file": "06_pack",
+      "file": "08_pack",
       "screen": "pack",
       "headline": "Fire studieportrætter på én gang",
       "subhead": "Vælg din favorit til LinkedIn"
     },
     {
-      "file": "07_pet",
+      "file": "09_pet",
       "panel": "beforeafter",
       "before": "demo_dog",
       "after": "demo_royal_dog",
@@ -55,16 +73,10 @@
       "subhead": "Eller alt andet, du kan beskrive"
     },
     {
-      "file": "08_gallery",
+      "file": "10_gallery",
       "screen": "gallery",
       "headline": "Din første uge er gratis",
       "subhead": "5 gratis redigeringer om dagen, ingen tilmelding"
-    },
-    {
-      "file": "09_sample",
-      "screen": "start",
-      "headline": "Se det virke med ét tryk",
-      "subhead": "Start med et eksempelfoto, ingen tilmelding"
     }
   ],
   "labels": {

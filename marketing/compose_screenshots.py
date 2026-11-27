@@ -14,7 +14,9 @@ An entry with "panel": "beforeafter" needs no capture: it names a "before" and a
 app's DemoArt asset catalog (real outputs of the app's preset prompts) and a "tag", the preset's English
 title, which is looked up in the app's String Catalog so the badge reads exactly like the button in the
 localized app; it is drawn as two photo cards under the captions. The locale's top-level "labels" hold the
-localized "before" and "after" badge words.
+localized "before" and "after" badge words. "before" may name two images, which then sit as two insets (a
+couple's photos), and "after_raw" names a capture in marketing/raw/<locale>/ to use instead of DemoArt, so a
+result whose lettering the app localizes (a Heist Poster title) reads in the panel's language.
 """
 
 import glob
@@ -299,6 +301,16 @@ def demo_art(name):
     raise SystemExit(f"no image in {folder}")
 
 
+def after_art(entry, locale):
+    """The result image: a capture the app rendered in this locale when the entry names one, else DemoArt."""
+    if "after_raw" in entry:
+        path = raw_path(locale, entry["after_raw"])
+        if not os.path.exists(path):
+            raise SystemExit(f"missing {path}: shoot the {entry['after_raw']} capture for {locale}")
+        return Image.open(path).convert("RGB")
+    return demo_art(entry["after"])
+
+
 def photo_card(image, width, radius):
     height = round(image.height * width / image.width)
     photo = image.resize((width, height), Image.LANCZOS)
@@ -363,7 +375,11 @@ def compose_before_after(entry, locale, fonts, top, labels):
     canvas = background().convert("RGBA")
     draw_captions(canvas, entry, locale, fonts)
     width, height = SIZE
-    after_image, before_image = demo_art(entry["after"]), demo_art(entry["before"])
+    after_image = after_art(entry, locale)
+    befores = entry["before"] if isinstance(entry["before"], list) else [entry["before"]]
+    if len(befores) > 1:
+        return compose_two_before(entry, locale, fonts, top, labels, canvas, after_image, befores)
+    before_image = demo_art(befores[0])
     aspect = after_image.width / after_image.height
     after_width = min(round(width * 0.88), round((height - top - height * 0.13) * aspect))
     radius = round(after_width * 0.04)
@@ -394,6 +410,41 @@ def compose_before_after(entry, locale, fonts, top, labels):
     tag_center_x = (inset_right + width) / 2
     draw_pill(canvas, tag, tag_font,
               (tag_center_x, after_bottom + round(height * 0.052)),
+              TAG_FILL, TAG_TEXT, round(width * 0.04), round(width * 0.02), sparkle=True, span=span)
+    return canvas.crop((0, 0) + SIZE).convert("RGB")
+
+
+def compose_two_before(entry, locale, fonts, top, labels, canvas, after_image, befores):
+    """A result made from two photos (a couple's poster): the result on the right, kept whole so its lettering reads,
+    and the two photos stacked over its left edge where they cover only artwork."""
+    width, height = SIZE
+    aspect = after_image.width / after_image.height
+    after_width = min(round(width * 0.74), round((height - top - height * 0.12) * aspect))
+    radius = round(after_width * 0.035)
+    after_card = photo_card(after_image, after_width, radius)
+    after_x = width - round(width * 0.035) - after_card.width
+    after_y = top + max(round(height * 0.005), (height - top - after_card.height - round(height * 0.09)) // 2)
+    paste_card(canvas, after_card, (after_x, after_y))
+    headline_face, subhead_face = fonts
+    badge_font = subhead_face(round(width * 0.03))
+    pad_x, pad_y = round(width * 0.02), round(width * 0.011)
+    inset_width = round(width * 0.25)
+    placed = []
+    for index, name in enumerate(befores[:2]):
+        card = photo_card(demo_art(name), inset_width, radius)
+        x = round(width * (0.03 if index == 0 else 0.07))
+        y = after_y + round(after_card.height * (0.03 if index == 0 else 0.35))
+        placed.append((paste_card(canvas, card, (x, y), angle=5 if index == 0 else -5), x, y))
+    first, first_x, first_y = placed[0]
+    draw_pill(canvas, labels["before"], badge_font, (first_x + first.width / 2, first_y + round(width * 0.065)),
+              BADGE_FILL, (255, 255, 255), pad_x, pad_y)
+    draw_pill(canvas, labels["after"], badge_font,
+              (after_x + after_card.width - round(width * 0.1), after_y + round(width * 0.065)),
+              BADGE_FILL, (255, 255, 255), pad_x, pad_y)
+    tag = app_string(entry["tag"], locale)
+    span = (round(width * 0.03), width - round(width * 0.03))
+    tag_font = fitted_tag_font(headline_face, tag, span[1] - span[0], width)
+    draw_pill(canvas, tag, tag_font, (width / 2, after_y + after_card.height + round(height * 0.045)),
               TAG_FILL, TAG_TEXT, round(width * 0.04), round(width * 0.02), sparkle=True, span=span)
     return canvas.crop((0, 0) + SIZE).convert("RGB")
 

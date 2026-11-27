@@ -1,7 +1,25 @@
 {
   "screenshots": [
     {
-      "file": "01_headshot",
+      "file": "01_poster",
+      "panel": "beforeafter",
+      "before": [
+        "demo_selfie",
+        "demo_man"
+      ],
+      "after_raw": "poster-sunset",
+      "tag": "Heist Poster",
+      "headline": "La star de votre propre casse",
+      "subhead": "Une affiche peinte à la main de vous deux"
+    },
+    {
+      "file": "02_posterboard",
+      "screen": "posterboard",
+      "headline": "Chaque case garde votre visage",
+      "subhead": "Puis faites-en une vidéo à partager"
+    },
+    {
+      "file": "03_headshot",
       "panel": "beforeafter",
       "before": "demo_selfie",
       "after": "demo_headshot",
@@ -10,13 +28,13 @@
       "subhead": "En un geste, résultat pro"
     },
     {
-      "file": "02_presets",
+      "file": "04_presets",
       "screen": "home",
       "headline": "Un geste retouche toute photo",
       "subhead": "Profils, restaurations et plus"
     },
     {
-      "file": "03_restore",
+      "file": "05_restore",
       "panel": "beforeafter",
       "before": "demo_oldphoto",
       "after": "demo_restored",
@@ -25,7 +43,7 @@
       "subhead": "Rayures effacées, couleurs retrouvées"
     },
     {
-      "file": "04_figurine",
+      "file": "06_figurine",
       "panel": "beforeafter",
       "before": "demo_man",
       "after": "demo_figurine",
@@ -34,19 +52,19 @@
       "subhead": "Le look viral, en un geste"
     },
     {
-      "file": "05_refine",
+      "file": "07_refine",
       "screen": "refine",
       "headline": "Puis affinez tout par chat",
       "subhead": "Chaque message modifie votre image"
     },
     {
-      "file": "06_pack",
+      "file": "08_pack",
       "screen": "pack",
       "headline": "Quatre portraits studio d'un coup",
       "subhead": "Choisissez le vôtre pour LinkedIn"
     },
     {
-      "file": "07_pet",
+      "file": "09_pet",
       "panel": "beforeafter",
       "before": "demo_dog",
       "after": "demo_royal_dog",
@@ -55,16 +73,10 @@
       "subhead": "Ou tout ce que vous pouvez décrire"
     },
     {
-      "file": "08_gallery",
+      "file": "10_gallery",
       "screen": "gallery",
       "headline": "1re semaine offerte",
       "subhead": "5 retouches offertes par jour"
-    },
-    {
-      "file": "09_sample",
-      "screen": "start",
-      "headline": "Voyez-le agir en un seul geste",
-      "subhead": "Photo d'exemple, sans inscription"
     }
   ],
   "labels": {

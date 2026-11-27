@@ -1,7 +1,25 @@
 {
   "screenshots": [
     {
-      "file": "01_headshot",
+      "file": "01_poster",
+      "panel": "beforeafter",
+      "before": [
+        "demo_selfie",
+        "demo_man"
+      ],
+      "after_raw": "poster-sunset",
+      "tag": "Heist Poster",
+      "headline": "Bli stjernen i ditt eget kupp",
+      "subhead": "En håndmalt plakat av dere to"
+    },
+    {
+      "file": "02_posterboard",
+      "screen": "posterboard",
+      "headline": "Hvert bilde beholder ansiktet ditt",
+      "subhead": "Lag en video du kan dele hvor som helst"
+    },
+    {
+      "file": "03_headshot",
       "panel": "beforeafter",
       "before": "demo_selfie",
       "after": "demo_headshot",
@@ -10,13 +28,13 @@
       "subhead": "Ett trykk, profesjonelt resultat"
     },
     {
-      "file": "02_presets",
+      "file": "04_presets",
       "screen": "home",
       "headline": "Redigeringer med ett trykk for alle bilder",
       "subhead": "Portretter, restaureringer, figurer og mer"
     },
     {
-      "file": "03_restore",
+      "file": "05_restore",
       "panel": "beforeafter",
       "before": "demo_oldphoto",
       "after": "demo_restored",
@@ -25,7 +43,7 @@
       "subhead": "Riper bort, farge inn"
     },
     {
-      "file": "04_figurine",
+      "file": "06_figurine",
       "panel": "beforeafter",
       "before": "demo_man",
       "after": "demo_figurine",
@@ -34,19 +52,19 @@
       "subhead": "Den virale looken med ett trykk"
     },
     {
-      "file": "05_refine",
+      "file": "07_refine",
       "screen": "refine",
       "headline": "Finjuster det deretter med chat",
       "subhead": "Hver melding redigerer det siste bildet ditt"
     },
     {
-      "file": "06_pack",
+      "file": "08_pack",
       "screen": "pack",
       "headline": "Fire studioportretter på én gang",
       "subhead": "Velg favoritten din til LinkedIn"
     },
     {
-      "file": "07_pet",
+      "file": "09_pet",
       "panel": "beforeafter",
       "before": "demo_dog",
       "after": "demo_royal_dog",
@@ -55,16 +73,10 @@
       "subhead": "Eller alt annet du kan beskrive"
     },
     {
-      "file": "08_gallery",
+      "file": "10_gallery",
       "screen": "gallery",
       "headline": "Den første uken er gratis",
       "subhead": "5 gratis redigeringer om dagen, ingen registrering"
-    },
-    {
-      "file": "09_sample",
-      "screen": "start",
-      "headline": "Se den virke med ett trykk",
-      "subhead": "Start med et eksempelfoto, ingen registrering"
     }
   ],
   "labels": {

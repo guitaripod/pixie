@@ -4,6 +4,7 @@
 # Usage: marketing/shoot.sh <Pixie.app built for iphonesimulator> [locale ...]
 # PX_SIM_UDID picks the simulator and PX_RAW_SUBDIR (e.g. "ipad") nests the captures, which is how the
 # 13-inch iPad set is shot; PX_SCREENS overrides the listing's screen list. Before/after entries in the listing have no "screen" and need no capture.
+# The posterboard screen also writes poster-sunset.png, the localized poster the Heist Poster panel shows.
 set -euo pipefail
 APP=${1:?path to Pixie.app}; shift
 UDID=${PX_SIM_UDID:-B63090D4-6D6F-467D-B504-672EA3E95500}
@@ -22,8 +23,10 @@ for locale in $LOCALES; do
   screens=${PX_SCREENS:-$(python3 -c "import json;print(' '.join(e['screen'] for e in json.load(open('$ROOT/listing/$locale.json'))['screenshots'] if 'screen' in e))")}
   for screen in $screens; do
     xcrun simctl terminate "$UDID" com.guitaripod.Pixie 2>/dev/null || true
-    SIMCTL_CHILD_PX_DEMO=$screen xcrun simctl launch "$UDID" com.guitaripod.Pixie >/dev/null
+    rm -f "$out/done"
+    SIMCTL_CHILD_PX_DEMO=$screen SIMCTL_CHILD_PX_POSTER_EXPORT=$([ "$screen" = posterboard ] && echo "$out") xcrun simctl launch "$UDID" com.guitaripod.Pixie >/dev/null
     sleep ${PX_SETTLE:-4}
+    if [ "$screen" = posterboard ]; then for _ in $(seq 1 30); do [ -f "$out/done" ] && break; sleep 1; done; rm -f "$out/done" "$out/poster-neon.png" "$out/poster-script.png"; fi
     xcrun simctl io "$UDID" screenshot "$out/$screen.png" >/dev/null 2>&1
     echo "$locale/$screen.png"
   done

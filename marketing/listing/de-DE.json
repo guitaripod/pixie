@@ -1,7 +1,25 @@
 {
   "screenshots": [
     {
-      "file": "01_headshot",
+      "file": "01_poster",
+      "panel": "beforeafter",
+      "before": [
+        "demo_selfie",
+        "demo_man"
+      ],
+      "after_raw": "poster-sunset",
+      "tag": "Heist Poster",
+      "headline": "Werde der Star deines eigenen Coups",
+      "subhead": "Ein handgemaltes Poster von euch zwei"
+    },
+    {
+      "file": "02_posterboard",
+      "screen": "posterboard",
+      "headline": "Jedes Bild behält dein Gesicht",
+      "subhead": "Dann als Video teilen, wo du willst"
+    },
+    {
+      "file": "03_headshot",
       "panel": "beforeafter",
       "before": "demo_selfie",
       "after": "demo_headshot",
@@ -10,13 +28,13 @@
       "subhead": "Ein Tipp, fertig"
     },
     {
-      "file": "02_presets",
+      "file": "04_presets",
       "screen": "home",
       "headline": "Ein-Tipp-Edits für jedes Foto",
       "subhead": "Bewerbungsfotos, Restaurierung, Figuren"
     },
     {
-      "file": "03_restore",
+      "file": "05_restore",
       "panel": "beforeafter",
       "before": "demo_oldphoto",
       "after": "demo_restored",
@@ -25,7 +43,7 @@
       "subhead": "Kratzer weg, Farbe rein"
     },
     {
-      "file": "04_figurine",
+      "file": "06_figurine",
       "panel": "beforeafter",
       "before": "demo_man",
       "after": "demo_figurine",
@@ -34,19 +52,19 @@
       "subhead": "Der virale Look, ein Tipp"
     },
     {
-      "file": "05_refine",
+      "file": "07_refine",
       "screen": "refine",
       "headline": "Dann im Chat verfeinern",
       "subhead": "Jede Nachricht bearbeitet dein letztes Bild"
     },
     {
-      "file": "06_pack",
+      "file": "08_pack",
       "screen": "pack",
       "headline": "Vier Bewerbungsfotos auf einmal",
       "subhead": "Wähl dein liebstes für LinkedIn"
     },
     {
-      "file": "07_pet",
+      "file": "09_pet",
       "panel": "beforeafter",
       "before": "demo_dog",
       "after": "demo_royal_dog",
@@ -55,16 +73,10 @@
       "subhead": "Oder alles andere, was du beschreibst"
     },
     {
-      "file": "08_gallery",
+      "file": "10_gallery",
       "screen": "gallery",
       "headline": "Die erste Woche gratis",
       "subhead": "5 Gratis-Bearbeitungen am Tag"
-    },
-    {
-      "file": "09_sample",
-      "screen": "start",
-      "headline": "Sieh es mit einem Tipp in Aktion",
-      "subhead": "Mit Beispielfoto starten, ohne Anmeldung"
     }
   ],
   "labels": {

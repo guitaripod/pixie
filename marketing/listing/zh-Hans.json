@@ -1,7 +1,25 @@
 {
   "screenshots": [
     {
-      "file": "01_headshot",
+      "file": "01_poster",
+      "panel": "beforeafter",
+      "before": [
+        "demo_selfie",
+        "demo_man"
+      ],
+      "after_raw": "poster-sunset",
+      "tag": "Heist Poster",
+      "headline": "主演你自己的犯罪大片",
+      "subhead": "为你们俩绘制手绘风海报"
+    },
+    {
+      "file": "02_posterboard",
+      "screen": "posterboard",
+      "headline": "每一格都保留你的脸",
+      "subhead": "还能做成视频随处分享"
+    },
+    {
+      "file": "03_headshot",
       "panel": "beforeafter",
       "before": "demo_selfie",
       "after": "demo_headshot",
@@ -10,13 +28,13 @@
       "subhead": "一键出专业成片"
     },
     {
-      "file": "02_presets",
+      "file": "04_presets",
       "screen": "home",
       "headline": "一键搞定各种修图",
       "subhead": "证件照、老照片修复、手办"
     },
     {
-      "file": "03_restore",
+      "file": "05_restore",
       "panel": "beforeafter",
       "before": "demo_oldphoto",
       "after": "demo_restored",
@@ -25,7 +43,7 @@
       "subhead": "划痕消失，色彩重现"
     },
     {
-      "file": "04_figurine",
+      "file": "06_figurine",
       "panel": "beforeafter",
       "before": "demo_man",
       "after": "demo_figurine",
@@ -34,19 +52,19 @@
       "subhead": "全网都在玩的一键玩法"
     },
     {
-      "file": "05_refine",
+      "file": "07_refine",
       "screen": "refine",
       "headline": "然后用聊天继续调整",
       "subhead": "每条消息都会修改最新的图"
     },
     {
-      "file": "06_pack",
+      "file": "08_pack",
       "screen": "pack",
       "headline": "一次生成四张证件照",
       "subhead": "挑一张你最满意的发领英"
     },
     {
-      "file": "07_pet",
+      "file": "09_pet",
       "panel": "beforeafter",
       "before": "demo_dog",
       "after": "demo_royal_dog",
@@ -55,16 +73,10 @@
       "subhead": "或者任何你能描述的画面"
     },
     {
-      "file": "08_gallery",
+      "file": "10_gallery",
       "screen": "gallery",
       "headline": "首周免费",
       "subhead": "每天免费 5 次，无需注册"
-    },
-    {
-      "file": "09_sample",
-      "screen": "start",
-      "headline": "一键试试看",
-      "subhead": "用样例照片开始"
     }
   ],
   "labels": {

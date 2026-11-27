@@ -1,7 +1,25 @@
 {
   "screenshots": [
     {
-      "file": "01_headshot",
+      "file": "01_poster",
+      "panel": "beforeafter",
+      "before": [
+        "demo_selfie",
+        "demo_man"
+      ],
+      "after_raw": "poster-sunset",
+      "tag": "Heist Poster",
+      "headline": "내가 주인공인 범죄 영화 포스터",
+      "subhead": "둘이 함께한 손그림 포스터"
+    },
+    {
+      "file": "02_posterboard",
+      "screen": "posterboard",
+      "headline": "모든 컷에 내 얼굴 그대로",
+      "subhead": "영상으로 만들어 어디든 공유"
+    },
+    {
+      "file": "03_headshot",
       "panel": "beforeafter",
       "before": "demo_selfie",
       "after": "demo_headshot",
@@ -10,13 +28,13 @@
       "subhead": "탭 한 번으로 프로급 결과"
     },
     {
-      "file": "02_presets",
+      "file": "04_presets",
       "screen": "home",
       "headline": "탭 한 번으로 사진 편집",
       "subhead": "증명사진부터 피규어까지"
     },
     {
-      "file": "03_restore",
+      "file": "05_restore",
       "panel": "beforeafter",
       "before": "demo_oldphoto",
       "after": "demo_restored",
@@ -25,7 +43,7 @@
       "subhead": "흠집은 지우고 색은 살리고"
     },
     {
-      "file": "04_figurine",
+      "file": "06_figurine",
       "panel": "beforeafter",
       "before": "demo_man",
       "after": "demo_figurine",
@@ -34,19 +52,19 @@
       "subhead": "화제의 그 모습, 탭 한 번에"
     },
     {
-      "file": "05_refine",
+      "file": "07_refine",
       "screen": "refine",
       "headline": "이제 채팅으로 다듬기",
       "subhead": "메시지마다 최근 이미지를 수정"
     },
     {
-      "file": "06_pack",
+      "file": "08_pack",
       "screen": "pack",
       "headline": "증명사진 한 번에 4장",
       "subhead": "마음에 드는 걸로 LinkedIn에"
     },
     {
-      "file": "07_pet",
+      "file": "09_pet",
       "panel": "beforeafter",
       "before": "demo_dog",
       "after": "demo_royal_dog",
@@ -55,16 +73,10 @@
       "subhead": "그 외에도 무엇이든 설명해보세요"
     },
     {
-      "file": "08_gallery",
+      "file": "10_gallery",
       "screen": "gallery",
       "headline": "첫 일주일은 무료",
       "subhead": "매일 5회 무료, 가입 불필요"
-    },
-    {
-      "file": "09_sample",
-      "screen": "start",
-      "headline": "탭 한 번으로 해보세요",
-      "subhead": "샘플 사진으로 무료 시작"
     }
   ],
   "labels": {

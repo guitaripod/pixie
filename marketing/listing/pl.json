@@ -1,7 +1,25 @@
 {
   "screenshots": [
     {
-      "file": "01_headshot",
+      "file": "01_poster",
+      "panel": "beforeafter",
+      "before": [
+        "demo_selfie",
+        "demo_man"
+      ],
+      "after_raw": "poster-sunset",
+      "tag": "Heist Poster",
+      "headline": "Zagraj główną rolę we własnym skoku",
+      "subhead": "Ręcznie malowany plakat was dwojga"
+    },
+    {
+      "file": "02_posterboard",
+      "screen": "posterboard",
+      "headline": "Każdy kadr zachowuje twoją twarz",
+      "subhead": "A potem zrób z niego wideo do udostępnienia"
+    },
+    {
+      "file": "03_headshot",
       "panel": "beforeafter",
       "before": "demo_selfie",
       "after": "demo_headshot",
@@ -10,13 +28,13 @@
       "subhead": "Jedno dotknięcie, gotowe"
     },
     {
-      "file": "02_presets",
+      "file": "04_presets",
       "screen": "home",
       "headline": "Jednym dotknięciem zmień zdjęcie",
       "subhead": "Zdjęcia do CV, renowacje, figurki"
     },
     {
-      "file": "03_restore",
+      "file": "05_restore",
       "panel": "beforeafter",
       "before": "demo_oldphoto",
       "after": "demo_restored",
@@ -25,7 +43,7 @@
       "subhead": "Rysy znikają, kolor wraca"
     },
     {
-      "file": "04_figurine",
+      "file": "06_figurine",
       "panel": "beforeafter",
       "before": "demo_man",
       "after": "demo_figurine",
@@ -34,19 +52,19 @@
       "subhead": "Wiralowy wygląd, jednym dotknięciem"
     },
     {
-      "file": "05_refine",
+      "file": "07_refine",
       "screen": "refine",
       "headline": "Potem dopracuj to na czacie",
       "subhead": "Każda wiadomość edytuje zdjęcie"
     },
     {
-      "file": "06_pack",
+      "file": "08_pack",
       "screen": "pack",
       "headline": "Cztery zdjęcia do CV naraz",
       "subhead": "Wybierz swoje ulubione do LinkedIn"
     },
     {
-      "file": "07_pet",
+      "file": "09_pet",
       "panel": "beforeafter",
       "before": "demo_dog",
       "after": "demo_royal_dog",
@@ -55,16 +73,10 @@
       "subhead": "Albo cokolwiek innego, co opiszesz"
     },
     {
-      "file": "08_gallery",
+      "file": "10_gallery",
       "screen": "gallery",
       "headline": "Pierwszy tydzień za darmo",
       "subhead": "5 darmowych edycji dziennie"
-    },
-    {
-      "file": "09_sample",
-      "screen": "start",
-      "headline": "Zobaczysz to jednym dotknięciem",
-      "subhead": "Zacznij z przykładowym zdjęciem"
     }
   ],
   "labels": {

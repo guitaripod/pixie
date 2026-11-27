@@ -1,7 +1,25 @@
 {
   "screenshots": [
     {
-      "file": "01_headshot",
+      "file": "01_poster",
+      "panel": "beforeafter",
+      "before": [
+        "demo_selfie",
+        "demo_man"
+      ],
+      "after_raw": "poster-sunset",
+      "tag": "Heist Poster",
+      "headline": "Protagoniza tu propio golpe",
+      "subhead": "Un póster pintado a mano de los dos"
+    },
+    {
+      "file": "02_posterboard",
+      "screen": "posterboard",
+      "headline": "Cada viñeta conserva tu cara",
+      "subhead": "Y conviértelo en un video para compartir"
+    },
+    {
+      "file": "03_headshot",
       "panel": "beforeafter",
       "before": "demo_selfie",
       "after": "demo_headshot",
@@ -10,13 +28,13 @@
       "subhead": "Un toque, resultado pro"
     },
     {
-      "file": "02_presets",
+      "file": "04_presets",
       "screen": "home",
       "headline": "Edita cualquier foto en un toque",
       "subhead": "Retratos, restauros, figuras y más"
     },
     {
-      "file": "03_restore",
+      "file": "05_restore",
       "panel": "beforeafter",
       "before": "demo_oldphoto",
       "after": "demo_restored",
@@ -25,7 +43,7 @@
       "subhead": "Adiós rayones, hola color"
     },
     {
-      "file": "04_figurine",
+      "file": "06_figurine",
       "panel": "beforeafter",
       "before": "demo_man",
       "after": "demo_figurine",
@@ -34,19 +52,19 @@
       "subhead": "El look viral, en un toque"
     },
     {
-      "file": "05_refine",
+      "file": "07_refine",
       "screen": "refine",
       "headline": "Después, afina todo por chat",
       "subhead": "Cada mensaje edita tu última imagen"
     },
     {
-      "file": "06_pack",
+      "file": "08_pack",
       "screen": "pack",
       "headline": "Cuatro retratos de una sola vez",
       "subhead": "Elige tu favorito para LinkedIn"
     },
     {
-      "file": "07_pet",
+      "file": "09_pet",
       "panel": "beforeafter",
       "before": "demo_dog",
       "after": "demo_royal_dog",
@@ -55,16 +73,10 @@
       "subhead": "O lo que tú puedas describir"
     },
     {
-      "file": "08_gallery",
+      "file": "10_gallery",
       "screen": "gallery",
       "headline": "Tu primera semana, gratis",
       "subhead": "5 ediciones gratis al día"
-    },
-    {
-      "file": "09_sample",
-      "screen": "start",
-      "headline": "Míralo funcionar en un toque",
-      "subhead": "Prueba con una foto de ejemplo"
     }
   ],
   "labels": {

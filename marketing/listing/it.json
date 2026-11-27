@@ -1,7 +1,25 @@
 {
   "screenshots": [
     {
-      "file": "01_headshot",
+      "file": "01_poster",
+      "panel": "beforeafter",
+      "before": [
+        "demo_selfie",
+        "demo_man"
+      ],
+      "after_raw": "poster-sunset",
+      "tag": "Heist Poster",
+      "headline": "Il protagonista del tuo colpo",
+      "subhead": "Un poster dipinto a mano di voi due"
+    },
+    {
+      "file": "02_posterboard",
+      "screen": "posterboard",
+      "headline": "Ogni riquadro mantiene il tuo volto",
+      "subhead": "Poi trasformalo in un video da condividere"
+    },
+    {
+      "file": "03_headshot",
       "panel": "beforeafter",
       "before": "demo_selfie",
       "after": "demo_headshot",
@@ -10,13 +28,13 @@
       "subhead": "Un tocco, risultato pro"
     },
     {
-      "file": "02_presets",
+      "file": "04_presets",
       "screen": "home",
       "headline": "Un tocco modifica ogni foto",
       "subhead": "Profili, restauri, figurine e altro"
     },
     {
-      "file": "03_restore",
+      "file": "05_restore",
       "panel": "beforeafter",
       "before": "demo_oldphoto",
       "after": "demo_restored",
@@ -25,7 +43,7 @@
       "subhead": "Via i graffi, dentro il colore"
     },
     {
-      "file": "04_figurine",
+      "file": "06_figurine",
       "panel": "beforeafter",
       "before": "demo_man",
       "after": "demo_figurine",
@@ -34,19 +52,19 @@
       "subhead": "Il look virale, in un tocco"
     },
     {
-      "file": "05_refine",
+      "file": "07_refine",
       "screen": "refine",
       "headline": "Poi perfeziona tutto in chat",
       "subhead": "Ogni messaggio modifica la tua immagine"
     },
     {
-      "file": "06_pack",
+      "file": "08_pack",
       "screen": "pack",
       "headline": "Quattro foto profilo in un colpo",
       "subhead": "Scegli la tua preferita per LinkedIn"
     },
     {
-      "file": "07_pet",
+      "file": "09_pet",
       "panel": "beforeafter",
       "before": "demo_dog",
       "after": "demo_royal_dog",
@@ -55,16 +73,10 @@
       "subhead": "O qualsiasi altra cosa tu descriva"
     },
     {
-      "file": "08_gallery",
+      "file": "10_gallery",
       "screen": "gallery",
       "headline": "La prima settimana è gratis",
       "subhead": "5 modifiche gratis al giorno"
-    },
-    {
-      "file": "09_sample",
-      "screen": "start",
-      "headline": "Vedilo funzionare in un tocco",
-      "subhead": "Con foto d'esempio, nessuna iscrizione"
     }
   ],
   "labels": {

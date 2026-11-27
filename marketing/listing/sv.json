@@ -1,7 +1,25 @@
 {
   "screenshots": [
     {
-      "file": "01_headshot",
+      "file": "01_poster",
+      "panel": "beforeafter",
+      "before": [
+        "demo_selfie",
+        "demo_man"
+      ],
+      "after_raw": "poster-sunset",
+      "tag": "Heist Poster",
+      "headline": "Bli stjärnan i din egen stöt",
+      "subhead": "En handmålad affisch av er två"
+    },
+    {
+      "file": "02_posterboard",
+      "screen": "posterboard",
+      "headline": "Varje ruta behåller ditt ansikte",
+      "subhead": "Gör sedan en video att dela var som helst"
+    },
+    {
+      "file": "03_headshot",
       "panel": "beforeafter",
       "before": "demo_selfie",
       "after": "demo_headshot",
@@ -10,13 +28,13 @@
       "subhead": "Ett tryck, proffsresultat"
     },
     {
-      "file": "02_presets",
+      "file": "04_presets",
       "screen": "home",
       "headline": "Redigeringar med ett tryck för alla foton",
       "subhead": "Porträtt, restaureringar, figurer och mer"
     },
     {
-      "file": "03_restore",
+      "file": "05_restore",
       "panel": "beforeafter",
       "before": "demo_oldphoto",
       "after": "demo_restored",
@@ -25,7 +43,7 @@
       "subhead": "Repor bort, färg in"
     },
     {
-      "file": "04_figurine",
+      "file": "06_figurine",
       "panel": "beforeafter",
       "before": "demo_man",
       "after": "demo_figurine",
@@ -34,19 +52,19 @@
       "subhead": "Den virala looken med ett tryck"
     },
     {
-      "file": "05_refine",
+      "file": "07_refine",
       "screen": "refine",
       "headline": "Förfina sedan i chatten",
       "subhead": "Varje meddelande redigerar din senaste bild"
     },
     {
-      "file": "06_pack",
+      "file": "08_pack",
       "screen": "pack",
       "headline": "Fyra studioporträtt på en gång",
       "subhead": "Välj ditt favoritporträtt för LinkedIn"
     },
     {
-      "file": "07_pet",
+      "file": "09_pet",
       "panel": "beforeafter",
       "before": "demo_dog",
       "after": "demo_royal_dog",
@@ -55,16 +73,10 @@
       "subhead": "Eller allt annat du kan beskriva"
     },
     {
-      "file": "08_gallery",
+      "file": "10_gallery",
       "screen": "gallery",
       "headline": "Din första vecka är gratis",
       "subhead": "5 gratis redigeringar om dagen, ingen registrering"
-    },
-    {
-      "file": "09_sample",
-      "screen": "start",
-      "headline": "Se den fungera med ett tryck",
-      "subhead": "Börja med ett exempelfoto, ingen registrering"
     }
   ],
   "labels": {
