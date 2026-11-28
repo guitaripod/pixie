@@ -53,6 +53,7 @@ final class CreditStoreViewController: UIViewController {
     private var cancellables = Set<AnyCancellable>()
     private var packs: [StorePackDisplay] = []
     private var selectedPackId = StorePackDisplay.plusID
+    private var hasChosenPack = false
     private var plus: StorePackDisplay?
     private var hasPlus = false
     private var isConfirmingPurchase = false
@@ -517,7 +518,8 @@ final class CreditStoreViewController: UIViewController {
         if packsState == .loaded && !isConfirmingPurchase { reloadPacks() }
     }
 
-    /// Plus first while the person does not hold it, then the packs.
+    /// Plus first while the person does not hold it, then the packs. Plus stays the selected choice until the person
+    /// picks another, even when its product arrives after the packs.
     private var choices: [StorePackDisplay] {
         (hasPlus ? [] : [plus].compactMap { $0 }) + packs
     }
@@ -527,7 +529,9 @@ final class CreditStoreViewController: UIViewController {
         applyPacksState()
         packsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
         let choices = choices
-        if choices.first(where: { $0.id == selectedPackId }) == nil {
+        if !hasChosenPack, !isPurchasing, !isConfirmingPurchase, choices.contains(where: \.isPlus) {
+            selectedPackId = StorePackDisplay.plusID
+        } else if choices.first(where: { $0.id == selectedPackId }) == nil {
             selectedPackId = choices.first?.id ?? selectedPackId
         }
         for pack in choices {
@@ -550,6 +554,7 @@ final class CreditStoreViewController: UIViewController {
     private func select(packId: String) {
         guard !isPurchasing else { return }
         HapticsManager.shared.selection()
+        hasChosenPack = true
         selectedPackId = packId
         for case let card as PackCardView in packsStack.arrangedSubviews {
             card.isSelectedPack = card.packId == packId
