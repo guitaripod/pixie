@@ -70,14 +70,34 @@ struct PosterTests {
         Runway(state: state, days: 7, dailyLimit: 5, todayRemaining: today, resetsAt: "2026-11-28T00:00:00Z", endsAt: nil)
     }
 
-    @Test func thePixieWeekPaysForAWholePosterAndBoughtEditsTopUpWhatItCannot() {
-        let free = PosterCost(panels: 4, summary: summary(runway: runway(.active, today: 5)), balanceEdits: 0)
-        #expect(free == PosterCost(panels: 4, summary: summary(runway: runway(.available, today: 5)), balanceEdits: 0))
-        #expect(free.isFree && free.isCovered && free.total == 4 && free.paid == 0)
+    @Test func thePixieWeekAlonePaintsOnlyTheOpeningSceneAndSealsTheRest() {
+        for state in [Runway.State.available, .active] {
+            let taste = PosterCost(panels: 4, summary: summary(runway: runway(state, today: 5)), balanceEdits: 0)
+            #expect(taste.paintable == [0] && taste.sealed == [1, 2, 3])
+            #expect(taste.isTaste && !taste.isCovered && !taste.isFree)
+            #expect(taste.free == 1 && taste.paid == 0 && taste.missing == 3)
+        }
+        let rest = PosterCost(slots: [1, 2, 3], summary: summary(runway: runway(.active, today: 4)), balanceEdits: 0)
+        #expect(rest.paintable.isEmpty && rest.sealed == [1, 2, 3] && rest.missing == 3 && !rest.isTaste)
+        let reshoot = PosterCost(slots: [0], summary: summary(runway: runway(.active, today: 2)), balanceEdits: 0)
+        #expect(reshoot.paintable == [0] && reshoot.sealed.isEmpty && reshoot.isFree && !reshoot.isTaste)
+        let spentToday = PosterCost(panels: 4, summary: summary(runway: runway(.active, today: 0)), balanceEdits: 0)
+        #expect(spentToday.paintable.isEmpty && spentToday.sealed == [0, 1, 2, 3] && spentToday.missing == 4)
+        let ended = PosterCost(panels: 3, summary: summary(runway: runway(.ended, today: 5)), balanceEdits: 0)
+        #expect(ended.paintable.isEmpty && ended.missing == 3 && !ended.isTaste)
+        let six = PosterCost(panels: 6, summary: summary(runway: runway(.active, today: 5)), balanceEdits: 0)
+        #expect(six.paintable == [0] && six.sealed.count == 5)
+    }
+
+    @Test func boughtEditsOpenTheWholePosterAndThePixieWeekStillPaysFirst() {
+        let bought = PosterCost(panels: 4, summary: summary(runway: runway(.active, today: 5)), balanceEdits: 1)
+        #expect(bought.paintable == [0, 1, 2, 3] && bought.sealed.isEmpty && bought.isFree && !bought.isTaste)
         let mixed = PosterCost(panels: 6, summary: summary(runway: runway(.active, today: 2)), balanceEdits: 10)
         #expect(mixed.free == 2 && mixed.paid == 4 && mixed.missing == 0 && !mixed.isFree)
         let short = PosterCost(panels: 4, summary: summary(runway: runway(.active, today: 1)), balanceEdits: 1)
-        #expect(short.missing == 2 && !short.isCovered)
+        #expect(short.missing == 2 && !short.isCovered && short.paintable.isEmpty && short.sealed == [0, 1, 2, 3])
+        let finishing = PosterCost(slots: [1, 2, 3], summary: summary(runway: runway(.active, today: 4)), balanceEdits: 10)
+        #expect(finishing.paintable == [1, 2, 3] && finishing.isFree)
     }
 
     @Test func plusPaysBeforeTheBalanceAndAnEndedWeekPaysNothing() {
@@ -85,8 +105,12 @@ struct PosterTests {
         #expect(plus.free == 4 && plus.paid == 1 && plus.missing == 1)
         let ended = PosterCost(panels: 3, summary: summary(runway: runway(.ended, today: 5)), balanceEdits: 3)
         #expect(ended.free == 0 && ended.paid == 3 && ended.isCovered)
+        let plusCovers = PosterCost(panels: 4, summary: summary(premium: Allowance(limit: 60, remaining: 60, resetsAt: "x")), balanceEdits: 0)
+        #expect(plusCovers.paintable == [0, 1, 2, 3] && plusCovers.isFree && plusCovers.sealed.isEmpty)
+        let plusSpent = PosterCost(panels: 4, summary: summary(premium: Allowance(limit: 60, remaining: 0, resetsAt: "x"), runway: runway(.active, today: 5)), balanceEdits: 0)
+        #expect(plusSpent.paintable.isEmpty && plusSpent.missing == 4)
         let unknown = PosterCost(panels: 3, summary: nil, balanceEdits: 0)
-        #expect(unknown.total == 3 && unknown.missing == 3)
+        #expect(unknown.total == 3 && unknown.missing == 3 && unknown.paintable.isEmpty)
     }
 
     @Test func aCropKeepsTheTargetShapeAndTheFacesInside() {

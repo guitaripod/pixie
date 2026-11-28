@@ -158,33 +158,51 @@ public enum PosterPrompt {
     }
 }
 
-/// How a poster of `panels` standard images would be paid, mirroring mako's order per request: the Plus allowance or
-/// the Pixie Week's edits for today first, then bought edits.
+/// How the slots of a poster would be paid. With Plus or bought edits it mirrors mako's order per request: the Plus
+/// allowance or the Pixie Week's edits for today first, then bought edits. A person who holds neither is on the
+/// Pixie Week alone, and the week paints only a poster's opening scene: every other slot stays sealed until Plus or
+/// a pack of edits.
 public struct PosterCost: Sendable, Equatable {
+    /// The slot the Pixie Week paints for a person with neither Plus nor bought edits: the layout's biggest panel.
+    public static let openingSlot = 0
+
     public let total: Int
     public let free: Int
     public let paid: Int
     public let missing: Int
+    /// The slots to paint now: all of them when they are covered, the opening scene alone as a taste, or none.
+    public let paintable: [Int]
+    /// The slots that wait for Plus or more edits.
+    public let sealed: [Int]
+
+    public init(slots: [Int], summary: EditsSummary?, balanceEdits: Int) {
+        let perPanel = max(1, summary?.edits(forTier: EditTier.standard) ?? 1)
+        let balance = max(0, balanceEdits)
+        let weekToday = summary?.runway.flatMap { $0.isOpen ? max(0, $0.todayRemaining) : nil } ?? 0
+        total = slots.count * perPanel
+        if summary?.premium == nil, balance == 0 {
+            let opens = slots.contains(Self.openingSlot) && weekToday >= perPanel
+            free = opens ? perPanel : 0
+            paid = 0
+            paintable = opens ? [Self.openingSlot] : []
+        } else {
+            free = min(total, max(0, summary?.premium?.remaining ?? weekToday))
+            paid = min(total - free, balance)
+            paintable = free + paid == total ? slots : []
+        }
+        missing = total - free - paid
+        let painted = paintable
+        sealed = slots.filter { !painted.contains($0) }
+    }
 
     public init(panels: Int, summary: EditsSummary?, balanceEdits: Int) {
-        let perPanel = summary?.edits(forTier: EditTier.standard) ?? 1
-        total = max(0, panels) * max(1, perPanel)
-        let allowance: Int
-        if let premium = summary?.premium {
-            allowance = premium.remaining
-        } else if let runway = summary?.runway, runway.isOpen {
-            allowance = runway.todayRemaining
-        } else {
-            allowance = 0
-        }
-        free = min(total, max(0, allowance))
-        let remaining = total - free
-        paid = min(remaining, max(0, balanceEdits))
-        missing = remaining - paid
+        self.init(slots: Array(0..<max(0, panels)), summary: summary, balanceEdits: balanceEdits)
     }
 
     public var isCovered: Bool { missing == 0 }
     public var isFree: Bool { total > 0 && free == total }
+    /// The Pixie Week paints the opening scene and the rest of these slots stay sealed.
+    public var isTaste: Bool { !paintable.isEmpty && !sealed.isEmpty }
 }
 
 /// Where to cut a generated panel so it fills its slot without losing the faces in it.
