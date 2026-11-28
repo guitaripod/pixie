@@ -1,16 +1,23 @@
 import UIKit
 
+/// The card that stands where a picture is being made: a portal that opens when the request is sent, breathes while
+/// the model works, and is replaced by the result, which `AssistantMessageCell` blooms out of a portal of its own
+/// in the same place.
 class LoadingMessageCell: ChatColumnCell {
     static let identifier = "LoadingMessageCell"
     private let container = UIView()
     private let card = SurfaceView(style: .card, cornerRadius: 24)
-    private let shimmer = ShimmerView()
-    private let sparkle = IconBadge(symbol: "sparkles", size: 56)
+    private let portal = PortalView()
+    private let captions = UIStackView()
     private let titleLabel = UILabel()
     private let elapsedLabel = UILabel()
     private var startedAt = Date()
     private var timer: Timer?
+    private var breathTimer: Timer?
+    private var hasOpened = false
     private var sizingConstraints: [NSLayoutConstraint] = []
+    private static let freshRequestAge: TimeInterval = 1.5
+    private static let captionsMinimumHeight: CGFloat = 170
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -23,39 +30,42 @@ class LoadingMessageCell: ChatColumnCell {
         container.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(container)
         container.addSubview(card)
-        card.contentView.addSubview(shimmer)
-        shimmer.pinEdges(to: card.contentView)
+        card.contentView.addSubview(portal)
+        portal.pinEdges(to: card.contentView)
+        portal.layer.cornerRadius = 24
 
-        titleLabel.apply(.headline)
+        titleLabel.apply(.headline, color: .white)
         titleLabel.textAlignment = .center
-        elapsedLabel.apply(.footnote)
+        elapsedLabel.apply(.footnote, color: UIColor(white: 1, alpha: 0.72))
         elapsedLabel.textAlignment = .center
         elapsedLabel.font = UIFont.monospacedDigitSystemFont(ofSize: elapsedLabel.font.pointSize, weight: .medium)
         elapsedLabel.adjustsFontForContentSizeCategory = true
         elapsedLabel.hideFromAccessibility()
 
-        let stack = UIStackView(arrangedSubviews: [sparkle, titleLabel, elapsedLabel])
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        stack.axis = .vertical
-        stack.alignment = .center
-        stack.spacing = Theme.Space.sm
-        stack.setCustomSpacing(Theme.Space.md, after: sparkle)
-        card.contentView.addSubview(stack)
+        captions.addArrangedSubview(titleLabel)
+        captions.addArrangedSubview(elapsedLabel)
+        captions.translatesAutoresizingMaskIntoConstraints = false
+        captions.axis = .vertical
+        captions.alignment = .center
+        captions.spacing = Theme.Space.xs
+        card.contentView.addSubview(captions)
         NSLayoutConstraint.activate([
             container.topAnchor.constraint(equalTo: column.topAnchor),
             container.bottomAnchor.constraint(equalTo: column.bottomAnchor),
             container.leadingAnchor.constraint(equalTo: column.leadingAnchor),
             container.trailingAnchor.constraint(equalTo: column.trailingAnchor),
-            stack.centerXAnchor.constraint(equalTo: card.contentView.centerXAnchor),
-            stack.centerYAnchor.constraint(equalTo: card.contentView.centerYAnchor),
-            stack.leadingAnchor.constraint(greaterThanOrEqualTo: card.contentView.leadingAnchor, constant: Theme.Space.lg),
-            stack.trailingAnchor.constraint(lessThanOrEqualTo: card.contentView.trailingAnchor, constant: -Theme.Space.lg),
-            stack.topAnchor.constraint(greaterThanOrEqualTo: card.contentView.topAnchor, constant: Theme.Space.lg),
-            stack.bottomAnchor.constraint(lessThanOrEqualTo: card.contentView.bottomAnchor, constant: -Theme.Space.lg)
+            captions.centerXAnchor.constraint(equalTo: card.contentView.centerXAnchor),
+            captions.leadingAnchor.constraint(greaterThanOrEqualTo: card.contentView.leadingAnchor, constant: Theme.Space.lg),
+            captions.trailingAnchor.constraint(lessThanOrEqualTo: card.contentView.trailingAnchor, constant: -Theme.Space.lg),
+            captions.bottomAnchor.constraint(equalTo: card.contentView.bottomAnchor, constant: -Theme.Space.lg)
         ])
-        shimmer.layer.cornerRadius = 24
-        shimmer.backgroundColor = Theme.Color.accentSoft
         describe(String(localized: "Generating image"), traits: .staticText)
+    }
+
+    /// A card too short to hold the words under the portal shows the portal alone; VoiceOver still says it.
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        captions.isHidden = card.bounds.height < Self.captionsMinimumHeight
     }
 
     /// With `actionsBeside` the card sits where the picture will, left of the room the result's
@@ -71,13 +81,25 @@ class LoadingMessageCell: ChatColumnCell {
 
     func startAnimating() {
         startTimer()
-        startPulse()
+        portal.start()
+        openIfFresh()
+    }
+
+    /// A request sent a moment ago opens the portal from a point with a rise in the hand; a card that scrolls back
+    /// into view, or a conversation opened while it waits, shows the portal already open.
+    private func openIfFresh() {
+        guard !hasOpened, window != nil else { return }
+        hasOpened = true
+        guard Date().timeIntervalSince(startedAt) < Self.freshRequestAge else { return }
+        portal.open()
+        PortalHaptics.shared.open()
     }
 
     override func prepareForReuse() {
         super.prepareForReuse()
         stopTimer()
-        sparkle.layer.removeAllAnimations()
+        portal.stop()
+        hasOpened = false
     }
 
     override func didMoveToWindow() {
@@ -91,36 +113,28 @@ class LoadingMessageCell: ChatColumnCell {
 
     private func startTimer() {
         guard timer == nil else { return }
-        let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in self?.updateElapsed() }
+        let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.updateElapsed() }
+        }
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
+        guard !Motion.isReduced else { return }
+        let breath = Timer(timeInterval: PortalView.breathPeriod, repeats: true) { _ in
+            MainActor.assumeIsolated { PortalHaptics.shared.breath() }
+        }
+        RunLoop.main.add(breath, forMode: .common)
+        breathTimer = breath
     }
 
     private func stopTimer() {
         timer?.invalidate()
         timer = nil
+        breathTimer?.invalidate()
+        breathTimer = nil
     }
 
     private func updateElapsed() {
         let seconds = max(0, Int(Date().timeIntervalSince(startedAt)))
         elapsedLabel.text = String(format: "%d:%02d", seconds / 60, seconds % 60)
-    }
-
-    private func startPulse() {
-        sparkle.layer.removeAllAnimations()
-        guard !Motion.isReduced else { return }
-        let scale = CABasicAnimation(keyPath: "transform.scale")
-        scale.fromValue = 0.92
-        scale.toValue = 1.08
-        let fade = CABasicAnimation(keyPath: "opacity")
-        fade.fromValue = 0.7
-        fade.toValue = 1
-        let group = CAAnimationGroup()
-        group.animations = [scale, fade]
-        group.duration = 1.1
-        group.autoreverses = true
-        group.repeatCount = .infinity
-        group.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-        sparkle.layer.add(group, forKey: "pulse")
     }
 }

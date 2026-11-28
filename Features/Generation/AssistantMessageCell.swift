@@ -123,6 +123,7 @@ class AssistantMessageCell: ChatColumnCell {
         return stack
     }()
     private var imageViews: [UIImageView] = []
+    private var imageCard: UIView?
     private var actionRow: ResultActionRow?
     private var actionButtons: [ResultAction: ResultActionButton] = [:]
     private var canCompare = false
@@ -151,6 +152,9 @@ class AssistantMessageCell: ChatColumnCell {
         super.prepareForReuse()
         contentStackView.alpha = 1
         contentStackView.transform = .identity
+        imageCard?.alpha = 1
+        actionRow?.alpha = 1
+        actionRow?.transform = .identity
         actionButtons.values.forEach { $0.reset() }
     }
 
@@ -164,6 +168,7 @@ class AssistantMessageCell: ChatColumnCell {
         imageViews.removeAll()
         actionButtons.removeAll()
         actionRow = nil
+        imageCard = nil
         self.actionsBeside = actionsBeside
         contentStackView.alignment = actionsBeside ? .center : .fill
         isAccessibilityElement = false
@@ -189,13 +194,27 @@ class AssistantMessageCell: ChatColumnCell {
         }
     }
 
+    /// A result that arrives while the transcript is open blooms out of a portal standing where the generating
+    /// card stood: the picture grows from the portal's opening, petals of light unfold around it, the hand feels
+    /// the swell, and the actions rise in once the picture has settled. The picture is hidden until the cell is in
+    /// place so it never shows whole for a frame first.
     func playReveal() {
-        guard !Motion.isReduced else { return }
-        contentStackView.alpha = 0
-        contentStackView.transform = CGAffineTransform(scaleX: 0.96, y: 0.96)
-        Motion.spring(0.6, damping: 0.85, options: [.allowUserInteraction]) {
-            self.contentStackView.alpha = 1
-            self.contentStackView.transform = .identity
+        guard !Motion.isReduced, let card = imageCard, let row = actionRow else { return }
+        UIView.performWithoutAnimation {
+            card.alpha = 0
+            row.alpha = 0
+            row.transform = CGAffineTransform(translationX: 0, y: 10)
+        }
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.imageCard === card else { return }
+            self.layoutIfNeeded()
+            UIView.performWithoutAnimation { card.alpha = 1 }
+            PortalBloom.play(revealing: card, cornerRadius: Self.cardRadius)
+            PortalHaptics.shared.bloom()
+            Motion.spring(0.55, delay: PortalBloom.peak, damping: 0.82, options: [.allowUserInteraction]) {
+                row.alpha = 1
+                row.transform = .identity
+            }
         }
     }
 
@@ -259,6 +278,7 @@ class AssistantMessageCell: ChatColumnCell {
     /// two columns inside the same card, 6 points apart, so four headshots fit the screen.
     private func makeImageCard(_ images: [UIImage], maxImageHeight: CGFloat) -> UIView {
         let card = SurfaceView(style: .card, cornerRadius: Self.cardRadius)
+        imageCard = card
         let container = UIView()
         container.translatesAutoresizingMaskIntoConstraints = false
         container.addSubview(card)

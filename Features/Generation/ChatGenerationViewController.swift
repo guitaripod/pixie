@@ -55,6 +55,7 @@ class ChatGenerationViewController: UIViewController {
         case home(UIImage)
         case compose(UIImage, String)
         case conversation([ChatMessage])
+        case reveal([ChatMessage])
     }
     var demoMode: DemoScenario?
     #endif
@@ -198,6 +199,9 @@ class ChatGenerationViewController: UIViewController {
             messages = []
         case .conversation(let conversation):
             messages = conversation
+        case .reveal(let finished):
+            messages = Array(finished.prefix(1)) + [ChatMessage(role: .loading)]
+            landDemoResult(finished)
         }
         chatView.setMessages(messages, animated: false)
         if messages.last?.role == .loading {

@@ -28,6 +28,7 @@ nonisolated enum DemoMode: String {
     case launchfailure
     case splash
     case generating
+    case reveal
     case notice
     case poster
     case posterboard
@@ -341,6 +342,9 @@ enum DemoRootBuilder {
             return split(DemoLaunch(scenario: .conversation(DemoChatBuilder.presetConversation(presetID: "headshot-pack", before: "demo_man", after: ["demo_pack_1", "demo_pack_2", "demo_pack_3", "demo_pack_4"]))))
         case .pet:
             return split(DemoLaunch(scenario: .conversation(DemoChatBuilder.presetConversation(presetID: "pet-portrait", before: "demo_dog", after: ["demo_royal_dog"]))))
+        case .reveal:
+            let finished = DemoChatBuilder.presetConversation(presetID: "pet-portrait", before: "demo_dog", after: ["demo_royal_dog"])
+            return split(DemoLaunch(scenario: .reveal(finished)))
         case .generating:
             let preset = EditPreset.preset(id: "restore")
             let source = DemoMode.image("demo_oldphoto")

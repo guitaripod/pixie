@@ -23,6 +23,8 @@ final class PosterBoardViewController: UIViewController {
     private var teaser: UIImage?
     private var teaserFile: String?
     private var awaitsUnlock = false
+    private var portal: PortalView?
+    private var portalSlot: Int?
     private var isOpeningStore = false
     private var balanceObserver: AnyCancellable?
     #if DEBUG
@@ -192,6 +194,13 @@ final class PosterBoardViewController: UIViewController {
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
         applyArrangement()
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        if let portalSlot, let frame = frame(ofSlot: portalSlot), portal?.frame != frame {
+            portal?.frame = frame
+        }
     }
 
     /// A wide window (an iPad in landscape, a large split) puts the poster beside its controls, filling the height,
@@ -408,6 +417,7 @@ final class PosterBoardViewController: UIViewController {
             let scene = sceneTitle(slot)
             setStatus(String(localized: "Painting \(scene) · \(shootDone + 1) of \(shootTotal)"))
             rerender(animated: false)
+            openPortal(over: slot)
         case .finished(let slot, let panel, let image, let faces):
             shootDone += 1
             project.panels.removeAll { $0.slot == slot }
@@ -416,13 +426,15 @@ final class PosterBoardViewController: UIViewController {
             facesByFile[panel.file] = faces
             PosterLibrary.shared.save(project)
             PosterLibrary.shared.pruneUnusedPanels(of: project)
-            HapticManager.shared.impact(.click)
             rerender(animated: true)
+            bloom(image, faces: faces, into: slot)
         case .declined(let slot):
             shootDone += 1
             declinedSlots.insert(slot)
+            closePortal()
         case .failed(let error):
             activeSlot = nil
+            closePortal()
             shootingSlots = []
             sealedSlots = currentSeal()
             rerender(animated: false)
@@ -435,6 +447,7 @@ final class PosterBoardViewController: UIViewController {
             HapticManager.shared.impact(.error)
         case .completed(let declined):
             activeSlot = nil
+            closePortal()
             shootingSlots = []
             sealedSlots = currentSeal()
             rerender(animated: false)
@@ -457,6 +470,59 @@ final class PosterBoardViewController: UIViewController {
             } else {
                 setStatus(String(localized: "Tap Try Again to paint the rest."), retry: true)
             }
+        }
+    }
+
+    /// Where a slot of the layout sits in the poster view.
+    private func frame(ofSlot slot: Int) -> CGRect? {
+        guard project.layout.slots.indices.contains(slot), posterView.bounds.width > 0 else { return nil }
+        let scale = posterView.bounds.width / project.layout.canvasSize.width
+        let slotFrame = project.layout.slots[slot]
+        return CGRect(x: slotFrame.minX * scale, y: slotFrame.minY * scale, width: slotFrame.width * scale, height: slotFrame.height * scale)
+    }
+
+    /// The scene being painted shows the portal the rest of the app makes pictures in, opening with a rise in the
+    /// hand, in place of its placeholder.
+    private func openPortal(over slot: Int) {
+        closePortal()
+        guard let frame = frame(ofSlot: slot) else { return }
+        let portal = PortalView(frame: frame)
+        posterView.addSubview(portal)
+        portal.layoutIfNeeded()
+        portal.start()
+        portal.open()
+        PortalHaptics.shared.open()
+        self.portal = portal
+        portalSlot = slot
+    }
+
+    private func closePortal() {
+        portal?.removeFromSuperview()
+        portal = nil
+        portalSlot = nil
+    }
+
+    /// A painted scene blooms out of its portal: a copy of the panel, cut as the poster cuts it, grows from the
+    /// portal's opening over its slot and is removed once the poster underneath shows the same panel.
+    private func bloom(_ image: UIImage, faces: [CGRect], into slot: Int) {
+        closePortal()
+        guard !Motion.isReduced, let frame = frame(ofSlot: slot) else {
+            HapticManager.shared.impact(.click)
+            return
+        }
+        let scale = traitCollection.displayScale
+        let size = CGSize(width: frame.width * scale, height: frame.height * scale)
+        Task {
+            let panel = await Task.detached(priority: .userInitiated) { PosterRenderer.renderPanel(image, faces: faces, size: size) }.value
+            guard let current = self.frame(ofSlot: slot) else { return }
+            let host = UIView(frame: current)
+            host.isUserInteractionEnabled = false
+            let picture = UIImageView(image: panel)
+            picture.frame = host.bounds
+            host.addSubview(picture)
+            posterView.addSubview(host)
+            PortalHaptics.shared.bloom()
+            PortalBloom.play(revealing: picture, cornerRadius: 0) { host.removeFromSuperview() }
         }
     }
 
@@ -722,6 +788,7 @@ final class PosterBoardViewController: UIViewController {
             board.loadViewIfNeeded()
             board.statusLabel.text = String(localized: "Painting \(board.sceneTitle(activeSlot)) · \(activeSlot + 1) of \(project.layout.panelCount)")
             board.spinner.startAnimating()
+            board.playDemoPanel(activeSlot)
         } else {
             board.loadViewIfNeeded()
             board.statusLabel.text = String(localized: "Your poster is ready. Tap a panel to reshoot it.")
@@ -731,6 +798,26 @@ final class PosterBoardViewController: UIViewController {
 
     func unlockForTesting() {
         unlockTapped()
+    }
+
+    /// In a capture of a poster being painted, the scene in hand shows its portal once the board is on screen and
+    /// lands after `PX_REVEAL_DELAY` seconds (4), keeping nothing on the device.
+    private func playDemoPanel(_ slot: Int) {
+        let delay = ProcessInfo.processInfo.environment["PX_REVEAL_DELAY"].flatMap(Double.init) ?? 4
+        Task {
+            try? await Task.sleep(for: .seconds(1))
+            view.layoutIfNeeded()
+            openPortal(over: slot)
+            try? await Task.sleep(for: .seconds(delay))
+            guard let image = imagesByFile["demo-\(slot)"] else { return }
+            let faces = await PosterFaces.faces(in: image)
+            project.panels.append(PosterPanel(slot: slot, sceneID: project.sceneIDs[slot], file: "demo-\(slot)", shape: project.layout.shapes[slot]))
+            facesByFile["demo-\(slot)"] = faces
+            activeSlot = nil
+            spinner.stopAnimating()
+            rerender(animated: true)
+            bloom(image, faces: faces, into: slot)
+        }
     }
     #endif
 }
