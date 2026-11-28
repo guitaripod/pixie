@@ -21201,194 +21201,6 @@
         }
       }
     },
-    "Your first edit starts your Pixie Week: %lld free edits a day for %lld days, no sign-up. Then keep going with Plus or a pack that never expires." : {
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Din første redigering starter din Pixie Week: %lld gratis redigeringer om dagen i %lld dage, uden tilmelding. Fortsæt derefter med Plus eller en pakke, der aldrig udløber."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine erste Bearbeitung startet deine Pixie Week: %1$lld Gratis-Bearbeitungen pro Tag für %2$lld Tage, ohne Anmeldung. Danach geht es mit Plus oder einem Paket weiter, das nie verfällt."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu primera edición inicia tu Pixie Week: %1$lld ediciones gratis al día durante %2$lld días, sin registro. Después sigue con Plus o con un paquete que nunca caduca."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pixie Week alkaa ensimmäisestä muokkauksestasi: %lld ilmaista muokkausta päivässä %lld päivän ajan ilman rekisteröitymistä. Sen jälkeen jatka Plus-tilauksella tai paketilla, joka ei vanhene koskaan."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre première retouche lance votre Pixie Week : %1$lld retouches offertes par jour pendant %2$lld jours, sans inscription. Ensuite, continuez avec Plus ou un pack qui n'expire jamais."
-          }
-        },
-        "is" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fyrsta breytingin þín ræsir Pixie Week: %lld ókeypis breytingar á dag í %lld daga, án skráningar. Svo heldurðu áfram með Plus eða inneignarpakka sem rennur aldrei út."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La prima modifica avvia la tua Pixie Week: %1$lld modifiche gratis al giorno per %2$lld giorni, senza registrazione. Poi continua con Plus o con un pacchetto che non scade mai."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最初の編集でPixie Weekが始まります。%2$lld日間、毎日%1$lld回まで無料、登録不要。その後はPlusか期限のないパックで続けられます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "첫 편집과 함께 Pixie Week가 시작돼요. %2$lld일 동안 매일 %1$lld회 무료, 가입 필요 없음. 이후에는 Plus나 기한 없는 팩으로 계속하세요."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Din første redigering starter Pixie Week: %lld gratis redigeringer per dag i %lld dager, uten registrering. Deretter kan du fortsette med Plus eller en pakke som aldri utløper."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pierwsza edycja uruchamia Twój Pixie Week: %1$lld darmowych edycji dziennie przez %2$lld dni, bez rejestracji. Potem kontynuuj z Plus albo pakietem, który nigdy nie wygasa."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua primeira edição inicia sua Pixie Week: %1$lld edições grátis por dia durante %2$lld dias, sem cadastro. Depois, continue com o Plus ou um pacote que nunca expira."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Din första redigering startar din Pixie Week: %lld gratis redigeringar om dagen i %lld dagar, utan registrering. Fortsätt sedan med Plus eller ett paket som aldrig upphör."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第一次编辑即开启 Pixie Week：%2$lld 天内每天免费 %1$lld 次，无需注册。之后可使用 Plus 或永不过期的套餐继续。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第一次編輯即開啟 Pixie Week：%2$lld 天內每天免費 %1$lld 次，無需註冊。之後可使用 Plus 或永不過期的套組繼續。"
-          }
-        }
-      }
-    },
-    "Your first edit starts your Pixie Week: %lld free edits a day for %lld days, with nothing to sign up for." : {
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Din første redigering starter din Pixie Week: %lld gratis redigeringer om dagen i %lld dage, uden at skulle tilmelde dig noget."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine erste Bearbeitung startet deine Pixie Week: %1$lld Gratis-Bearbeitungen pro Tag für %2$lld Tage, ganz ohne Anmeldung."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu primera edición inicia tu Pixie Week: %1$lld ediciones gratis al día durante %2$lld días, sin registrarte."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pixie Week alkaa ensimmäisestä muokkauksestasi: %lld ilmaista muokkausta päivässä %lld päivän ajan, eikä sinun tarvitse rekisteröityä mihinkään."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre première retouche lance votre Pixie Week : %1$lld retouches offertes par jour pendant %2$lld jours, sans inscription."
-          }
-        },
-        "is" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fyrsta breytingin þín ræsir Pixie Week: %lld ókeypis breytingar á dag í %lld daga, án þess að þurfa að skrá sig."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La prima modifica avvia la tua Pixie Week: %1$lld modifiche gratis al giorno per %2$lld giorni, senza registrazione."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最初の編集でPixie Weekが始まります。%2$lld日間、毎日%1$lld回まで無料で、登録は不要です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "첫 편집과 함께 Pixie Week가 시작돼요. %2$lld일 동안 매일 %1$lld회 무료이며 가입이 필요 없어요."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Din første redigering starter Pixie Week: %lld gratis redigeringer per dag i %lld dager, uten noe å registrere deg for."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pierwsza edycja uruchamia Twój Pixie Week: %1$lld darmowych edycji dziennie przez %2$lld dni, bez rejestracji."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua primeira edição inicia sua Pixie Week: %1$lld edições grátis por dia durante %2$lld dias, sem cadastro."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Din första redigering startar din Pixie Week: %lld gratis redigeringar om dagen i %lld dagar, helt utan att du behöver registrera dig."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第一次编辑即开启 Pixie Week：%2$lld 天内每天免费 %1$lld 次，无需注册。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第一次編輯即開啟 Pixie Week：%2$lld 天內每天免費 %1$lld 次，無需註冊。"
-          }
-        }
-      }
-    },
     "Your free edits end on %@. Make the most of them." : {
       "localizations" : {
         "da" : {
@@ -89609,6 +89421,382 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完成它"
+          }
+        }
+      }
+    },
+    "Your first edit starts your Pixie Week: a free edit every day for %lld days" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din første redigering starter din Pixie Week: en gratis redigering hver dag i %lld dage"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine erste Bearbeitung startet deine Pixie Week: jeden Tag eine Gratis-Bearbeitung, %lld Tage lang"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu primera edición inicia tu Pixie Week: una edición gratis cada día durante %lld días"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pixie Week alkaa ensimmäisestä muokkauksestasi: ilmainen muokkaus joka päivä %lld päivän ajan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre première retouche lance votre Pixie Week : une retouche offerte chaque jour pendant %lld jours"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fyrsta breytingin þín ræsir Pixie Week: ókeypis breyting á hverjum degi í %lld daga"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua prima modifica avvia la tua Pixie Week: una modifica gratis ogni giorno per %lld giorni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初の編集でPixie Weekがスタート：%lld日間、毎日1回の編集が無料"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첫 편집으로 Pixie Week가 시작돼요: %lld일 동안 매일 편집 1회 무료"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den første redigeringen din starter Pixie Week: én gratis redigering hver dag i %lld dager"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoja pierwsza edycja rozpoczyna Pixie Week: jedna darmowa edycja każdego dnia przez %lld dni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua primeira edição inicia sua Pixie Week: uma edição grátis por dia durante %lld dias"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din första redigering startar din Pixie Week: en gratis redigering varje dag i %lld dagar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首次编辑即开启 Pixie Week：%lld 天内每天免费编辑 1 次"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首次編輯即開啟 Pixie Week：%lld 天內每天免費編輯 1 次"
+          }
+        }
+      }
+    },
+    "%@. No sign-up. Then keep going with Plus or a pack that never expires." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Ingen tilmelding. Fortsæt derefter med Plus eller en pakke, der aldrig udløber."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Keine Anmeldung. Danach geht es mit Plus oder einem Paket weiter, das nie verfällt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Sin registro. Después sigue con Plus o un paquete que nunca caduca."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Ei rekisteröitymistä. Jatka sen jälkeen Plussalla tai paketilla, joka ei vanhene koskaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Sans inscription. Continuez ensuite avec Plus ou un pack qui n'expire jamais."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Engin skráning. Haltu svo áfram með Plus eða pakka sem rennur aldrei út."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Nessuna registrazione. Poi continua con Plus o un pacchetto che non scade mai."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@。登録不要。その後はPlusまたは期限のないパックで続けられます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. 가입이 필요 없어요. 이후에는 Plus나 기한 없는 팩으로 계속하세요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Ingen registrering. Fortsett deretter med Plus eller en pakke som aldri utløper."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Bez rejestracji. Potem kontynuuj z Plus albo pakietem, który nigdy nie wygasa."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Sem cadastro. Depois continue com o Plus ou um pacote que nunca expira."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Ingen registrering. Fortsätt sedan med Plus eller ett paket som aldrig upphör."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@。无需注册。之后可通过 Plus 或永不过期的套餐继续使用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@。無需註冊。之後可透過 Plus 或永不過期的套組繼續使用。"
+          }
+        }
+      }
+    },
+    "%@, with nothing to sign up for." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, uden nogen tilmelding."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, ganz ohne Anmeldung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, sin registrarte en nada."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, eikä sinun tarvitse rekisteröityä mihinkään."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, sans aucune inscription."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, án nokkurrar skráningar."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, senza alcuna registrazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@。登録は一切不要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. 가입할 필요가 전혀 없어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, uten noen registrering."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, bez żadnej rejestracji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, sem precisar se cadastrar."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, utan någon registrering."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，无需任何注册。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，無需任何註冊。"
+          }
+        }
+      }
+    },
+    "1 free edit left today" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 gratis redigering tilbage i dag"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute noch 1 Gratis-Bearbeitung übrig"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queda 1 edición gratis hoy"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tänään jäljellä 1 ilmainen muokkaus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 retouche offerte restante aujourd'hui"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 ókeypis breyting eftir í dag"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 modifica gratis rimasta oggi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日の無料編集は残り1回"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 무료 편집 1회 남음"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 gratis redigering igjen i dag"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dziś pozostała 1 darmowa edycja"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 edição grátis restante hoje"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 gratis redigering kvar i dag"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天还剩 1 次免费编辑"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天還剩 1 次免費編輯"
           }
         }
       }

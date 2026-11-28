@@ -47,7 +47,7 @@ class HelpViewController: UIViewController {
                     Point(String(localized: "Pick a photo"), String(localized: "Choose one from your library, or try the sample photo first."), marker: "1"),
                     Point(String(localized: "Tap an edit"), String(localized: "A pro headshot, a restored old photo, a 3D figurine and more: one tap each."), marker: "2"),
                     Point(String(localized: "Refine by chat"), String(localized: "Ask for changes in plain words and each message edits your latest image."), marker: "3"),
-                    Point(String(localized: "A free week"), String(localized: "Your first edit starts your Pixie Week: \(PixieWeek.dailyEdits) free edits a day for \(PixieWeek.days) days, with nothing to sign up for."), alignsWithMarkers: true),
+                    Point(String(localized: "A free week"), String(localized: "\(PixieWeek.promise()), with nothing to sign up for."), alignsWithMarkers: true),
                 ]
             ),
             topicCard(

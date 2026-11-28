@@ -4,16 +4,23 @@ import PixiepocketCore
 import UIKit
 import UserNotifications
 
-/// The Pixie Week as the person sees it (D27): mako starts it at their first edit and makes five standard edits a
-/// day free for seven days; the app announces it once, reminds them two days before it ends when they ask, and says
+/// The Pixie Week as the person sees it (D27): mako starts it at their first edit and makes one standard edit a
+/// day free for seven days (five a day until 1.10.1, the founder's call on 2026-11-28); the app announces it once, reminds them two days before it ends when they ask, and says
 /// once that it has ended, with the way to Plus and the packs. Nothing here decides what is free.
 @MainActor
 final class PixieWeek {
     static let shared = PixieWeek()
 
     /// What onboarding promises before mako has answered: the `pixie` tenant's runway in mako.
-    static let dailyEdits = 5
+    static let dailyEdits = 1
     static let days = 7
+
+    /// The week's promise in a sentence, worded for one free edit a day or for several, whichever mako gives.
+    static func promise(daily: Int = dailyEdits, days: Int = days) -> String {
+        daily == 1
+            ? String(localized: "Your first edit starts your Pixie Week: a free edit every day for \(days) days")
+            : String(localized: "Your first edit starts your Pixie Week: \(daily) free edits a day for \(days) days")
+    }
 
     private static let announcedKey = "pixieWeek.announced"
     private static let endNotedKey = "pixieWeek.endNoted"

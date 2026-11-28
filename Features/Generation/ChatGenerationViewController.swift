@@ -408,7 +408,7 @@ class ChatGenerationViewController: UIViewController {
             let text = String(localized: "Plus · \(remaining)")
             topBar.setCredits(text: text, isLow: false, value: String(localized: "Plus, \(remaining) edits left this week"))
         case .runway(let remaining):
-            topBar.setCredits(text: String(localized: "\(remaining) free"), isLow: false, value: String(localized: "\(remaining) free edits left today"))
+            topBar.setCredits(text: String(localized: "\(remaining) free"), isLow: false, value: remaining == 1 ? String(localized: "1 free edit left today") : String(localized: "\(remaining) free edits left today"))
         case .balance(_, let affordable):
             let spoken = EditPrice.label(edits: edits)
             topBar.setCredits(

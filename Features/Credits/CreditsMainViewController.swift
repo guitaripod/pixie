@@ -245,7 +245,7 @@ class CreditsMainViewController: UIViewController {
         guard let runway = summary?.runway else { return nil }
         switch runway.state {
         case .available:
-            return String(localized: "Your first edit starts your Pixie Week: \(runway.dailyLimit) free edits a day for \(runway.days) days")
+            return PixieWeek.promise(daily: runway.dailyLimit, days: runway.days)
         case .active:
             let days = runway.daysLeft(at: now) ?? runway.days
             return String(localized: "Pixie Week · \(runway.todayRemaining) free today · \(days) days left")

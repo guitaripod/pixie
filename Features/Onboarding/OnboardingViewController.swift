@@ -111,7 +111,7 @@ final class OnboardingViewController: UIViewController {
             beforeImage: "onboarding_before_3",
             afterImage: "onboarding_after_3",
             title: String(localized: "A free week\nto start"),
-            body: String(localized: "Your first edit starts your Pixie Week: \(PixieWeek.dailyEdits) free edits a day for \(PixieWeek.days) days, no sign-up. Then keep going with Plus or a pack that never expires."),
+            body: String(localized: "\(PixieWeek.promise()). No sign-up. Then keep going with Plus or a pack that never expires."),
             showsConsent: !CloudAIConsent.isGranted
         ),
     ]
