@@ -6,6 +6,7 @@ What changed in 1.10.1: a small update to Heist Poster (new in 1.10.0) that chan
 • Everything outside Heist Poster is unchanged: the Pixie Week still gives 5 free Standard edits a day for 7 days for every other edit, and the opening scene can be painted again or given another scene with those edits.
 • The Heist Poster card on the main screen shows a poster that still has scenes to paint ("Finish Your Poster") and opens it.
 • The store selects Plus first again when its price arrives after the packs.
+• Fixed: the main screen could show "0 edits" and "Not enough edits" right after launch to a person in their Pixie Week or with Plus, until the balance was read a second time. It now shows the free edits or the Plus allowance from the first read, and the "Your Pixie Week has started" notice appears again.
 
 How to test (iPhone or iPad):
 1. Finish the welcome pages and agree to send photos to the AI providers (Guideline 5.1.2(i)), as in earlier versions.
