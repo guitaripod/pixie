@@ -49,6 +49,7 @@ final class CreditStoreViewController: UIViewController {
 
     private let viewModel = CreditsViewModel()
     private let shortfall: Int?
+    private let poster: PosterOffer?
     private let purchaseManager = CreditPurchaseManager.shared
     private var cancellables = Set<AnyCancellable>()
     private var packs: [StorePackDisplay] = []
@@ -77,25 +78,31 @@ final class CreditStoreViewController: UIViewController {
     private static let voiceOverDismissDelay: TimeInterval = 2.5
     private static let skeletonCardCount = 5
     private static let shortSheetHeight: CGFloat = 560
+    private static let tallSheetHeight: CGFloat = 780
+    private static let posterPreviewHeight: CGFloat = 196
+    private static let shortPosterPreviewHeight: CGFloat = 150
+    private var posterPreviewConstraint: NSLayoutConstraint?
 
     private var hasNotedShown = false
     private var modelRegionObserver: ModelFeatureObservation?
 
-    init(shortfall: Int? = nil) {
+    init(shortfall: Int? = nil, poster: PosterOffer? = nil) {
         self.shortfall = shortfall
+        self.poster = poster
         super.init(nibName: nil, bundle: nil)
     }
 
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError() }
 
-    /// Opens the store; `shortfall` is how many edits the request in hand is short of.
-    static func present(from presenter: UIViewController, shortfall: Int? = nil) {
+    /// Opens the store; `shortfall` is how many edits the request in hand is short of, and `poster` the Heist Poster
+    /// it would finish.
+    static func present(from presenter: UIViewController, shortfall: Int? = nil, poster: PosterOffer? = nil) {
         guard ModelFeatures.isAvailable else {
             presentUnavailable(from: presenter)
             return
         }
-        let store = CreditStoreViewController(shortfall: shortfall)
+        let store = CreditStoreViewController(shortfall: shortfall, poster: poster)
         let navigation = UINavigationController(rootViewController: store)
         navigation.modalPresentationStyle = .pageSheet
         if let sheet = navigation.sheetPresentationController {
@@ -117,26 +124,59 @@ final class CreditStoreViewController: UIViewController {
 
     private lazy var headerBadge = IconBadge(symbol: "sparkles", size: 64, symbolScale: 0.5)
 
+    /// The poster being finished, tilted like a print on a table, in place of the badge.
+    private lazy var posterPreview: UIView = {
+        let art = UIImageView(image: poster?.preview)
+        art.contentMode = .scaleAspectFill
+        art.clipsToBounds = true
+        art.layer.cornerRadius = 8
+        art.layer.cornerCurve = .continuous
+        art.translatesAutoresizingMaskIntoConstraints = false
+        let holder = UIView()
+        holder.translatesAutoresizingMaskIntoConstraints = false
+        holder.layer.shadowColor = UIColor(hex: 0x1B0F4A).cgColor
+        holder.layer.shadowOpacity = 0.35
+        holder.layer.shadowRadius = 16
+        holder.layer.shadowOffset = CGSize(width: 0, height: 8)
+        holder.transform = CGAffineTransform(rotationAngle: -0.035)
+        holder.addSubview(art)
+        art.pinEdges(to: holder)
+        let size = poster?.preview?.size ?? CGSize(width: 4, height: 5)
+        let height = holder.heightAnchor.constraint(equalToConstant: Self.posterPreviewHeight)
+        posterPreviewConstraint = height
+        NSLayoutConstraint.activate([
+            height,
+            holder.widthAnchor.constraint(equalTo: holder.heightAnchor, multiplier: size.width / max(size.height, 1))
+        ])
+        holder.hideFromAccessibility()
+        return holder
+    }()
+
+    private var headerArt: UIView { poster?.preview == nil ? headerBadge : posterPreview }
+
     private lazy var headerStack: UIStackView = {
-        let stack = UIStackView(arrangedSubviews: [headerBadge, titleLabel, subtitleLabel, balancePill])
+        let stack = UIStackView(arrangedSubviews: [headerArt, titleLabel, subtitleLabel, balancePill])
         stack.axis = .vertical
         stack.spacing = Theme.Space.sm
         stack.alignment = .center
-        stack.setCustomSpacing(Theme.Space.lg, after: headerBadge)
+        stack.setCustomSpacing(Theme.Space.lg, after: headerArt)
         stack.setCustomSpacing(Theme.Space.lg, after: subtitleLabel)
         return stack
     }()
 
     private lazy var titleLabel: UILabel = {
         let label = UILabel()
-        label.setStyledText(String(localized: "Edits"), .title, alignment: .center)
+        label.setStyledText(poster == nil ? String(localized: "Edits") : String(localized: "Finish Your Poster"), .title, alignment: .center)
         label.accessibilityTraits = .header
         return label
     }()
 
     private lazy var subtitleLabel: UILabel = {
         let label = UILabel()
-        label.setStyledText(String(localized: "Plus every week, or a pack\nthat never expires."), .callout, alignment: .center)
+        let text = poster == nil
+            ? String(localized: "Plus every week, or a pack\nthat never expires.")
+            : String(localized: "Plus paints \(PosterOffer.postersPerPlusWeek) posters every week. A pack of edits finishes this one too.")
+        label.setStyledText(text, .callout, alignment: .center)
         return label
     }()
 
@@ -304,6 +344,9 @@ final class CreditStoreViewController: UIViewController {
         guard !hasNotedShown else { return }
         hasNotedShown = true
         MidgarPaywallMoments.noteShown(placement: shortfall == nil ? .feature : .limit)
+        if poster != nil {
+            MidgarSignals.noteScreen("poster_unlock", feature: true)
+        }
     }
 
     override func viewDidLayoutSubviews() {
@@ -314,11 +357,13 @@ final class CreditStoreViewController: UIViewController {
 
     private var isShortSheet: Bool { view.bounds.height < Self.shortSheetHeight }
 
-    /// In a short sheet the badge and tagline give way so the packs get the room.
+    /// In a short sheet the badge and tagline give way so the packs get the room, and below a tall one the poster
+    /// being finished is drawn smaller.
     private func applyHeaderDensity() {
+        posterPreviewConstraint?.constant = view.bounds.height < Self.tallSheetHeight ? Self.shortPosterPreviewHeight : Self.posterPreviewHeight
         guard isShortSheet != isCompactHeader else { return }
         isCompactHeader = isShortSheet
-        headerBadge.isHidden = isCompactHeader
+        headerArt.isHidden = isCompactHeader
         subtitleLabel.isHidden = isCompactHeader
     }
 
@@ -381,7 +426,7 @@ final class CreditStoreViewController: UIViewController {
         column.addArrangedSubview(headerStack)
         column.setCustomSpacing(Theme.Space.xl, after: headerStack)
 
-        if let shortfall, shortfall > 0 {
+        if let shortfall, shortfall > 0, poster == nil {
             column.addArrangedSubview(makeShortfallBanner(shortfall))
         }
 

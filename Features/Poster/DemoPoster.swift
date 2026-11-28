@@ -4,7 +4,8 @@ import PixiepocketCore
 import UIKit
 
 /// Heist Poster in store captures (`PX_DEMO=poster`, `posterboard`, `posterpaint`): the two demo people as partners
-/// in crime with panels painted ahead of time, so nothing reaches a server. `PX_POSTER_EXPORT=<path>` also writes
+/// in crime with panels painted ahead of time, so nothing reaches a server. `postertaste` is the board of someone on
+/// the Pixie Week alone, the opening scene painted and the rest sealed, and `posterunlock` the store it opens. `PX_POSTER_EXPORT=<path>` also writes
 /// the finished poster in every lettering as PNGs (and the reel with `PX_POSTER_REEL=1`), which is how the bundled
 /// example art and the localized store panels are made. `PX_POSTER_PUSH_DELAY=<seconds>` opens the studio, or pushes
 /// the board, that long after launch with its animation, so a device frame watch sees it apart from the launch.
@@ -35,25 +36,35 @@ enum DemoPoster {
         }
     }
 
-    static func presentBoard(from presenter: UIViewController, painting: Bool) {
+    static func presentBoard(from presenter: UIViewController, painting: Bool, taste: Bool = false, store: Bool = false) {
         guard let studio = PosterStudioViewController.present(from: presenter, animated: false) else { return }
         var project = project()
         if painting {
             project.panels = Array(project.panels.prefix(2))
+        }
+        if taste {
+            project.panels = Array(project.panels.prefix(1))
         }
         let delay = ProcessInfo.processInfo.environment["PX_POSTER_PUSH_DELAY"].flatMap(Double.init)
         Task { @MainActor in
             if let delay {
                 try? await Task.sleep(for: .seconds(delay))
             }
-            let board = PosterBoardViewController.demo(project: project, images: images(), activeSlot: painting ? 2 : nil)
+            let board = PosterBoardViewController.demo(project: project, images: images(), activeSlot: painting ? 2 : nil, sealed: taste ? Set(project.missingSlots) : [])
             studio.navigationController?.pushViewController(board, animated: delay != nil)
+            if store {
+                try? await Task.sleep(for: .seconds(1))
+                board.unlockForTesting()
+                return
+            }
             exportIfAsked(project: project)
         }
     }
 
     /// `PX_POSTER_LIVE=solo|duo[,layout]` paints a real poster of the demo people against the server the simulator
-    /// is signed in to, skipping the photo picker, so the whole path can be run without hands.
+    /// is signed in to, skipping the photo picker, so the whole path can be run without hands. With
+    /// `PX_POSTER_UNLOCK=1` a board left with sealed scenes opens the store by itself, so edits granted to the account
+    /// meanwhile show the sealed scenes being painted once the app comes back to the front.
     static func runLiveIfAsked(in window: UIWindow?) {
         guard let raw = ProcessInfo.processInfo.environment["PX_POSTER_LIVE"] else { return }
         let parts = raw.split(separator: ",").map(String.init)

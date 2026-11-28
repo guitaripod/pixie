@@ -9,6 +9,8 @@ import UIKit
 nonisolated final class PosterLibrary: Sendable {
     static let shared = PosterLibrary()
     static let maxKept = 24
+    /// Posted, from any thread, after a poster was saved or deleted.
+    static let didChange = Notification.Name("PosterLibraryDidChange")
 
     private let root: URL
 
@@ -28,6 +30,7 @@ nonisolated final class PosterLibrary: Sendable {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             let data = try JSONEncoder().encode(project)
             try data.write(to: folder.appendingPathComponent("project.json"), options: .atomic)
+            NotificationCenter.default.post(name: Self.didChange, object: nil)
         } catch {
             MidgarLog.error("Poster \(project.id) could not be saved: \(error.localizedDescription)", category: .poster)
         }
@@ -101,11 +104,19 @@ nonisolated final class PosterLibrary: Sendable {
 
     func delete(_ project: PosterProject) {
         try? FileManager.default.removeItem(at: folder(of: project.id))
+        NotificationCenter.default.post(name: Self.didChange, object: nil)
+    }
+
+    /// The newest poster when it still has scenes to paint, which the home screen offers to finish.
+    func unfinished() -> PosterProject? {
+        guard let newest = recent().first, !newest.missingSlots.isEmpty else { return nil }
+        return newest
     }
 
     /// Deletes every poster, for account deletion.
     func deleteAll() {
         try? FileManager.default.removeItem(at: root)
         try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        NotificationCenter.default.post(name: Self.didChange, object: nil)
     }
 }

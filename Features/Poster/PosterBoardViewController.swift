@@ -1,9 +1,11 @@
+import Combine
 import MidgarCore
 import PixiepocketCore
 import UIKit
 
 /// The poster being painted and then finished: panels land one by one, any panel can be reshot or given another
-/// scene, the layout and lettering change for free, and the result saves, shares or becomes a video.
+/// scene, the layout and lettering change for free, and the result saves, shares or becomes a video. Scenes the
+/// person's edits do not reach are drawn sealed, and Finish My Poster opens the store and paints them once it pays.
 final class PosterBoardViewController: UIViewController {
     private var project: PosterProject
     private let cast: [UIImage]
@@ -16,6 +18,16 @@ final class PosterBoardViewController: UIViewController {
     private var shootDone = 0
     private var renderTicket = 0
     private let shoot = PosterShoot()
+    private var shootingSlots: Set<Int> = []
+    private var sealedSlots: Set<Int> = []
+    private var teaser: UIImage?
+    private var teaserFile: String?
+    private var awaitsUnlock = false
+    private var isOpeningStore = false
+    private var balanceObserver: AnyCancellable?
+    #if DEBUG
+    private var demoSealedSlots: Set<Int>?
+    #endif
 
     private let scrollView = UIScrollView()
     private let outer = UIStackView()
@@ -42,6 +54,9 @@ final class PosterBoardViewController: UIViewController {
     private lazy var videoButton = PixieButton(style: .primary, size: .large, title: String(localized: "Make a Video"), symbol: "film.stack") { [weak self] in
         self?.makeVideo()
     }
+    private lazy var finishButton = PixieButton(style: .primary, size: .large, title: String(localized: "Finish My Poster"), symbol: "lock.open.fill") { [weak self] in
+        self?.unlockTapped()
+    }
     private lazy var titleButton = PixieButton(style: .plain, size: .small, title: String(localized: "Edit Title"), symbol: "character.cursor.ibeam") { [weak self] in
         self?.editTitle()
     }
@@ -67,8 +82,14 @@ final class PosterBoardViewController: UIViewController {
         layoutRow.onChoose = { [weak self] index in self?.relayout(to: PosterLayout.allCases[index]) }
         styleRow.onChoose = { [weak self] index in self?.restyle(PosterTitleStyle.allCases[index]) }
         shoot.onEvent = { [weak self] event in self?.handle(event) }
+        balanceObserver = CreditBalanceStore.shared.$balance.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in
+            self?.balanceChanged()
+        }
         Task { await self.loadSavedPanels() }
-        describeSavedPoster()
+        sealedSlots = currentSeal()
+        if pendingSlots.isEmpty {
+            describeIdle()
+        }
         refreshControls()
         rerender(animated: false)
     }
@@ -133,7 +154,7 @@ final class PosterBoardViewController: UIViewController {
             posterView.widthAnchor.constraint(lessThanOrEqualTo: posterHolder.widthAnchor),
             fill
         ])
-        let controls = UIStackView(arrangedSubviews: [statusColumn, videoButton, shareRow, layoutLabel, layoutRow, styleHeader, styleRow])
+        let controls = UIStackView(arrangedSubviews: [statusColumn, finishButton, videoButton, shareRow, layoutLabel, layoutRow, styleHeader, styleRow])
         controls.axis = .vertical
         controls.spacing = Theme.Space.md
         controls.setCustomSpacing(Theme.Space.lg, after: statusColumn)
@@ -218,6 +239,12 @@ final class PosterBoardViewController: UIViewController {
             button.isEnabled = !running && isComplete
             button.alpha = button.isEnabled ? 1 : 0.45
         }
+        let offersFinish = !sealedSlots.isEmpty && !running && pendingSlots.isEmpty
+        finishButton.isHidden = !offersFinish
+        videoButton.isHidden = offersFinish
+        if offersFinish {
+            retryButton.isHidden = true
+        }
         if running {
             spinner.startAnimating()
         } else {
@@ -233,17 +260,98 @@ final class PosterBoardViewController: UIViewController {
         refreshControls()
     }
 
-    /// A poster opened from Your posters says whether it is finished, or offers to paint what is still missing.
-    private func describeSavedPoster() {
-        guard pendingSlots.isEmpty, statusLabel.text?.isEmpty ?? true else { return }
+    /// What the status line says while nothing is being painted: the poster is ready, its sealed scenes wait for
+    /// Plus or a pack, or the layout has panels still to paint.
+    private func describeIdle() {
         let missing = project.missingSlots.count
+        retryButton.title = String(localized: "Try Again")
+        retryButton.isHidden = true
         if missing == 0 {
             statusLabel.text = String(localized: "Your poster is ready. Tap a panel to reshoot it.")
+        } else if !sealedSlots.isEmpty {
+            statusLabel.text = String(localized: "The rest of your poster is locked. Finish it with Plus or a pack of edits.")
         } else {
             statusLabel.text = String(localized: "This layout has \(missing) more panels to paint · \(EditPrice.label(edits: missing))")
             retryButton.title = String(localized: "Paint \(missing) More")
             retryButton.isHidden = false
         }
+        refreshControls()
+    }
+
+    /// How `slots` would be paid with the balance as it stands, or nil while the balance has not been read.
+    private func cost(of slots: [Int]) -> PosterCost? {
+        guard let balance = CreditBalanceStore.shared.balance else { return nil }
+        return PosterCost(slots: slots, summary: balance.edits, balanceEdits: EditPrice.edits(of: balance))
+    }
+
+    /// The empty slots that are not being painted and that the person's edits do not reach.
+    private func currentSeal() -> Set<Int> {
+        #if DEBUG
+        if let demoSealedSlots { return demoSealedSlots }
+        #endif
+        let waiting = project.missingSlots.filter { !shootingSlots.contains($0) }
+        return Set(cost(of: waiting)?.sealed ?? [])
+    }
+
+    /// Redraws the poster and its controls when the sealed slots changed, which a purchase, a finished panel or a new
+    /// layout can do.
+    private func refreshSeal() {
+        let seal = currentSeal()
+        guard seal != sealedSlots else { return }
+        sealedSlots = seal
+        if !shoot.isRunning, pendingSlots.isEmpty {
+            describeIdle()
+        }
+        refreshControls()
+        rerender(animated: true)
+    }
+
+    /// A purchase made from Finish My Poster lifts the seal, and the scenes that waited are painted right away.
+    private func balanceChanged() {
+        refreshSeal()
+        guard awaitsUnlock, !shoot.isRunning, sealedSlots.isEmpty, !project.missingSlots.isEmpty, CreditBalanceStore.shared.balance != nil else { return }
+        awaitsUnlock = false
+        MidgarLog.info("Poster unlocked: painting \(project.missingSlots.count) sealed scenes", category: .poster)
+        start(project.missingSlots)
+    }
+
+    private func unlockTapped() {
+        HapticManager.shared.impact(.click)
+        let sealed = sealedSlots.sorted()
+        presentStore(shortfall: cost(of: sealed)?.missing ?? sealed.count)
+    }
+
+    /// Opens the store led by this poster with its sealed scenes locked, and remembers to paint them if it pays. The
+    /// poster is drawn for the store off the main thread, so a slow phone opens the store without a held frame.
+    private func presentStore(shortfall: Int) {
+        guard !isOpeningStore else { return }
+        awaitsUnlock = true
+        guard !sealedSlots.isEmpty else {
+            CreditStoreViewController.present(from: self, shortfall: max(1, shortfall), poster: PosterOffer(preview: nil))
+            return
+        }
+        isOpeningStore = true
+        let artwork = artwork(activeSlot: nil)
+        let source = teaserSource
+        let staleTeaser = source?.file != teaserFile
+        Task.detached(priority: .userInitiated) {
+            let preview = Self.draw(artwork, teaserFrom: staleTeaser ? source?.image : nil, replacingTeaser: staleTeaser, width: 720).poster
+            await MainActor.run { [weak self] in
+                guard let self else { return }
+                self.isOpeningStore = false
+                guard self.presentedViewController == nil, self.view.window != nil else { return }
+                CreditStoreViewController.present(from: self, shortfall: max(1, shortfall), poster: PosterOffer(preview: preview))
+            }
+        }
+    }
+
+    /// Draws `artwork` at `width`, first making the teaser its sealed slots sit on when the one it carries is stale.
+    private nonisolated static func draw(_ artwork: PosterArtwork, teaserFrom source: UIImage?, replacingTeaser: Bool, width: CGFloat) -> (poster: UIImage, teaser: UIImage?) {
+        var drawn = artwork
+        if replacingTeaser {
+            drawn.teaser = source.flatMap(PosterRenderer.teaser)
+        }
+        return (PosterRenderer.render(drawn, width: width), drawn.teaser)
     }
 
     private func start(_ slots: [Int]) {
@@ -252,18 +360,40 @@ final class PosterBoardViewController: UIViewController {
             setStatus(String(localized: "This poster's photos are gone. Start a new poster to paint more scenes."))
             return
         }
-        let balance = CreditBalanceStore.shared.balance
-        let cost = PosterCost(panels: slots.count, summary: balance?.edits, balanceEdits: balance.map(EditPrice.edits(of:)) ?? 0)
-        if balance != nil, !cost.isCovered {
-            setStatus(String(localized: "You need \(cost.missing) more edits for this."), retry: true)
-            CreditStoreViewController.present(from: self, shortfall: cost.missing)
+        guard let cost = cost(of: slots) else {
+            startOnceBalanceIsKnown(slots)
             return
         }
-        shootTotal = slots.count
+        guard !cost.paintable.isEmpty else {
+            if sealedSlots.isEmpty {
+                setStatus(String(localized: "You need \(cost.missing) more edits for this."), retry: true)
+            }
+            presentStore(shortfall: cost.missing)
+            return
+        }
+        shootTotal = cost.paintable.count
         shootDone = 0
-        declinedSlots.subtract(slots)
-        shoot.start(project: project, cast: cast, slots: slots)
+        shootingSlots = Set(cost.paintable)
+        declinedSlots.subtract(cost.paintable)
+        shoot.start(project: project, cast: cast, slots: cost.paintable)
+        refreshSeal()
         refreshControls()
+    }
+
+    /// Reads the balance before painting when it is not known yet: painting without it would let the server paint
+    /// scenes the board would have sealed.
+    private func startOnceBalanceIsKnown(_ slots: [Int]) {
+        setStatus(String(localized: "Checking your edits…"))
+        spinner.startAnimating()
+        Task {
+            await CreditBalanceStore.shared.refresh()
+            spinner.stopAnimating()
+            if CreditBalanceStore.shared.balance == nil {
+                setStatus(String(localized: "Couldn't check your edits. Check your connection and try again."), retry: true)
+            } else {
+                start(slots)
+            }
+        }
     }
 
     private func resume() {
@@ -293,21 +423,34 @@ final class PosterBoardViewController: UIViewController {
             declinedSlots.insert(slot)
         case .failed(let error):
             activeSlot = nil
+            shootingSlots = []
+            sealedSlots = currentSeal()
             rerender(animated: false)
             if case .insufficientCredits = error {
                 setStatus(String(localized: "Out of edits. Get more to finish your poster."), retry: true)
-                CreditStoreViewController.present(from: self, shortfall: max(1, project.missingSlots.count))
+                presentStore(shortfall: project.missingSlots.count)
             } else {
                 setStatus(error.localizedDescription, retry: true)
             }
             HapticManager.shared.impact(.error)
         case .completed(let declined):
             activeSlot = nil
+            shootingSlots = []
+            sealedSlots = currentSeal()
             rerender(animated: false)
             if declined.isEmpty, isComplete {
                 setStatus(String(localized: "Your poster is ready. Tap a panel to reshoot it."))
                 HapticManager.shared.impact(.success)
                 ReviewPrompt.recordSuccess()
+            } else if declined.isEmpty, !sealedSlots.isEmpty {
+                setStatus(String(localized: "Your opening scene is in! Finish the poster with Plus or a pack of edits."))
+                HapticManager.shared.impact(.success)
+                MidgarSignals.noteFeature("poster_taste")
+                #if DEBUG
+                if ProcessInfo.processInfo.environment["PX_POSTER_UNLOCK"] != nil {
+                    unlockTapped()
+                }
+                #endif
             } else if !declined.isEmpty {
                 setStatus(String(localized: "The model turned down \(declined.count) scenes. Tap an empty panel to pick another scene; you weren't charged."))
                 HapticManager.shared.impact(.warning)
@@ -330,18 +473,33 @@ final class PosterBoardViewController: UIViewController {
             faces[panel.slot] = facesByFile[panel.file]
         }
         return PosterArtwork(layout: project.layout, panels: panels, faces: faces, sceneIDs: project.sceneIDs, title: project.title,
-                             names: project.names, style: PosterTitleStyle(storedValue: project.titleStyle), activeSlot: activeSlot)
+                             names: project.names, style: PosterTitleStyle(storedValue: project.titleStyle), activeSlot: activeSlot,
+                             sealedSlots: sealedSlots, teaser: teaser)
+    }
+
+    /// The painted panel sealed slots are drawn over, blurred: the opening scene, or the first one there is.
+    private var teaserSource: (file: String, image: UIImage)? {
+        guard !sealedSlots.isEmpty else { return nil }
+        let painted = project.panels.sorted { $0.slot < $1.slot }
+        return painted.lazy.compactMap { panel in self.imagesByFile[panel.file].map { (panel.file, $0) } }.first
     }
 
     private func rerender(animated: Bool) {
         renderTicket += 1
         let ticket = renderTicket
         let artwork = artwork(activeSlot: activeSlot)
+        let source = teaserSource
+        let staleTeaser = source?.file != teaserFile
         let width = min(1600, max(600, posterView.bounds.width * traitCollection.displayScale))
         Task.detached(priority: .userInitiated) {
-            let image = PosterRenderer.render(artwork, width: width)
+            let (image, teaser) = Self.draw(artwork, teaserFrom: staleTeaser ? source?.image : nil, replacingTeaser: staleTeaser, width: width)
             await MainActor.run { [weak self] in
-                guard let self, ticket == self.renderTicket else { return }
+                guard let self else { return }
+                if staleTeaser {
+                    self.teaser = teaser
+                    self.teaserFile = source?.file
+                }
+                guard ticket == self.renderTicket else { return }
                 if animated, !Motion.isReduced {
                     UIView.transition(with: self.posterView, duration: 0.35, options: .transitionCrossDissolve) { self.posterView.image = image }
                 } else {
@@ -375,16 +533,10 @@ final class PosterBoardViewController: UIViewController {
         PosterLibrary.shared.save(project)
         applyPosterAspect()
         UIView.animate(withDuration: Motion.isReduced ? 0 : 0.3) { self.view.layoutIfNeeded() }
+        sealedSlots = currentSeal()
         rerender(animated: true)
-        let missing = project.missingSlots.count
-        if missing > 0 {
-            setStatus(String(localized: "This layout has \(missing) more panels to paint · \(EditPrice.label(edits: missing))"), retry: false)
-            retryButton.title = String(localized: "Paint \(missing) More")
-            retryButton.isHidden = false
-        } else {
-            retryButton.title = String(localized: "Try Again")
-            setStatus(String(localized: "Your poster is ready. Tap a panel to reshoot it."))
-        }
+        describeIdle()
+        UIAccessibility.post(notification: .announcement, argument: statusLabel.text)
     }
 
     private func restyle(_ style: PosterTitleStyle) {
@@ -425,6 +577,10 @@ final class PosterBoardViewController: UIViewController {
         let canvasPoint = CGPoint(x: point.x * scale, y: point.y * scale)
         guard let slot = project.layout.slots.firstIndex(where: { $0.contains(canvasPoint) }) else {
             editTitle()
+            return
+        }
+        guard !sealedSlots.contains(slot) else {
+            unlockTapped()
             return
         }
         HapticManager.shared.impact(.click)
@@ -550,11 +706,18 @@ final class PosterBoardViewController: UIViewController {
     }
 
     #if DEBUG
-    /// A board for store captures: the demo panels already painted, with `activeSlot` shown as painting.
-    static func demo(project: PosterProject, images: [String: UIImage], activeSlot: Int?) -> PosterBoardViewController {
+    /// A board for store captures: the demo panels already painted, with `activeSlot` shown as painting or `sealed`
+    /// slots locked behind Finish My Poster.
+    static func demo(project: PosterProject, images: [String: UIImage], activeSlot: Int?, sealed: Set<Int> = []) -> PosterBoardViewController {
         let board = PosterBoardViewController(project: project, cast: [], shootSlots: [])
         board.imagesByFile = images
         board.activeSlot = activeSlot
+        board.demoSealedSlots = sealed
+        guard sealed.isEmpty else {
+            board.loadViewIfNeeded()
+            board.statusLabel.text = String(localized: "Your opening scene is in! Finish the poster with Plus or a pack of edits.")
+            return board
+        }
         if let activeSlot {
             board.loadViewIfNeeded()
             board.statusLabel.text = String(localized: "Painting \(board.sceneTitle(activeSlot)) · \(activeSlot + 1) of \(project.layout.panelCount)")
@@ -564,6 +727,10 @@ final class PosterBoardViewController: UIViewController {
             board.statusLabel.text = String(localized: "Your poster is ready. Tap a panel to reshoot it.")
         }
         return board
+    }
+
+    func unlockForTesting() {
+        unlockTapped()
     }
     #endif
 }

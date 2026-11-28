@@ -5,7 +5,8 @@ import PixiepocketCore
 import UIKit
 
 /// Heist Poster: a person picks who stars (one photo or two), a layout, the scenes and a title, and the app paints
-/// a multi-panel crime-caper poster of them, one standard edit per panel.
+/// a multi-panel crime-caper poster of them, one standard edit per panel. On the Pixie Week alone the opening scene
+/// is painted and the rest waits on the board for Plus or a pack of edits.
 final class PosterStudioViewController: UIViewController {
     private let scrollView = UIScrollView()
     private let content = UIStackView()
@@ -38,11 +39,15 @@ final class PosterStudioViewController: UIViewController {
     private var keyboardOverlap: CGFloat = 0
     private var balanceObserver: AnyCancellable?
 
+    /// Opens the studio, or with `resuming` the board of that saved poster on top of it.
     @discardableResult
-    static func present(from presenter: UIViewController, animated: Bool = true) -> PosterStudioViewController? {
+    static func present(from presenter: UIViewController, animated: Bool = true, resuming project: PosterProject? = nil) -> PosterStudioViewController? {
         guard ModelFeatures.isAvailable else { return nil }
         let studio = PosterStudioViewController()
         let navigation = UINavigationController(rootViewController: studio)
+        if let project {
+            navigation.pushViewController(PosterBoardViewController(project: project, cast: PosterLibrary.shared.cast(of: project), shootSlots: []), animated: false)
+        }
         navigation.modalPresentationStyle = .pageSheet
         presenter.present(navigation, animated: animated)
         MidgarSignals.noteScreen("poster", feature: true)
@@ -398,8 +403,12 @@ final class PosterStudioViewController: UIViewController {
         let balance = CreditBalanceStore.shared.balance
         let cost = PosterCost(panels: panels, summary: balance?.edits, balanceEdits: balance.map(EditPrice.edits(of:)) ?? 0)
         let edits = EditPrice.label(edits: cost.total)
+        var action = String(localized: "Make My Poster")
         if balance == nil {
             costLabel.text = edits
+        } else if cost.isTaste {
+            costLabel.text = String(localized: "Your opening scene is free. Plus or a pack of edits paints the rest.")
+            action = String(localized: "Paint My Opening Scene")
         } else if cost.isFree {
             costLabel.text = balance?.edits?.premium != nil
                 ? String(localized: "\(edits) · included with Plus")
@@ -411,7 +420,7 @@ final class PosterStudioViewController: UIViewController {
         } else {
             costLabel.text = String(localized: "\(edits) · you need \(cost.missing) more")
         }
-        makeButton.title = sceneIDs.count < panels ? String(localized: "Pick \(panels - sceneIDs.count) More Scenes") : String(localized: "Make My Poster")
+        makeButton.title = sceneIDs.count < panels ? String(localized: "Pick \(panels - sceneIDs.count) More Scenes") : action
     }
 
     private func refreshRecent() {
@@ -507,10 +516,13 @@ final class PosterStudioViewController: UIViewController {
             return
         }
         guard ModelFeatures.isAvailable else { return }
-        let balance = CreditBalanceStore.shared.balance
-        let cost = PosterCost(panels: layout.panelCount, summary: balance?.edits, balanceEdits: balance.map(EditPrice.edits(of:)) ?? 0)
-        if balance != nil, !cost.isCovered {
-            CreditStoreViewController.present(from: self, shortfall: cost.missing)
+        guard let balance = CreditBalanceStore.shared.balance else {
+            makeOnceBalanceIsKnown()
+            return
+        }
+        let cost = PosterCost(panels: layout.panelCount, summary: balance.edits, balanceEdits: EditPrice.edits(of: balance))
+        guard !cost.paintable.isEmpty else {
+            CreditStoreViewController.present(from: self, shortfall: cost.missing, poster: PosterOffer(preview: nil))
             return
         }
         let cast = Array(photos.prefix(cast.photoCount).compactMap { $0 })
@@ -519,7 +531,23 @@ final class PosterStudioViewController: UIViewController {
         PosterLibrary.shared.save(project)
         PosterLibrary.shared.storeCast(cast, for: project)
         MidgarLog.info("Poster started: \(layout.rawValue), \(self.cast.rawValue)", category: .poster)
-        open(project, cast: cast, shootSlots: Array(0..<layout.panelCount))
+        open(project, cast: cast, shootSlots: cost.paintable)
+    }
+
+    /// Reads the balance before a poster starts when it is not known yet, since what gets painted depends on it.
+    private func makeOnceBalanceIsKnown() {
+        guard !makeButton.isLoading else { return }
+        makeButton.isLoading = true
+        Task {
+            await CreditBalanceStore.shared.refresh()
+            makeButton.isLoading = false
+            if CreditBalanceStore.shared.balance == nil {
+                HapticManager.shared.impact(.error)
+                costLabel.text = String(localized: "Couldn't check your edits. Check your connection and try again.")
+            } else {
+                makeTapped()
+            }
+        }
     }
 
     private func open(_ project: PosterProject, cast: [UIImage], shootSlots: [Int]) {

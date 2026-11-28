@@ -1,6 +1,9 @@
+import Combine
+import PixiepocketCore
 import UIKit
 
-/// The home screen's way into Heist Poster: a sunset card with an example poster tilted on its trailing side.
+/// The home screen's way into Heist Poster: a sunset card with an example poster tilted on its trailing side. While
+/// the person's newest poster still has scenes to paint, the card shows that poster and offers to finish it.
 final class PosterBannerCell: UICollectionViewCell {
     static let reuseIdentifier = "PosterBannerCell"
     private let gradient = CAGradientLayer()
@@ -11,6 +14,9 @@ final class PosterBannerCell: UICollectionViewCell {
     private let titleLabel = UILabel()
     private let subtitleLabel = UILabel()
     private let cta = UILabel()
+    private var libraryObserver: AnyCancellable?
+    private var waitingTicket = 0
+    private var badgeWidth: NSLayoutConstraint?
 
     /// Tall enough for the text at the person's size, and for the tilted poster.
     static func height(forWidth width: CGFloat, traits: UITraitCollection) -> CGFloat {
@@ -44,7 +50,6 @@ final class PosterBannerCell: UICollectionViewCell {
         art.pinEdges(to: artHolder)
         contentView.addSubview(artHolder)
 
-        badge.text = String(localized: "New").uppercased()
         badge.font = .systemFont(ofSize: 11, weight: .heavy)
         badge.textColor = UIColor(hex: 0x24103A)
         badge.backgroundColor = UIColor(hex: 0xFFD166)
@@ -52,13 +57,10 @@ final class PosterBannerCell: UICollectionViewCell {
         badge.layer.cornerRadius = 9
         badge.clipsToBounds = true
         badge.translatesAutoresizingMaskIntoConstraints = false
-        titleLabel.setStyledText(String(localized: "Heist Poster"), .title, color: .white)
         titleLabel.numberOfLines = 1
         titleLabel.adjustsFontSizeToFitWidth = true
         titleLabel.minimumScaleFactor = 0.7
-        subtitleLabel.setStyledText(String(localized: "Star in a hand-painted crime caper, alone or with your partner in crime."), .subhead, color: UIColor(white: 1, alpha: 0.88))
         subtitleLabel.numberOfLines = 3
-        cta.setStyledText(String(localized: "Make yours") + "  →", .headline, color: UIColor(hex: 0xFFD166))
         let badgeRow = UIStackView(arrangedSubviews: [badge, UIView()])
         badgeRow.axis = .horizontal
         let text = UIStackView(arrangedSubviews: [badgeRow, titleLabel, subtitleLabel, cta])
@@ -71,7 +73,6 @@ final class PosterBannerCell: UICollectionViewCell {
 
         NSLayoutConstraint.activate([
             badge.heightAnchor.constraint(equalToConstant: 18),
-            badge.widthAnchor.constraint(greaterThanOrEqualToConstant: 42),
             text.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: Theme.Space.xl),
             text.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
             text.topAnchor.constraint(greaterThanOrEqualTo: contentView.topAnchor, constant: Theme.Space.md),
@@ -81,10 +82,59 @@ final class PosterBannerCell: UICollectionViewCell {
             artHolder.heightAnchor.constraint(equalTo: contentView.heightAnchor, multiplier: 0.78),
             artHolder.widthAnchor.constraint(equalTo: artHolder.heightAnchor, multiplier: 0.8)
         ])
+        badgeWidth = badge.widthAnchor.constraint(equalToConstant: 42)
+        badgeWidth?.isActive = true
         isAccessibilityElement = true
         accessibilityTraits = .button
-        accessibilityLabel = String(localized: "Heist Poster, new")
-        accessibilityHint = String(localized: "Star in a hand-painted crime caper, alone or with your partner in crime.")
+        show(waiting: nil)
+        libraryObserver = NotificationCenter.default.publisher(for: PosterLibrary.didChange).receive(on: DispatchQueue.main).sink { [weak self] _ in
+            self?.refreshWaiting()
+        }
+        refreshWaiting()
+    }
+
+    /// Looks for an unfinished poster off the main thread and draws it with its missing scenes locked; only the
+    /// newest look lands.
+    private func refreshWaiting() {
+        #if DEBUG
+        if DemoMode.isActive { return }
+        #endif
+        waitingTicket += 1
+        let ticket = waitingTicket
+        Task.detached(priority: .utility) {
+            let art = PosterLibrary.shared.unfinished().map(Self.drawWaiting)
+            await MainActor.run { [weak self] in
+                guard let self, ticket == self.waitingTicket else { return }
+                self.show(waiting: art)
+            }
+        }
+    }
+
+    private nonisolated static func drawWaiting(_ project: PosterProject) -> UIImage {
+        let panels = PosterLibrary.shared.images(of: project)
+        let opening = panels.sorted { $0.key < $1.key }.first?.value
+        let artwork = PosterArtwork(layout: project.layout, panels: panels, faces: [:], sceneIDs: project.sceneIDs, title: project.title, names: project.names,
+                                    style: PosterTitleStyle(storedValue: project.titleStyle), activeSlot: nil,
+                                    sealedSlots: Set(project.missingSlots), teaser: opening.flatMap(PosterRenderer.teaser))
+        return PosterRenderer.render(artwork, width: 420)
+    }
+
+    /// The card's words and art: the person's waiting poster, or the invitation with the example poster.
+    private func show(waiting poster: UIImage?) {
+        let isWaiting = poster != nil
+        let subtitle = isWaiting
+            ? String(localized: "Your opening scene is in. The rest of your poster is waiting.")
+            : String(localized: "Star in a hand-painted crime caper, alone or with your partner in crime.")
+        badge.text = (isWaiting ? String(localized: "Unfinished") : String(localized: "New")).uppercased()
+        titleLabel.setStyledText(isWaiting ? String(localized: "Finish Your Poster") : String(localized: "Heist Poster"), .title, color: .white)
+        subtitleLabel.setStyledText(subtitle, .subhead, color: UIColor(white: 1, alpha: 0.88))
+        cta.setStyledText((isWaiting ? String(localized: "Finish it") : String(localized: "Make yours")) + "  →", .headline, color: UIColor(hex: 0xFFD166))
+        titleLabel.numberOfLines = 1
+        subtitleLabel.numberOfLines = 3
+        badgeWidth?.constant = ceil(badge.intrinsicContentSize.width) + 16
+        art.image = poster ?? Self.preparedArt
+        accessibilityLabel = isWaiting ? String(localized: "Finish Your Poster") : String(localized: "Heist Poster, new")
+        accessibilityHint = subtitle
     }
 
     @available(*, unavailable)
@@ -97,7 +147,8 @@ final class PosterBannerCell: UICollectionViewCell {
             let prepared = UIImage(named: "poster_example")?.preparingForDisplay()
             await MainActor.run { [weak self] in
                 Self.preparedArt = prepared
-                self?.art.image = prepared
+                guard let self, self.art.image == nil else { return }
+                self.art.image = prepared
             }
         }
     }

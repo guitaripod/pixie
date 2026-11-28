@@ -517,7 +517,7 @@ class ChatGenerationViewController: UIViewController {
         }
         suggestionsView.onPosterTapped = { [weak self] in
             guard let self else { return }
-            PosterStudioViewController.present(from: self)
+            PosterStudioViewController.present(from: self, resuming: PosterLibrary.shared.unfinished())
         }
         inputBar.onClearEditImage = { [weak self] in
             self?.switchToGenerateMode()
