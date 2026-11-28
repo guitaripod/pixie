@@ -281,6 +281,37 @@ struct CreditsPurchaseStoreKitTests {
         try? FileManager.default.removeItem(at: harness.directory)
     }
 
+    @Test func aWalletEventDuringARefreshKeepsWhatPaysForEdits() async throws {
+        let harness = try makeHarness()
+        GatewayStub.setBalance(0)
+        let week = EditsSummary(
+            creditsPerEdit: 21, balanceEdits: 0, tiers: [TierCost(tier: "standard", edits: 1)], premium: nil,
+            runway: Runway(state: .available, days: 7, dailyLimit: 5, todayRemaining: 5, resetsAt: "2026-11-29T00:00:00Z", endsAt: nil)
+        )
+        let event = WalletEventDuringRefresh()
+        let balanceStore = CreditBalanceStore(credits: harness.credits, store: nil, apiService: StubPacksAPI(edits: week, whileAskingBalance: { event.land() }))
+        event.onLand = { balanceStore.apply(newBalance: 0) }
+
+        await balanceStore.refresh()
+
+        #expect(event.landed == 1)
+        #expect(balanceStore.balance?.balance == 0)
+        #expect(balanceStore.balance?.edits == week)
+        #expect(EditPrice.funding(tier: .standard, balance: balanceStore.balance) == .runway(remaining: 5))
+        await harness.stop()
+    }
+
+    @MainActor
+    private final class WalletEventDuringRefresh {
+        var onLand: (() -> Void)?
+        private(set) var landed = 0
+
+        func land() {
+            landed += 1
+            onLand?()
+        }
+    }
+
     @Test func theBalanceStoreFollowsTheWalletsEventsAndMarksACreditedPurchase() async throws {
         let harness = try makeHarness()
         GatewayStub.setBalance(65)
@@ -434,6 +465,11 @@ private nonisolated struct PartialCatalogPurchasing: MidgarCreditsPurchasing {
 
 /// mako's pack list as the store screen reads it: the five packs with their prices in cents.
 private struct StubPacksAPI: APIServiceProtocol {
+    /// What mako says pays for edits; nil makes the balance call fail, as it does for a test that never reads it.
+    var edits: EditsSummary?
+    /// Runs while mako's balance is being read, which is where a wallet event can land in the app.
+    var whileAskingBalance: (@MainActor @Sendable () -> Void)?
+
     func getCreditPacks() async throws -> CreditPacksResponse {
         CreditPacksResponse(packs: PixiePacks.all.map {
             CreditPack(
@@ -451,7 +487,11 @@ private struct StubPacksAPI: APIServiceProtocol {
     func getImage(id: String) async throws -> ImageMetadata { throw Unused() }
     func getUsage(userId: String, start: String?, end: String?) async throws -> UsageResponse { throw Unused() }
     func getUsageDetails(userId: String, start: String?, end: String?) async throws -> UsageDetailsResponse { throw Unused() }
-    func getCreditBalance() async throws -> CreditBalance { throw Unused() }
+    func getCreditBalance() async throws -> CreditBalance {
+        guard let edits else { throw Unused() }
+        await whileAskingBalance?()
+        return CreditBalance(balance: 0, currency: "credits", edits: edits)
+    }
     func getCreditTransactions(limit: Int, page: Int) async throws -> CreditTransactionsResponse { throw Unused() }
     func estimateCreditCost(_ request: CreditEstimateRequest) async throws -> CreditEstimateResponse { throw Unused() }
     func checkDeviceAuthStatus(deviceCode: String) async throws -> DeviceAuthStatus { throw Unused() }

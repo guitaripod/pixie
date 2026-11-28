@@ -96,7 +96,10 @@ final class CreditBalanceStore: ObservableObject {
         do {
             let read = try await credits.refresh()
             let summary = await editsSummary()
-            guard startedAt == revision else { return }
+            guard startedAt == revision else {
+                keepSummary(summary)
+                return
+            }
             publish(CreditBalance(balance: read.credits, currency: Self.currency, edits: summary ?? balance?.edits))
         } catch {
             guard startedAt == revision else { return }
@@ -104,6 +107,14 @@ final class CreditBalanceStore: ObservableObject {
             MidgarLog.notice("Balance refresh failed: \(error.localizedDescription)", category: .general)
             scheduleRetry()
         }
+    }
+
+    /// A wallet event that landed while a refresh ran has already published newer credits, so the refresh's own
+    /// number is dropped. What pays for edits does not come from the wallet and is kept: without it a Pixie Week or
+    /// Plus reads as an empty balance, which is what every launch showed whose first wallet read raised an event.
+    private func keepSummary(_ summary: EditsSummary?) {
+        guard let summary, let current = balance, current.edits != summary else { return }
+        balance = CreditBalance(balance: current.balance, currency: current.currency, edits: summary)
     }
 
     /// What pays for edits, from mako's balance; nil when it cannot be read, so the last summary stays.
