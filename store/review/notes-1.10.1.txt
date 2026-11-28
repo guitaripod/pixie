@@ -1,0 +1,22 @@
+What changed in 1.10.1: a small update to Heist Poster (new in 1.10.0) that changes what the free Pixie Week covers of a poster, and says so on screen before anything is painted.
+
+• In 1.10.0 the Pixie Week's 5 free edits a day could paint a whole poster. In 1.10.1, for a person with neither Plus nor bought edits, the Pixie Week paints a poster's opening scene (its largest panel) for free, and the other scenes are shown locked on the poster. The line above the button says it before the person starts: "Your opening scene is free. Plus or a pack of edits paints the rest.", and the button reads "Paint My Opening Scene" instead of "Make My Poster".
+• On the poster, "Finish My Poster" (or a tap on a locked scene) opens the store with Plus and the packs, at their unchanged prices. After a purchase the store closes and the remaining scenes are painted without further taps. Nothing is bought or charged unless the person buys in that store.
+• With Plus or bought edits a poster is paid exactly as in 1.10.0: every panel is one Standard edit, Plus or the Pixie Week first, then bought edits; a declined or failed panel costs nothing.
+• Everything outside Heist Poster is unchanged: the Pixie Week still gives 5 free Standard edits a day for 7 days for every other edit, and the opening scene can be painted again or given another scene with those edits.
+• The Heist Poster card on the main screen shows a poster that still has scenes to paint ("Finish Your Poster") and opens it.
+• The store selects Plus first again when its price arrives after the packs.
+
+How to test (iPhone or iPad):
+1. Finish the welcome pages and agree to send photos to the AI providers (Guideline 5.1.2(i)), as in earlier versions.
+2. On the main screen, tap the "Heist Poster" card, or open pixie://poster (the link of the in-app event).
+3. Keep "Just me", tap the "You" tile and pick any photo with a face (picking needs no photo-library permission).
+4. On a device in its Pixie Week with no purchases: the line above the button says the opening scene is free. Tap "Paint My Opening Scene". The large panel is painted in about 15-20 seconds and the others show a lock and the scene's name.
+5. Tap "Finish My Poster". The store opens showing the poster. Buy the pack of 10 edits ($2.99, sandbox) or Plus: the store closes and the locked scenes are painted one by one. When it says "Your poster is ready", try Make a Video, Save and Share.
+6. On a device whose Pixie Week is over and that holds no edits, "Make My Poster" opens the same store; after a purchase tap it again to paint the poster.
+
+Pixie Week: the first successful edit starts it; 5 Standard edits a day are free for 7 days, decided by our server. A device that first edited while reviewing 1.10.0 (November 27) is still in its week.
+
+Prices (US), unchanged: Plus is a weekly auto-renewing subscription at $6.99 a week, 60 edits a week, no free trial. Packs: 10 edits $2.99, 40 edits $9.99, 120 edits $24.99. An image costs 1 edit on Standard, 5 on Max.
+
+No account or sign-in is required; the app starts anonymously. Images are private to each user; there is no public gallery. Every request passes provider moderation.
