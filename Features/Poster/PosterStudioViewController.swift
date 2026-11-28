@@ -487,7 +487,8 @@ final class PosterStudioViewController: UIViewController {
         present(picker, animated: true)
     }
 
-    func setPhoto(_ image: UIImage, slot: Int) {
+    func setPhoto(_ picked: UIImage, slot: Int) {
+        let image = PickedPhoto.fitted(picked)
         photos[slot] = image
         faceChecks[slot] = .unknown
         refreshCast()
@@ -563,7 +564,7 @@ final class PosterStudioViewController: UIViewController {
     func applyDemo(cast: PosterCast, photos: [UIImage], layout: PosterLayout, sceneIDs: [String], title: String, names: String) {
         self.cast = cast
         for (index, photo) in photos.enumerated() {
-            self.photos[index] = photo
+            self.photos[index] = PickedPhoto.fitted(photo)
             faceChecks[index] = .one
         }
         self.layout = layout
@@ -580,25 +581,13 @@ final class PosterStudioViewController: UIViewController {
 }
 
 extension PosterStudioViewController: PHPickerViewControllerDelegate {
-    private nonisolated static func loadImage(from provider: NSItemProvider) async throws -> UIImage {
-        try await withCheckedThrowingContinuation { continuation in
-            provider.loadObject(ofClass: UIImage.self) { object, error in
-                if let image = object as? UIImage {
-                    continuation.resume(returning: image)
-                } else {
-                    continuation.resume(throwing: error ?? CocoaError(.fileReadCorruptFile))
-                }
-            }
-        }
-    }
-
     func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
         picker.dismiss(animated: true)
         guard let provider = results.first?.itemProvider else { return }
         let slot = pickingSlot
         Task { [weak self] in
             do {
-                let image = try await Self.loadImage(from: provider)
+                let image = try await PickedPhoto.load(from: provider)
                 self?.setPhoto(image, slot: slot)
             } catch {
                 MidgarLog.error("Poster photo could not be loaded: \(error.localizedDescription)", category: .poster)

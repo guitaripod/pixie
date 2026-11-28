@@ -53,8 +53,25 @@ nonisolated enum DemoMode: String {
         return formatter.date(from: raw)
     }
 
+    /// `PX_BIG_PHOTO=1` hands out the demo people's photos as 12 megapixel JPEG files, the size of an iPhone photo,
+    /// so a device run measures what a real picked photo costs: read down to working size as the picker now reads
+    /// it, or whole with `PX_NO_FIT=1`, as it was read before. The file is written on the first launch that asks.
     static func image(_ name: String) -> UIImage {
-        UIImage(named: "DemoArt/\(name)") ?? UIImage()
+        let image = UIImage(named: "DemoArt/\(name)") ?? UIImage()
+        let environment = ProcessInfo.processInfo.environment
+        guard environment["PX_BIG_PHOTO"] != nil, ["demo_selfie", "demo_man"].contains(name), image.size.height > 0 else { return image }
+        let file = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("big-\(name).jpg")
+        if !FileManager.default.fileExists(atPath: file.path) {
+            let size = CGSize(width: (4032 * image.size.width / image.size.height).rounded(), height: 4032)
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            let big = UIGraphicsImageRenderer(size: size, format: format).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
+            try? big.jpegData(compressionQuality: 0.9)?.write(to: file)
+        }
+        if environment["PX_NO_FIT"] != nil {
+            return UIImage(contentsOfFile: file.path) ?? image
+        }
+        return PickedPhoto.downsampled(file) ?? image
     }
 }
 

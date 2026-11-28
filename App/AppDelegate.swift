@@ -15,6 +15,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         #if DEBUG
         MidgarFrameWatch.shared.startIfRequested()
         PerfWalk.startIfRequested()
+        MemoryWatch.startIfRequested()
         #endif
 
         UNUserNotificationCenter.current().delegate = self

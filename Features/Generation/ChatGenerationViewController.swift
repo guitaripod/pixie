@@ -170,7 +170,8 @@ class ChatGenerationViewController: UIViewController {
         if case .fresh = scenario {
             return
         }
-        if case let .home(photo) = scenario {
+        if case let .home(big) = scenario {
+            let photo = PickedPhoto.fitted(big)
             toolbarMode = .edit(selectedImage: SelectedImage(image: photo, url: nil, displayName: nil))
             inputBar.setEditMode(true, selectedImage: photo)
             suggestionsView.setEditMode(true, photo: photo)
@@ -783,7 +784,8 @@ class ChatGenerationViewController: UIViewController {
 
     /// A picked photo goes straight into edit mode, or straight into the preset that asked
     /// for it; there is no confirmation screen in between.
-    func photoPicked(_ image: UIImage) {
+    func photoPicked(_ picked: UIImage) {
+        let image = PickedPhoto.fitted(picked)
         switchToEditMode(with: image, url: nil)
         guard let preset = pendingPreset else { return }
         pendingPreset = nil
