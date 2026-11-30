@@ -1,0 +1,21 @@
+What changed in 1.11.1: the same Wanted lettering and Mugshot scene as 1.11.0, with the app's translations corrected in every language it speaks. Japanese and Korean showed two-number counts the wrong way round ("5 of 3"), Icelandic had translated the Standard and Max names, and German, French, Spanish, Italian, Brazilian Portuguese, Polish, Danish, Norwegian, Swedish, Finnish and both Chinese had wording, gender or Apple-terminology mistakes; the store listing's name, subtitle, keywords, promotional text and What's New are corrected in the same languages. Nothing about what is sent, charged or stored changed.
+
+1.11.0: Heist Poster gains a fourth title lettering, Wanted, and a new scene, Mugshot; a new poster now opens with the getaway and the mugshot; and the store listing says in every language what the app makes, wanted posters and mugshots among the rest.
+
+• Wanted sets a poster's title in Rockwell, a slab serif with a cream fill and a dark outline, so the poster reads like a wanted poster. It is the fourth chip in the lettering row under the title, beside Sunset, Neon and Script, and it is free to switch like the other three.
+• Mugshot is a new scene: the person photographed straight on against a concrete wall in a bare police station corridor under a hard flash. It is the second scene in the scene row and the second panel of a new poster.
+• Nothing else changed: the Pixie Week, Plus, the packs and their prices, the store, the portal, and what is sent to the AI providers are exactly as in 1.10.1.
+
+How to test (iPhone or iPad):
+1. Finish the welcome pages and agree to send photos to the AI providers (Guideline 5.1.2(i)), as in earlier versions.
+2. On the main screen, tap the "Heist Poster" card, or open pixie://poster (the link of the in-app event).
+3. Keep "Just me", tap the "You" tile and pick any photo with a face (picking needs no photo-library permission).
+4. Under the poster, the scene row shows Mugshot second and the lettering row shows Wanted fourth. Tap Wanted: the title under the poster is redrawn at once in the cream slab, with no server request and no edit spent.
+5. Paint the poster as in 1.10.1 ("Paint My Opening Scene" on a device in its Pixie Week, or "Make My Poster" with Plus or bought edits). The second panel is painted from the Mugshot scene.
+6. With a finished poster, try Make a Video, Save and Share; the Wanted lettering is in the saved image and the video.
+
+Pixie Week: the first successful edit starts it; 1 Standard edit a day is free for 7 days, decided by our server. After the free edit of the day, the next edit opens the store.
+
+Prices (US), unchanged: Plus is a weekly auto-renewing subscription at $6.99 a week, 60 edits a week, no free trial. Packs: 10 edits $2.99, 40 edits $9.99, 120 edits $24.99. An image costs 1 edit on Standard, 5 on Max.
+
+No account or sign-in is required; the app starts anonymously. Images are private to each user; there is no public gallery. Every request passes provider moderation.
