@@ -1065,7 +1065,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%@ · faltam %lld"
+                  "value" : "one: %@ · falta %lld"
                 }
               },
               "other" : {
@@ -1488,7 +1488,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld redigeringer hver uge og idéer til de fotos, du vælger. Fornyes, indtil du annullerer i Indstillinger."
+            "value" : "%lld redigeringer hver uge og idéer til de fotos, du vælger. Fornyes, indtil du opsiger det i Indstillinger."
           }
         },
         "de" : {
@@ -1512,7 +1512,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld retouches chaque semaine et des idées pour les photos que vous choisissez. Renouvelé chaque semaine jusqu'à résiliation dans Réglages."
+            "value" : "%lld retouches chaque semaine et des idées pour les photos que vous choisissez. Se renouvelle chaque semaine jusqu'à résiliation dans Réglages."
           }
         },
         "is" : {
@@ -2285,7 +2285,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@クレジット追加されました"
+            "value" : "%@クレジットを追加しました"
           }
         },
         "ko" : {
@@ -2379,7 +2379,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@クレジット使用しました"
+            "value" : "%@クレジットを使用しました"
           }
         },
         "ko" : {
@@ -2685,7 +2685,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ porcento"
+            "value" : "%@ por cento"
           }
         },
         "sv" : {
@@ -4153,7 +4153,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld rimasti gratuitamente"
+            "value" : "%lld gratis rimasti"
           }
         },
         "ja" : {
@@ -4867,7 +4867,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lldのうち%lld"
+            "value" : "%2$lldのうち%1$lld"
           }
         },
         "ko" : {
@@ -7036,7 +7036,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Strandag"
+            "value" : "Stranddag"
           }
         },
         "de" : {
@@ -7536,13 +7536,13 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hver mynd kostar breytingar: Staðlað kostar eina, Hámark fimm. Kostnaðurinn birtist áður en þú býrð hana til."
+            "value" : "Hver mynd kostar breytingar: Standard kostar eina, Max fimm. Kostnaðurinn birtist áður en þú býrð hana til."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ogni immagine costa modifiche: Standard una, Max cinque. Il costo è indicato prima di crearla."
+            "value" : "Per ogni immagine servono delle modifiche: una con Standard, cinque con Max. Il costo è indicato prima di crearla."
           }
         },
         "ja" : {
@@ -7630,7 +7630,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hver mynd kostar eina breytingu. Þú getur skipt um uppsetningu síðar."
+            "value" : "Hver rammi kostar eina breytingu. Þú getur skipt um uppsetningu síðar."
           }
         },
         "it" : {
@@ -8248,7 +8248,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "寄送郵件至 %@，我們會幫您解決。"
+            "value" : "寫信到 %@，我們會協助你解決。"
           }
         }
       }
@@ -8276,7 +8276,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kasvot löytyi"
+            "value" : "Kasvot löytyivät"
           }
         },
         "fr" : {
@@ -8412,7 +8412,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Szybki i świetny do większości edycji"
+            "value" : "Szybki i świetny w większości edycji"
           }
         },
         "pt-BR" : {
@@ -8782,7 +8782,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rømning"
+            "value" : "Flukten"
           }
         },
         "pl" : {
@@ -9222,7 +9222,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carte de fêtes"
+            "value" : "Carte de vœux"
           }
         },
         "is" : {
@@ -9252,7 +9252,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feriekort"
+            "value" : "Høytidskort"
           }
         },
         "pl" : {
@@ -9340,7 +9340,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "나만"
+            "value" : "나 혼자"
           }
         },
         "nb" : {
@@ -9458,7 +9458,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fortsätt redigera med Plus, %lld redigeringar varje vecka, eller med ett paket som upphör aldrig."
+            "value" : "Fortsätt redigera med Plus, %lld redigeringar varje vecka, eller med ett paket som aldrig upphör."
           }
         },
         "zh-Hans" : {
@@ -10062,7 +10062,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Etsitään…"
+            "value" : "Katsotaan…"
           }
         },
         "fr" : {
@@ -10086,7 +10086,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "検索中…"
+            "value" : "確認中…"
           }
         },
         "ko" : {
@@ -10326,7 +10326,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lav mit plakat"
+            "value" : "Lav min plakat"
           }
         },
         "de" : {
@@ -10498,7 +10498,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "制作你的"
+            "value" : "制作你的海报"
           }
         },
         "zh-Hant" : {
@@ -10732,7 +10732,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hámark"
+            "value" : "Max"
           }
         },
         "it" : {
@@ -10756,7 +10756,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maks"
+            "value" : "Max"
           }
         },
         "pl" : {
@@ -11090,7 +11090,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se busca"
+            "value" : "Los más buscados"
           }
         },
         "fi" : {
@@ -11120,7 +11120,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "指名手配"
+            "value" : "最重要指名手配"
           }
         },
         "ko" : {
@@ -11278,13 +11278,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nombres (opcional), como ANA & LEO"
+            "value" : "Nombres (opcionales), como ANA & LEO"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nimet (valinnainen), esim. ANA & LEO"
+            "value" : "Nimet (valinnaiset), esim. ANA & LEO"
           }
         },
         "fr" : {
@@ -11302,7 +11302,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nomi (facoltativo), come ANA & LEO"
+            "value" : "Nomi (facoltativi), come ANA & LEO"
           }
         },
         "ja" : {
@@ -11408,7 +11408,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "네온 열기"
+            "value" : "네온의 열기"
           }
         },
         "nb" : {
@@ -11972,7 +11972,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "편집 횟수가 부족합니다"
+            "value" : "편집 횟수가 부족해요"
           }
         },
         "nb" : {
@@ -12394,7 +12394,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn Indstillinger, og tryk på Slet konto nederst. Dine redigeringer, også dem du har købt, og alle billeder, du har lavet, slettes permanent fra vores servere. Sletning af kontoen annullerer ikke Plus: annuller det først i App Store. Dette kan ikke fortrydes."
+            "value" : "Åbn Indstillinger, og tryk på Slet konto nederst. Dine redigeringer, også dem du har købt, og alle billeder, du har lavet, slettes permanent fra vores servere. Sletning af kontoen opsiger ikke Plus: opsig det først i App Store. Dette kan ikke fortrydes."
           }
         },
         "de" : {
@@ -12424,7 +12424,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opnaðu Stillingar og ýttu neðst á „Eyða aðgangi“. Breytingarnar þínar, þar á meðal þær sem þú keyptir, og allar myndir sem þú hefur búið til eyðast varanlega af þjónunum okkar. Það að eyða aðganginum segir ekki upp Plus: segðu því upp í App Store fyrst. Ekki er hægt að afturkalla þetta."
+            "value" : "Opnaðu Stillingar og ýttu neðst á „Eyða aðgangi“. Breytingarnar þínar, þar á meðal þær sem þú keyptir, og allar myndir sem þú hefur búið til eyðast varanlega af netþjónunum okkar. Það að eyða aðganginum segir ekki upp Plus: segðu því upp í App Store fyrst. Ekki er hægt að afturkalla þetta."
           }
         },
         "it" : {
@@ -12770,7 +12770,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen redigeringer tilbage. Hent flere for at færdiggøre dit plakat."
+            "value" : "Ingen redigeringer tilbage. Hent flere for at færdiggøre din plakat."
           }
         },
         "de" : {
@@ -12900,7 +12900,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I pacchetti non scadono  ·  Standard e Max  ·  Nessun account"
+            "value" : "I pacchetti non scadono  ·  Standard e Max  ·  Nessun account richiesto"
           }
         },
         "ja" : {
@@ -13502,7 +13502,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Panelerne, der allerede er malet, bliver på dit plakat. Du kan færdiggøre det senere under Dine plakater."
+            "value" : "Panelerne, der allerede er malet, bliver på din plakat. Du kan færdiggøre den senere under Dine plakater."
           }
         },
         "de" : {
@@ -13532,13 +13532,13 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Málaðir rammar haldast á plakatinu þínu. Þú getur kláraðað það síðar undir Plakötin þín."
+            "value" : "Málaðir rammar haldast á plakatinu þínu. Þú getur klárað það síðar undir Plakötunum þínum."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I riquadri già dipinti restano sul tuo poster. Puoi finirlo più tardi da I tuoi poster."
+            "value" : "I riquadri già dipinti restano sul tuo poster. Puoi finirlo più tardi dai tuoi poster."
           }
         },
         "ja" : {
@@ -13562,7 +13562,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Namalowane panele zostają na plakacie. Dokończysz go później w Twoich plakatach."
+            "value" : "Namalowane panele zostają na plakacie. Dokończysz go później z poziomu Twoich plakatów."
           }
         },
         "pt-BR" : {
@@ -13690,7 +13690,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Partnere i forbrydelse"
+            "value" : "Medskyldige"
           }
         },
         "de" : {
@@ -14382,7 +14382,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pixie potrzebuje internetu raz, aby skonfigurować konto. Sprawdź połączenie i spróbuj ponownie."
+            "value" : "Pixie potrzebuje jednorazowego połączenia z internetem, aby skonfigurować konto. Sprawdź połączenie i spróbuj ponownie."
           }
         },
         "pt-BR" : {
@@ -14476,7 +14476,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pixie Week · dziś %1$lld za darmo · zostało dni: %2$lld"
+            "value" : "Pixie Week · dziś %1$lld za darmo · do końca: %2$lld dni"
           }
         },
         "pt-BR" : {
@@ -14676,7 +14676,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plus varje vecka, eller ett paket\nsom upphör aldrig."
+            "value" : "Plus varje vecka, eller ett paket\nsom aldrig upphör."
           }
         },
         "zh-Hans" : {
@@ -15510,7 +15510,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zakup otrzymany"
+            "value" : "Zakup potwierdzony"
           }
         },
         "pt-BR" : {
@@ -15574,7 +15574,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Minna mig á áður en það rennur út"
+            "value" : "Láttu mig vita áður en það rennur út"
           }
         },
         "it" : {
@@ -15598,7 +15598,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Minn meg på før det utløper"
+            "value" : "Minn meg på det før det er over"
           }
         },
         "pl" : {
@@ -15992,7 +15992,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spara det här panelet"
+            "value" : "Spara den här panelen"
           }
         },
         "zh-Hans" : {
@@ -16092,7 +16092,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已存入照片。"
+            "value" : "已存储到“照片”。"
           }
         },
         "zh-Hant" : {
@@ -16602,7 +16602,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Asetetaan oikealla kirjoituksella, kirjoitettuna täsmälleen niin kuin kirjoitat."
+            "value" : "Otsikko asetetaan oikealla kirjasimella, täsmälleen niin kuin sen kirjoitat."
           }
         },
         "fr" : {
@@ -16644,7 +16644,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zapisane prawdziwym krojem pisma, dokładnie tak, jak wpiszesz."
+            "value" : "Zapisany prawdziwym krojem pisma, dokładnie tak, jak go wpiszesz."
           }
         },
         "pt-BR" : {
@@ -16832,7 +16832,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zaloguj się, aby zachować obrazy i edycje oraz używać ich na każdym urządzeniu. Pixie działa też bez konta."
+            "value" : "Zaloguj się, aby utworzyć kopię zapasową obrazów i edycji oraz używać ich na każdym urządzeniu. Pixie działa też bez konta."
           }
         },
         "pt-BR" : {
@@ -16990,7 +16990,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Staðlað"
+            "value" : "Standard"
           }
         },
         "it" : {
@@ -17054,7 +17054,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standard koster én redigering, Max koster fem. Du kan vælge for hver enkelt redigering i editoren."
+            "value" : "Standard koster én redigering, Max koster fem. Du kan skifte for hver enkelt redigering i editoren."
           }
         },
         "de" : {
@@ -17072,7 +17072,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standard maksaa yhden muokkauksen, Max viisi. Voit vaihtaa yksittäisen muokkauksen tasoa kehotekentässä."
+            "value" : "Standard maksaa yhden muokkauksen, Max viisi. Voit vaihtaa yksittäisen muokkauksen tasoa muokkausnäkymässä."
           }
         },
         "fr" : {
@@ -17084,7 +17084,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Staðlað kostar eina breytingu, Hámark fimm. Þú getur skipt um gerð fyrir hverja einstaka breytingu í skrifreitnum."
+            "value" : "Standard kostar eina breytingu, Max fimm. Þú getur skipt um gerð fyrir hverja einstaka breytingu í skrifreitnum."
           }
         },
         "it" : {
@@ -17096,13 +17096,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standardは1回、Maxは5回分です。編集ごとに入力欄で切り替えられます。"
+            "value" : "Standardは1回、Maxは5回分です。編集ごとに編集画面で切り替えられます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standard는 1회, Max는 5회가 차감됩니다. 편집할 때마다 입력창에서 바꿀 수 있어요."
+            "value" : "Standard는 1회, Max는 5회가 차감돼요. 편집할 때마다 작성 화면에서 바꿀 수 있어요."
           }
         },
         "nb" : {
@@ -17126,7 +17126,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standard kostar en redigering, Max kostar fem. Du kan byta för varje enskild redigering i skrivfältet."
+            "value" : "Standard kostar en redigering, Max kostar fem. Du kan byta för varje enskild redigering i redigeringsvyn."
           }
         },
         "zh-Hans" : {
@@ -17138,7 +17138,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standard 消耗 1 次編輯，Max 消耗 5 次。每次編輯都可在輸入欄中切換。"
+            "value" : "Standard 消耗 1 次編輯，Max 消耗 5 次。每次編輯都能在編輯畫面中切換。"
           }
         }
       }
@@ -17154,7 +17154,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spiel mit in einem handgemalten Krimi-Caper, allein oder mit deinem Komplizen."
+            "value" : "Sei dabei in einem handgemalten Krimi-Coup, allein oder mit deinem Komplizen."
           }
         },
         "es" : {
@@ -17202,7 +17202,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Medvirk i en håndmalt kriminalhistorie, alene eller sammen med medskyldig."
+            "value" : "Medvirk i en håndmalt kriminalhistorie, alene eller sammen med en medskyldig."
           }
         },
         "pl" : {
@@ -17214,7 +17214,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estrele um golpe pintado à mão, sozinho ou com seu parceiro no crime."
+            "value" : "Seja a estrela de um golpe pintado à mão, sozinho ou com seu parceiro no crime."
           }
         },
         "sv" : {
@@ -17308,7 +17308,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estrele seu próprio golpe"
+            "value" : "Seja a estrela do seu próprio golpe"
           }
         },
         "sv" : {
@@ -17536,7 +17536,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vertical"
+            "value" : "Historia"
           }
         },
         "fi" : {
@@ -17554,7 +17554,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lóðrétt"
+            "value" : "Saga"
           }
         },
         "it" : {
@@ -17566,7 +17566,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "縦長"
+            "value" : "ストーリー"
           }
         },
         "ko" : {
@@ -17578,13 +17578,13 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stående"
+            "value" : "Story"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pionowy"
+            "value" : "Relacja"
           }
         },
         "pt-BR" : {
@@ -17596,7 +17596,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stående"
+            "value" : "Story"
           }
         },
         "zh-Hans" : {
@@ -18036,7 +18036,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「もう一度試す」をタップして残りを描きます。"
+            "value" : "「再試行」をタップして残りを描きます。"
           }
         },
         "ko" : {
@@ -18507,7 +18507,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Modellen avvisade %lld scener. Tryck på ett tomt panel för att välja en annan scen; du debiterades inte."
+                  "value" : "other: Modellen avvisade %lld scener. Tryck på en tom panel för att välja en annan scen; du debiterades inte."
                 }
               }
             }
@@ -18837,7 +18837,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Þessi uppsetning á eftir að mála %lld ramma · %@"
+                  "value" : "other: Þessi uppsetning hefur %lld ramma eftir að mála · %@"
                 }
               }
             }
@@ -18885,7 +18885,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Dette layouten har %lld paneler igjen å male · %@"
+                  "value" : "other: Denne layouten har %lld paneler igjen å male · %@"
                 }
               }
             }
@@ -18976,7 +18976,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotografierne til dette plakat er væk. Start et nyt plakat for at male flere scener."
+            "value" : "Fotografierne til denne plakat er væk. Start en ny plakat for at male flere scener."
           }
         },
         "de" : {
@@ -19030,7 +19030,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bildene på dette plakatet er borte. Start et nytt plakat for å male flere scener."
+            "value" : "Bildene på denne plakaten er borte. Start en ny plakat for å male flere scener."
           }
         },
         "pl" : {
@@ -19388,7 +19388,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restano due giorni della tua Pixie Week"
+            "value" : "Mancano due giorni alla fine della tua Pixie Week"
           }
         },
         "ja" : {
@@ -19500,7 +19500,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Viralt selfie"
+            "value" : "Viral selfie"
           }
         },
         "pl" : {
@@ -19546,7 +19546,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Warte auf Zustimmung. Plus startet, sobald sie erteilt ist."
+            "value" : "Zustimmung ausstehend. Plus startet, sobald sie erteilt ist."
           }
         },
         "es" : {
@@ -19600,7 +19600,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Czekamy na zgodę. Plus ruszy, gdy tylko zostanie zatwierdzony."
+            "value" : "Oczekiwanie na zatwierdzenie. Plus ruszy, gdy tylko zostanie zatwierdzony."
           }
         },
         "pt-BR" : {
@@ -19788,7 +19788,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Czekamy na zgodę. Edycje pojawią się po zatwierdzeniu."
+            "value" : "Oczekiwanie na zatwierdzenie. Edycje pojawią się zaraz po zatwierdzeniu."
           }
         },
         "pt-BR" : {
@@ -19852,7 +19852,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vikulega · %lld breytingar · Staðlað eða Hámark"
+            "value" : "Vikulega · %lld breytingar · Standard eða Max"
           }
         },
         "it" : {
@@ -19876,7 +19876,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ukentlig · %lld redigeringer · Standard eller Maks"
+            "value" : "Ukentlig · %lld redigeringer · Standard eller Max"
           }
         },
         "pl" : {
@@ -20540,7 +20540,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Potrzebujesz jeszcze: %@."
+            "value" : "Potrzebujesz jeszcze %@, aby to zrobić."
           }
         },
         "pt-BR" : {
@@ -20878,7 +20878,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "크레딧이 곧 지급됩니다. 다시 구입하실 필요가 없습니다."
+            "value" : "크레딧은 곧 지급돼요. 다시 구입할 필요 없어요."
           }
         },
         "nb" : {
@@ -20984,7 +20984,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Edycje zaraz dotrą. Nie kupuj ponownie."
+            "value" : "Edycje pojawią się wkrótce. Nie musisz kupować ponownie."
           }
         },
         "pt-BR" : {
@@ -21048,7 +21048,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Breytingarnar þínar, þar á meðal þær sem þú keyptir, og allar myndirnar sem þú hefur búið til verða varanlega eyddar af þjónum okkar. Eyðing aðgangsins segir Plus ekki upp: segðu áskriftinni upp í App Store fyrst. Ekki er hægt að afturkalla þetta."
+            "value" : "Breytingarnar þínar, þar á meðal þær sem þú keyptir, og allar myndirnar sem þú hefur búið til verða varanlega eyddar af netþjónunum okkar. Eyðing aðgangsins segir ekki upp Plus: segðu áskriftinni upp í App Store fyrst. Ekki er hægt að afturkalla þetta."
           }
         },
         "it" : {
@@ -21072,7 +21072,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Redigeringene dine, også de du har kjøpt, og alle bildene du har laget, slettes permanent fra serverne våre. Å slette kontoen avslutter ikke Plus: avslutt det i App Store først. Dette kan ikke angres."
+            "value" : "Redigeringene dine, også de du har kjøpt, og alle bildene du har laget, slettes permanent fra serverne våre. Å slette kontoen avslutter ikke Plus: si det opp i App Store først. Dette kan ikke angres."
           }
         },
         "pl" : {
@@ -21266,7 +21266,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Darmowe edycje kończą się: %@. Wykorzystaj je."
+            "value" : "Darmowe edycje kończą się %@. Wykorzystaj je jak najlepiej."
           }
         },
         "pt-BR" : {
@@ -21582,7 +21582,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dit plakat"
+            "value" : "Din plakat"
           }
         },
         "de" : {
@@ -21676,7 +21676,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dit plakat er klart. Tryk på et panel for at male det igen."
+            "value" : "Din plakat er klar. Tryk på et panel for at male det igen."
           }
         },
         "de" : {
@@ -21748,7 +21748,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Din affisch är klar. Tryck på ett panel för att måla om det."
+            "value" : "Din affisch är klar. Tryck på en panel för att måla om den."
           }
         },
         "zh-Hans" : {
@@ -23301,7 +23301,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3 ilmaista kuvaa\naloittamiseksi"
+            "value" : "3 ilmaista kuvaa\nalkuun"
           }
         },
         "fr" : {
@@ -24605,13 +24605,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein professionelles Porträt, ein restauriertes altes Foto, eine 3D-Figur und mehr: jeweils ein Tap."
+            "value" : "Ein professionelles Porträt, ein restauriertes altes Foto, eine 3D-Figur und mehr: jeweils ein Tipp."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un retrato profesional, una foto vieja restaurada, una figurilla 3D y más: un toque cada uno."
+            "value" : "Un retrato profesional, una foto antigua restaurada, una figura 3D y más: todo con un solo toque."
           }
         },
         "fi" : {
@@ -24641,7 +24641,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "プロ並みのヘッドショット、復元された古い写真、3Dフィギュアなど：各1タップ。"
+            "value" : "プロのプロフィール写真、復元した古い写真、3Dフィギュアなど、どれもワンタップ。"
           }
         },
         "ko" : {
@@ -24659,13 +24659,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Profesjonalne zdjęcie portretowe, przywrócona stara zdjęcia, figurka 3D i więcej: po jednym dotknięciu."
+            "value" : "Profesjonalne zdjęcie portretowe, przywrócone stare zdjęcie, figurka 3D i więcej: po jednym dotknięciu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foto profissional, foto antiga restaurada, figurinha 3D e muito mais: um toque cada."
+            "value" : "Foto profissional, foto antiga restaurada, figura 3D e muito mais: um toque cada."
           }
         },
         "sv" : {
@@ -24683,7 +24683,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "專業頭像、復原的老照片、3D 人偶等，各只需輕點一下。"
+            "value" : "職業形象照、修復的老照片、3D 公仔等，各只需輕點一下。"
           }
         }
       }
@@ -24723,7 +24723,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lítið afrit af myndinni sem þú velur fer til Claude frá Anthropic, sem stingur upp á breytingunum. Þjónar Pixie geyma ekkert afrit."
+            "value" : "Lítið afrit af myndinni sem þú velur fer til Claude frá Anthropic, sem stingur upp á breytingunum. Netþjónar Pixie geyma ekkert afrit."
           }
         },
         "it" : {
@@ -28207,7 +28207,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "金額"
+            "value" : "數量"
           }
         }
       }
@@ -28454,7 +28454,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "애니메"
+            "value" : "애니"
           }
         },
         "nb" : {
@@ -29002,13 +29002,13 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beittu á hvaða skipun sem er með „ + stíll“"
+            "value" : "Beittu á hvaða skipun sem er með „ + style“"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Applicalo a qualsiasi prompt con « + stile »"
+            "value" : "Applicalo a qualsiasi prompt con « + style »"
           }
         },
         "ja" : {
@@ -29044,7 +29044,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Använd med ”+ stil” på valfri prompt"
+            "value" : "Lägg till ”+ stil” i valfri prompt"
           }
         },
         "zh-Hans" : {
@@ -29490,7 +29490,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "평문으로 변경을 요청하면 각 메시지가 최신 이미지를 편집합니다."
+            "value" : "쉬운 말로 변경을 요청하면 메시지마다 최신 이미지가 수정돼요."
           }
         },
         "nb" : {
@@ -29520,7 +29520,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用简单的语言请求更改，每条消息都会编辑您的最新图片。"
+            "value" : "用大白话提要求，每条消息都会修改你最新的图片。"
           }
         },
         "zh-Hant" : {
@@ -30162,7 +30162,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wróć online"
+            "value" : "Połączenie przywrócone"
           }
         },
         "pt-BR" : {
@@ -30232,7 +30232,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Di nuovo online, tentando di nuovo"
+            "value" : "Di nuovo online, nuovo tentativo…"
           }
         },
         "ja" : {
@@ -30256,7 +30256,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wróć online, próbuję ponownie"
+            "value" : "Połączenie przywrócone, próbuję ponownie."
           }
         },
         "pt-BR" : {
@@ -31096,7 +31096,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BEST VERDI"
+            "value" : "BESTE VERDI"
           }
         },
         "pl" : {
@@ -31685,13 +31685,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一次购买一个套餐，随时使用。没有订阅费。"
+            "value" : "一次购买，随时使用。没有订阅。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一次購買一個套餐，隨時使用。無訂閱費。"
+            "value" : "一次買一個套組，隨時都能用。不必訂閱。"
           }
         }
       }
@@ -32868,7 +32868,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trasforma i suoi capelli in qualcosa di selvaggio, spettinato e voluminoso"
+            "value" : "Trasforma i suoi capelli in qualcosa di selvaggio, a punta e voluminoso"
           }
         },
         "ja" : {
@@ -33220,7 +33220,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige una de tu biblioteca o prueba primero la foto de ejemplo."
+            "value" : "Elige una de tu fototeca o prueba antes la foto de ejemplo."
           }
         },
         "fi" : {
@@ -33232,7 +33232,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez l'une de votre bibliothèque ou essayez d'abord la photo d'exemple."
+            "value" : "Choisissez-en une dans votre photothèque, ou essayez d'abord la photo d'exemple."
           }
         },
         "is" : {
@@ -33256,7 +33256,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "라이브러리에서 하나를 선택하거나 샘플 사진을 먼저 시도해 보세요."
+            "value" : "사진 보관함에서 하나를 선택하거나 샘플 사진을 먼저 사용해 보세요."
           }
         },
         "nb" : {
@@ -33286,7 +33286,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "从您的库中选择一张，或先尝试示例照片。"
+            "value" : "从照片图库中选一张，或先试试示例照片。"
           }
         },
         "zh-Hant" : {
@@ -34654,7 +34654,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compressione"
+            "value" : "Comprimi"
           }
         },
         "ja" : {
@@ -37916,7 +37916,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无需注册，现在就能开始创作。之后，用永不过期的积分包，创作多少付多少。永不订阅。"
+            "value" : "无需注册，现在就能开始创作。之后用永不过期的积分包，创作多少付多少。永远不用订阅。"
           }
         },
         "zh-Hant" : {
@@ -39110,7 +39110,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "크레딧은 만드는 이미지를 결제합니다. 생성 전에 비용이 표시됩니다."
+            "value" : "만드는 이미지의 비용은 크레딧으로 지불합니다. 생성 전에 비용이 표시됩니다."
           }
         },
         "nb" : {
@@ -39424,7 +39424,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "您使用、购买或接收的积分将显示在此处。"
+            "value" : "你使用、购买或收到的积分都会显示在这里。"
           }
         },
         "zh-Hant" : {
@@ -39962,7 +39962,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gullig kattastronaut-klistermärke, transparent bakgrund"
+            "value" : "Gulligt klistermärke med kattastronaut, transparent bakgrund"
           }
         },
         "zh-Hans" : {
@@ -41767,7 +41767,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deletar Conta"
+            "value" : "Excluir conta"
           }
         },
         "sv" : {
@@ -41896,7 +41896,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lösche dein Account und alles darin aus den Einstellungen."
+            "value" : "Lösche deinen Account und alles darin in den Einstellungen."
           }
         },
         "es" : {
@@ -42682,7 +42682,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kuvaile muokkauksesi…"
+            "value" : "Kuvaile muokkauksiasi…"
           }
         },
         "fr" : {
@@ -43134,7 +43134,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Færdig"
+            "value" : "Udført"
           }
         },
         "de" : {
@@ -43158,7 +43158,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fait"
+            "value" : "Terminé"
           }
         },
         "is" : {
@@ -43252,7 +43252,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Double-tapez pour zoomer"
+            "value" : "Touchez deux fois pour zoomer"
           }
         },
         "is" : {
@@ -44698,7 +44698,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Szacunek"
+            "value" : "Szacowanie"
           }
         },
         "pt-BR" : {
@@ -45356,7 +45356,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erweitert"
+            "value" : "Ausgeklappt"
           }
         },
         "es" : {
@@ -46593,7 +46593,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tarkkuus"
+            "value" : "Uskollisuus"
           }
         },
         "fr" : {
@@ -46787,7 +46787,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Corrige les rayures et les couleurs"
+            "value" : "Corrige les rayures et ravive les couleurs"
           }
         },
         "is" : {
@@ -49387,7 +49387,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Google Sign-In 配置错误"
+            "value" : "Google 登录配置错误"
           }
         },
         "zh-Hant" : {
@@ -49886,7 +49886,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Disfraz Halloween"
+            "value" : "Disfraz de Halloween"
           }
         },
         "fi" : {
@@ -50074,7 +50074,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pack profesional"
+            "value" : "Paquete de retratos"
           }
         },
         "fi" : {
@@ -50122,7 +50122,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pakiet zdjęć pro"
+            "value" : "Pakiet zdjęć biznesowych"
           }
         },
         "pt-BR" : {
@@ -50713,7 +50713,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "這是您編輯後的圖片："
+            "value" : "這是你編輯後的圖片："
           }
         }
       }
@@ -53864,7 +53864,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eru gögnin mín einkamál?"
+            "value" : "Eru gögnin mín persónuleg?"
           }
         },
         "it" : {
@@ -54241,7 +54241,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haltu inneignirnar þínar ef þú skiptir um síma"
+            "value" : "Haltu inneignunum þínum ef þú skiptir um síma"
           }
         },
         "it" : {
@@ -54253,7 +54253,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "電話を切り替えてもクレジットを保持"
+            "value" : "機種変更してもクレジットを引き継げます"
           }
         },
         "ko" : {
@@ -54295,7 +54295,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "更換手機時保留您的點數"
+            "value" : "換手機也能保留點數"
           }
         }
       }
@@ -55771,7 +55771,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lavt saldo"
+            "value" : "Lav saldo"
           }
         },
         "pl" : {
@@ -56129,7 +56129,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copertina rivista"
+            "value" : "Copertina da rivista"
           }
         },
         "ja" : {
@@ -56459,7 +56459,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "生成圖片需要網際網路連線。已儲存到照片應用的圖片可以離線使用。"
+            "value" : "生成圖片需要連上網路。已儲存到「照片」的圖片仍可離線查看。"
           }
         }
       }
@@ -57228,7 +57228,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deinen eigenen Edit mixen"
+            "value" : "Deine eigene Bearbeitung mischen"
           }
         },
         "es" : {
@@ -57916,13 +57916,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Altri modifiche"
+            "value" : "Altre modifiche"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "その他の編集"
+            "value" : "編集回数を追加"
           }
         },
         "ko" : {
@@ -58110,7 +58110,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "人気No.1"
+            "value" : "一番人気"
           }
         },
         "ko" : {
@@ -58192,7 +58192,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lögregluskot"
+            "value" : "Lögreglumynd"
           }
         },
         "it" : {
@@ -58240,7 +58240,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "嫌疑照"
+            "value" : "嫌犯照"
           }
         },
         "zh-Hant" : {
@@ -59009,7 +59009,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nyt saldo: %@"
+            "value" : "Ny saldo: %@"
           }
         },
         "de" : {
@@ -59063,7 +59063,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nytt saldo: %@"
+            "value" : "Ny saldo: %@"
           }
         },
         "pl" : {
@@ -59351,7 +59351,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nowa stylizacja"
+            "value" : "Nowy strój"
           }
         },
         "pt-BR" : {
@@ -61028,7 +61028,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "いいえ。Pixieはこのデバイスですぐに開始します。設定でAppleでサインインして、画像とクレジットをバックアップし、他のデバイスで使用します。"
+            "value" : "いいえ。このデバイスですぐに使えます。設定でAppleでサインインすると、画像とクレジットをバックアップしてほかのデバイスでも使えます。"
           }
         },
         "ko" : {
@@ -61052,7 +61052,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não. Pixie começa na hora neste aparelho. Entre com Apple em Ajustes para fazer backup de suas imagens e créditos e usá-los em outros aparelhos."
+            "value" : "Não. O Pixie começa na hora neste aparelho. Entre com a Apple nos Ajustes para fazer backup das suas imagens e créditos e usá-los em outros aparelhos."
           }
         },
         "sv" : {
@@ -61064,13 +61064,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不需要。Pixie 在此设备上立即启动。在设置中使用 Apple 登录，以备份您的图片和积分并在其他设备上使用它们。"
+            "value" : "不需要。Pixie 在这台设备上即开即用。在“设置”中通过 Apple 登录，即可备份你的图片和积分，并在其他设备上使用。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不需要。Pixie 在此設備上立即啟動。在設定中使用 Apple 登入，以備份您的圖片和點數並在其他設備上使用它們。"
+            "value" : "不需要。Pixie 在這部裝置上就能直接開始。在「設定」中使用 Apple 登入，即可備份你的圖片和點數，並在其他裝置上使用。"
           }
         }
       }
@@ -61234,7 +61234,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie wystarczająco kredytów"
+            "value" : "Za mało kredytów"
           }
         },
         "pt-BR" : {
@@ -61739,7 +61739,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der bliver ikke opkrævet noget. Prøv at formulere din anmodning om, da sikkerhedsfiltre nogle gange blokerer fotos af personer."
+            "value" : "Der bliver ikke opkrævet noget. Prøv at omformulere din anmodning, da sikkerhedsfiltre nogle gange blokerer fotos af personer."
           }
         },
         "de" : {
@@ -61787,7 +61787,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "요청이 없습니다. 안전 필터가 사람 사진을 차단할 수 있으므로 요청을 다시 표현해 보세요."
+            "value" : "요금은 청구되지 않아요. 안전 필터가 사람 사진을 차단하는 경우가 있으니 요청을 다시 표현해 보세요."
           }
         },
         "nb" : {
@@ -61799,7 +61799,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nic nie jest naliczane. Spróbuj przeformułować swoje żądanie, ponieważ filtry bezpieczeństwa czasami blokują zdjęcia osób."
+            "value" : "Nic nie zostało pobrane. Spróbuj przeformułować prośbę, ponieważ filtry bezpieczeństwa czasami blokują zdjęcia osób."
           }
         },
         "pt-BR" : {
@@ -61817,13 +61817,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无需收费。请尝试重新表述您的请求，因为安全过滤器有时会阻止人物照片。"
+            "value" : "不会扣除任何费用。请试试换个说法，因为安全过滤器有时会拦截人物照片。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無須收費。請嘗試重新表述您的要求，因為安全過濾器有時會阻止人物照片。"
+            "value" : "不會扣除任何次數。請換個說法再試一次，因為安全過濾器有時會攔截人物照片。"
           }
         }
       }
@@ -63002,7 +63002,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz ustawienia"
+            "value" : "Otwórz Ustawienia"
           }
         },
         "pt-BR" : {
@@ -63042,7 +63042,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne die Einstellungen und tippe unten auf „Account löschen\". Deine Credits, einschließlich gekaufter, und alle erstellten Bilder werden dauerhaft von unseren Servern gelöscht. Das kann nicht rückgängig gemacht werden."
+            "value" : "Öffne die Einstellungen und tippe unten auf „Konto löschen“. Deine Credits, einschließlich gekaufter, und alle erstellten Bilder werden dauerhaft von unseren Servern gelöscht. Das kann nicht rückgängig gemacht werden."
           }
         },
         "es" : {
@@ -63084,7 +63084,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "설정을 열고 하단의 계정 삭제를 탭하세요. 구매한 크레딧과 만든 모든 이미지가 당사 서버에서 영구 삭제됩니다. 실행 취소할 수 없습니다."
+            "value" : "설정을 열고 맨 아래의 계정 삭제를 탭하세요. 구매한 크레딧과 만든 모든 이미지가 Pixie 서버에서 영구 삭제돼요. 되돌릴 수 없어요."
           }
         },
         "nb" : {
@@ -63102,7 +63102,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra Ajustes e toque Apagar conta na parte inferior. Seus créditos, incluindo os que comprou, e todas as imagens que fez são deletadas permanentemente de nossos servidores. Isso não pode ser desfeito."
+            "value" : "Abra os Ajustes e toque em Excluir conta na parte inferior. Seus créditos, incluindo os que você comprou, e todas as imagens que você fez são excluídos permanentemente dos nossos servidores. Isso não pode ser desfeito."
           }
         },
         "sv" : {
@@ -63114,7 +63114,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开设置并点击底部的删除账户。您的积分（包括购买的）和您创建的所有图片将从我们的服务器上永久删除。无法撤销。"
+            "value" : "打开“设置”，轻点底部的“删除账户”。你的积分（包括已购买的）和你生成的所有图片将从我们的服务器上永久删除。此操作无法撤销。"
           }
         },
         "zh-Hant" : {
@@ -63143,7 +63143,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Configuración, busca la sección Cuenta y toca Eliminar cuenta. Tus créditos, incluidos los que compraste, y cada imagen que creaste se eliminan permanentemente de nuestros servidores. No se puede deshacer."
+            "value" : "Abre Ajustes, busca la sección Cuenta y toca Eliminar cuenta. Tus créditos, incluidos los que compraste, y cada imagen que creaste se eliminan permanentemente de nuestros servidores. No se puede deshacer."
           }
         },
         "fi" : {
@@ -63155,7 +63155,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Paramètres, trouvez la section Compte et appuyez sur Supprimer le compte. Vos crédits, y compris ceux que vous avez achetés, et chaque image que vous avez créée sont définitivement supprimés de nos serveurs. Ceci ne peut pas être annulé."
+            "value" : "Ouvrez Réglages, trouvez la section Compte et appuyez sur Supprimer le compte. Vos crédits, y compris ceux que vous avez achetés, et chaque image que vous avez créée sont définitivement supprimés de nos serveurs. Ceci ne peut pas être annulé."
           }
         },
         "is" : {
@@ -63173,7 +63173,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "設定を開き、アカウントセクションを見つけ、アカウントを削除をタップします。購入したクレジットを含むすべてのクレジットと、作成したすべての画像は、当社のサーバーから永久に削除されます。これは元に戻せません。"
+            "value" : "設定を開き、「アカウント」セクションの「アカウントを削除」をタップします。購入した分を含むクレジットと、作成したすべての画像は、サーバーから完全に削除されます。この操作は取り消せません。"
           }
         },
         "ko" : {
@@ -63197,7 +63197,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra Configurações, encontre a seção Conta e toque em Deletar Conta. Seus créditos, incluindo qualquer um que você comprou, e cada imagem que você fez será permanentemente deletada de nossos servidores. Isso não pode ser desfeito."
+            "value" : "Abra os Ajustes, encontre a seção Conta e toque em Excluir conta. Seus créditos, incluindo os que você comprou, e todas as imagens que você fez serão excluídos permanentemente dos nossos servidores. Isso não pode ser desfeito."
           }
         },
         "sv" : {
@@ -63209,13 +63209,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开设置，找到账户部分并点击'删除账户'。您的积分（包括已购买的积分）以及生成的所有图片将从我们的服务器上永久删除。此操作无法撤销。"
+            "value" : "打开“设置”，找到“账户”部分，轻点“删除账户”。你的积分（包括已购买的积分）以及生成的所有图片将从我们的服务器上永久删除。此操作无法撤销。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟設定，找到帳戶部分並點擊'刪除帳戶'。您的點數（包括已購買的點數）以及生成的所有圖片將從我們的伺服器上永久刪除。此操作無法復原。"
+            "value" : "開啟「設定」，找到「帳戶」區段並點一下「刪除帳戶」。你的點數（包括已購買的）和所有圖片都會從我們的伺服器永久刪除，此操作無法復原。"
           }
         }
       }
@@ -63873,7 +63873,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "套餐永不過期"
+            "value" : "套組永不過期"
           }
         }
       }
@@ -64331,7 +64331,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åtkomst till bildbiblioteket nekad. Aktivera åtkomst i Inställningar."
+            "value" : "Åtkomst till fotobiblioteket nekad. Aktivera åtkomst i Inställningar."
           }
         },
         "zh-Hans" : {
@@ -65249,7 +65249,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pixie에서 계정을 삭제할 수 없습니다: %@. 아무것도 삭제되지 않았습니다."
+            "value" : "Pixie가 계정을 삭제하지 못했어요: %@. 아무것도 삭제되지 않았어요."
           }
         },
         "nb" : {
@@ -65779,7 +65779,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pixie envía tus prompts y las fotos que adjuntes a Google Gemini y OpenAI para crear tus imágenes. Una moderación automática revisa cada solicitud. Tus resultados se guardan en tu galería privada en los servidores de Pixie hasta que los borres a ellos o a tu cuenta. Puedes retirar el consentimiento cuando quieras en Ajustes."
+            "value" : "Pixie envía tus prompts y las fotos que adjuntes a Google Gemini y OpenAI para crear tus imágenes. Una moderación automática revisa cada solicitud. Tus resultados se guardan en tu galería privada en los servidores de Pixie hasta que los borres o elimines tu cuenta. Puedes retirar el consentimiento cuando quieras en Ajustes."
           }
         },
         "fi" : {
@@ -65803,7 +65803,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pixie invia i tuoi prompt e le foto che alleghi a Google Gemini e OpenAI per creare le immagini. Una moderazione automatica controlla ogni richiesta. I risultati vengono salvati nella tua galleria privata sui server di Pixie finché non li elimini o non elimini il tuo account. Puoi revocare il consenso quando vuoi nelle impostazioni."
+            "value" : "Pixie invia i tuoi prompt e le foto che alleghi a Google Gemini e OpenAI per creare le immagini. Una moderazione automatica controlla ogni richiesta. I risultati vengono salvati nella tua galleria privata sui server di Pixie finché non li elimini o non elimini il tuo account. Puoi revocare il consenso quando vuoi nelle Impostazioni."
           }
         },
         "ja" : {
@@ -67116,7 +67116,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sjálfgefið einka"
+            "value" : "Einkalegt frá upphafi"
           }
         },
         "it" : {
@@ -67280,7 +67280,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verarbeite Kauf"
+            "value" : "Kauf wird verarbeitet"
           }
         },
         "es" : {
@@ -68356,7 +68356,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "품질, 크기 및 고급 옵션은 GPT 이미지에 적용됩니다. 높은 품질일수록 더 많은 크레딧이 필요합니다."
+            "value" : "품질, 크기 및 고급 옵션은 GPT Image에 적용됩니다. 높은 품질일수록 더 많은 크레딧이 필요합니다."
           }
         },
         "nb" : {
@@ -68386,13 +68386,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "质量、尺寸和高级选项适用于 GPT 图片。更高的质量需要更多积分。"
+            "value" : "质量、尺寸和高级选项适用于 GPT Image。更高的质量需要更多积分。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "品質、尺寸和進階選項適用於 GPT 圖片。更高的品質需要更多點數。"
+            "value" : "品質、尺寸和進階選項適用於 GPT Image。品質越高，消耗的點數越多。"
           }
         }
       }
@@ -69573,7 +69573,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tarkenna chatilla"
+            "value" : "Tarkenna keskustelussa"
           }
         },
         "fr" : {
@@ -70448,7 +70448,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Photo restaurée"
+            "value" : "Restaurer une ancienne photo"
           }
         },
         "is" : {
@@ -70490,7 +70490,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restaurar foto"
+            "value" : "Restaurar foto antiga"
           }
         },
         "sv" : {
@@ -71006,7 +71006,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ripristina una foto vecchia con una delle tue immagini gratuite"
+            "value" : "Restaura una vecchia foto con una delle tue immagini gratis"
           }
         },
         "ja" : {
@@ -71634,25 +71634,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tier als Adel"
+            "value" : "Königliches Haustier-Porträt"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mascota real"
+            "value" : "Retrato de tu mascota como realeza"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lemmikki aatelisena"
+            "value" : "Kuninkaallinen lemmikkimuotokuva"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Portrait royal"
+            "value" : "Portrait royal de votre animal"
           }
         },
         "is" : {
@@ -71664,7 +71664,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ritratto reale"
+            "value" : "Ritratto reale del tuo animale"
           }
         },
         "ja" : {
@@ -71676,7 +71676,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "반려동물 초상화"
+            "value" : "왕실 반려동물 초상화"
           }
         },
         "nb" : {
@@ -71688,7 +71688,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Królewski portret"
+            "value" : "Królewski portret zwierzaka"
           }
         },
         "pt-BR" : {
@@ -72503,7 +72503,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Speicherte %lld von %lld Bildern"
+            "value" : "%lld von %lld Bildern gesichert"
           }
         },
         "en" : {
@@ -72545,13 +72545,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lldのうち%lld枚の画像を保存しました"
+            "value" : "%2$lld枚のうち%1$lld枚の画像を保存しました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "총 %lld개 중 %lld개 이미지 저장됨"
+            "value" : "총 %2$lld개 중 %1$lld개 이미지 저장됨"
           }
         },
         "nb" : {
@@ -72833,13 +72833,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lldのうち%lld枚を保存中…"
+            "value" : "%2$lld枚のうち%1$lld枚を保存中…"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "총 %lld개 중 %lld개 저장 중…"
+            "value" : "총 %2$lld개 중 %1$lld개 저장 중…"
           }
         },
         "nb" : {
@@ -73450,7 +73450,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sikkert login • Vi poster aldrig på dine vegne"
+            "value" : "Sikkert login • Vi slår aldrig noget op på dine vegne"
           }
         },
         "de" : {
@@ -73745,7 +73745,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ve a dónde fueron"
+            "value" : "Ver a dónde fueron"
           }
         },
         "fi" : {
@@ -73793,7 +73793,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zobaczcie, gdzie poszli"
+            "value" : "Zobacz, gdzie trafiły"
           }
         },
         "pt-BR" : {
@@ -74804,7 +74804,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra la divulgazione completa di Cloud AI"
+            "value" : "Mostra l'informativa completa sull'IA cloud"
           }
         },
         "ja" : {
@@ -75222,13 +75222,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "登录以备份您的图片和积分，并在每台设备上使用它们。您可以在没有账户的情况下继续使用 Pixie。"
+            "value" : "登录即可备份你的图片和积分，并在所有设备上使用。没有账户也能继续使用 Pixie。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "登入以備份您的圖片和點數，並在每台設備上使用它們。您可以在沒有帳戶的情況下繼續使用 Pixie。"
+            "value" : "登入即可備份你的圖片和點數，並在每部裝置上使用。不登入也能繼續使用 Pixie。"
           }
         }
       }
@@ -75322,7 +75322,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "透過 Apple 登入"
+            "value" : "使用 Apple 登入"
           }
         }
       }
@@ -76033,7 +76033,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "シンプルで清潔"
+            "value" : "シンプル＆クリーン"
           }
         },
         "ko" : {
@@ -76409,7 +76409,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "やわらかな水彩"
+            "value" : "やわらかな絵画風"
           }
         },
         "ko" : {
@@ -77126,7 +77126,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kann Pixie immer noch nicht erreichen. Überprüfe deine Verbindung oder versuche es in einer Minute erneut."
+            "value" : "Pixie ist immer noch nicht erreichbar. Überprüfe deine Verbindung oder versuche es in einer Minute erneut."
           }
         },
         "es" : {
@@ -77180,7 +77180,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wciąż nie mogę się połączyć z Pixie. Sprawdź połączenie lub spróbuj ponownie za minutę."
+            "value" : "Pixie wciąż nie odpowiada. Sprawdź połączenie lub spróbuj ponownie za minutę."
           }
         },
         "pt-BR" : {
@@ -77509,7 +77509,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajustes de estilo"
+            "value" : "Estilos predefinidos"
           }
         },
         "fi" : {
@@ -78398,7 +78398,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Synkronisert på alle enhetene dine"
+            "value" : "Synkroniser på alle enhetene dine"
           }
         },
         "pl" : {
@@ -78862,7 +78862,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "편집 탭"
+            "value" : "편집을 탭하세요"
           }
         },
         "nb" : {
@@ -78874,13 +78874,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dotknij edycji"
+            "value" : "Stuknij edycję"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque uma edição"
+            "value" : "Toque em uma edição"
           }
         },
         "sv" : {
@@ -78992,7 +78992,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "點擊下方編輯，或自行描述"
+            "value" : "點一下下方的編輯，或自行描述"
           }
         }
       }
@@ -79191,7 +79191,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tryk på dit saldo for at se alle de kreditter, du har brugt eller modtaget."
+            "value" : "Tryk på din saldo for at se alle de kreditter, du har brugt eller modtaget."
           }
         },
         "de" : {
@@ -79251,13 +79251,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dotknij swojego salda, aby zobaczyć każdy kredyt, który wydałeś lub otrzymałeś."
+            "value" : "Stuknij saldo, aby zobaczyć każdy kredyt, który wydałeś lub otrzymałeś."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque seu saldo para ver todos os créditos que você gastou ou recebeu."
+            "value" : "Toque no seu saldo para ver todos os créditos que você gastou ou recebeu."
           }
         },
         "sv" : {
@@ -79269,13 +79269,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "点击您的余额，查看您花费或获得的每个积分。"
+            "value" : "轻点你的余额，即可查看你花掉或收到的每一笔积分。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "點擊您的餘額，查看您花費或取得的每個點數。"
+            "value" : "點一下餘額，即可查看你每一次使用或獲得的點數。"
           }
         }
       }
@@ -79673,7 +79673,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El modelo no pudo crear este. Intenta reformularlo; su filtro de seguridad a veces bloquea fotos de personas. No te cobramos."
+            "value" : "El modelo no pudo crear esta imagen. Prueba a reformular la petición; su filtro de seguridad a veces bloquea fotos de personas. No te cobramos."
           }
         },
         "fi" : {
@@ -79685,7 +79685,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le modèle n'a pas pu créer celui-ci. Essayez de le reformuler; son filtre de sécurité bloque parfois les photos de personnes. Vous n'avez pas été facturé."
+            "value" : "Le modèle n'a pas pu créer cette image. Essayez de reformuler votre demande ; son filtre de sécurité bloque parfois les photos de personnes. Vous n'avez pas été facturé."
           }
         },
         "is" : {
@@ -79727,7 +79727,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O modelo não conseguiu criar este. Tente reformular; seu filtro de segurança às vezes bloqueia fotos de pessoas. Você não foi cobrado."
+            "value" : "O modelo não conseguiu criar esta imagem. Tente reformular; o filtro de segurança dele às vezes bloqueia fotos de pessoas. Você não foi cobrado."
           }
         },
         "sv" : {
@@ -79739,13 +79739,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "模型无法生成这个。试试重新表述；它的安全过滤器有时会屏蔽人物照片。您未被收费。"
+            "value" : "模型无法生成这张图片。试试换个描述；它的安全过滤器有时会拦住人物照片。本次未扣除次数。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "模型無法生成這個。試試重新表述；它的安全過濾器有時會屏蔽人物照片。您未被收費。"
+            "value" : "模型無法生成這張圖片。請試著換個說法，安全過濾器有時會攔截人物照片。不會扣除你的次數。"
           }
         }
       }
@@ -80249,7 +80249,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ils sont inclus et il n'y a rien à inscrire."
+            "value" : "Tout est inclus, et aucune inscription n'est nécessaire."
           }
         },
         "is" : {
@@ -82193,7 +82193,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "嘗試示例照片"
+            "value" : "試用範例照片"
           }
         }
       }
@@ -82486,7 +82486,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Undervands"
+            "value" : "Under vand"
           }
         },
         "de" : {
@@ -84951,7 +84951,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mitä krediitti on"
+            "value" : "Mikä krediitti on"
           }
         },
         "fr" : {
@@ -85952,13 +85952,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "经过您的同意，照片和提示词被发送到 Google Gemini 和 OpenAI 来生成图片。"
+            "value" : "在你同意后，照片和提示词会发送给 Google Gemini 和 OpenAI 用于生成图片。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "經過您的同意，照片和提示詞被傳送到 Google Gemini 和 OpenAI 來生成圖片。"
+            "value" : "在你同意後，照片和提示詞會傳送給 Google Gemini 和 OpenAI 來生成你的圖片。"
           }
         }
       }
@@ -86087,7 +86087,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oui ! Appuyez de manière prolongée sur une image de la galerie et choisissez « Modifier » pour la retoucher avec l'IA."
+            "value" : "Oui ! Touchez et maintenez une image de la galerie, puis choisissez « Modifier » pour la retoucher avec l'IA."
           }
         },
         "is" : {
@@ -86370,7 +86370,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous en figurine collector"
+            "value" : "Vous, en figurine de collection"
           }
         },
         "is" : {
@@ -86524,7 +86524,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "您可以在沒有帳戶的情況下繼續使用 Pixie。"
+            "value" : "不登入也能繼續使用 Pixie。"
           }
         }
       }
@@ -86914,7 +86914,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous êtes en contrôle"
+            "value" : "Vous gardez le contrôle"
           }
         },
         "is" : {
@@ -87090,7 +87090,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estás sin conexión. Conecta a internet e intenta de nuevo; nada fue eliminado."
+            "value" : "Estás sin conexión. Conéctate a internet e inténtalo de nuevo; no se eliminó nada."
           }
         },
         "fi" : {
@@ -87185,7 +87185,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tus claves de API se almacenan de forma segura en tu dispositivo. Las imágenes que generas son privadas de tu cuenta, y solo tú puedes verlas. Puedes guardar imágenes localmente o compartirlas con otras apps."
+            "value" : "Tus claves de API se almacenan de forma segura en tu dispositivo. Las imágenes que generas son privadas y solo tú puedes verlas. Puedes guardar imágenes localmente o compartirlas con otras apps."
           }
         },
         "fi" : {
@@ -87209,7 +87209,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le tue chiavi API sono archiviate in modo sicuro sul tuo dispositivo. Le immagini che generi sono private del tuo account e solo tu puoi vederle. Puoi salvare le immagini localmente o condividerle con altre app."
+            "value" : "Le tue chiavi API sono archiviate in modo sicuro sul tuo dispositivo. Le immagini che generi sono private nel tuo account e solo tu puoi vederle. Puoi salvare le immagini localmente o condividerle con altre app."
           }
         },
         "ja" : {
@@ -87239,7 +87239,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suas chaves de API são armazenadas com segurança no seu dispositivo. As imagens que você gera são privadas da sua conta, e só você pode vê-las. Você pode salvar imagens localmente ou compartilhá-las com outros apps."
+            "value" : "Suas chaves de API são armazenadas com segurança no seu dispositivo. As imagens que você gera ficam privadas na sua conta, e só você pode vê-las. Você pode salvar imagens localmente ou compartilhá-las com outros apps."
           }
         },
         "sv" : {
@@ -87304,7 +87304,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qui comparirà la cronologia dei tuoi crediti"
+            "value" : "Qui comparirà la cronologia di utilizzo dei tuoi crediti"
           }
         },
         "ja" : {
@@ -87428,7 +87428,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seus créditos, incluindo qualquer um que você comprou, e cada imagem que você fez será permanentemente deletada de nossos servidores. Isso não pode ser desfeito."
+            "value" : "Seus créditos, incluindo os que você comprou, e todas as imagens que você fez serão excluídos permanentemente dos nossos servidores. Isso não pode ser desfeito."
           }
         },
         "sv" : {
@@ -87504,7 +87504,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "귀하의 데이터"
+            "value" : "내 데이터"
           }
         },
         "nb" : {
@@ -87892,7 +87892,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Twoje obrazy i kredyty są w anonimowym koncie"
+            "value" : "Twoje obrazy i kredyty są na anonimowym koncie"
           }
         },
         "pt-BR" : {
@@ -87974,7 +87974,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이미지는 사용자에게만 표시됩니다. 공개 피드가 없습니다."
+            "value" : "이미지는 나만 볼 수 있어요. 공개 피드는 없어요."
           }
         },
         "nb" : {
@@ -88150,7 +88150,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il tuo pet da nobiltà rinascimentale"
+            "value" : "Il tuo animale come nobiltà rinascimentale"
           }
         },
         "ja" : {
@@ -88480,7 +88480,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "您的提示詞和照片被傳送到 Google Gemini 和 OpenAI 來生成您的圖片。"
+            "value" : "你的提示詞和照片會傳送給 Google Gemini 和 OpenAI 來生成你的圖片。"
           }
         }
       }
@@ -89354,7 +89354,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avauskohtauksesi on valmis. Loput julisteestasi odottaa."
+            "value" : "Avauskohtauksesi on valmis. Loput julisteestasi odottavat."
           }
         },
         "fr" : {
