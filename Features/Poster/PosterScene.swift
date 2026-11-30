@@ -14,7 +14,7 @@ nonisolated struct PosterScene: Hashable, Sendable {
     }
 
     /// The scenes a new poster starts with, in the order their slots are filled: the big first slot gets the drive.
-    static let opening = ["getaway", "neon", "swamp", "vault", "beach", "yacht"]
+    static let opening = ["getaway", "mugshot", "neon", "swamp", "vault", "beach", "yacht"]
 
     /// Scene ids for `count` slots, keeping `current` where it can and then taking from the opening order.
     static func filled(_ current: [String], count: Int) -> [String] {
@@ -35,6 +35,8 @@ nonisolated struct PosterScene: Hashable, Sendable {
                     prompt: "leaning back against the hood of a vintage pink convertible parked on an ocean causeway at sunset, palm trees and glowing water behind them, a duffel bag stuffed with cash on the hood beside them"),
         PosterScene(id: "neon", symbol: "sparkles", title: String(localized: "Neon Night"),
                     prompt: "in a packed neon-lit nightclub with pink and cyan lights and a mirror ball, dressed to impress, looking back over the shoulder with a knowing smile"),
+        PosterScene(id: "mugshot", symbol: "person.crop.rectangle", title: String(localized: "Mugshot"),
+                    prompt: "standing straight on against a scuffed concrete wall in a bare police station corridor, a harsh flash lighting them from the front, deadpan expression, hands at their sides"),
         PosterScene(id: "swamp", symbol: "water.waves", title: String(localized: "Swamp Run"),
                     prompt: "standing at the front of a flat-bottomed airboat gliding through a misty cypress swamp at dawn, the big caged fan behind them, an alligator watching from the water"),
         PosterScene(id: "vault", symbol: "lock.open.fill", title: String(localized: "The Vault"),
@@ -63,6 +65,7 @@ nonisolated enum PosterTitleStyle: String, CaseIterable, Sendable {
     case sunset
     case neon
     case script
+    case wanted
 
     init(storedValue: String) {
         self = PosterTitleStyle(rawValue: storedValue) ?? .sunset
@@ -73,6 +76,7 @@ nonisolated enum PosterTitleStyle: String, CaseIterable, Sendable {
         case .sunset: return String(localized: "Sunset")
         case .neon: return String(localized: "Neon")
         case .script: return String(localized: "Script")
+        case .wanted: return String(localized: "Wanted")
         }
     }
 }

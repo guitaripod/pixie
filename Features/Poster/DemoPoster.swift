@@ -116,7 +116,7 @@ enum DemoPoster {
                 let image = PosterRenderer.render(artwork, width: PosterRenderer.exportWidth)
                 try? image.pngData()?.write(to: URL(fileURLWithPath: path).appendingPathComponent("poster-\(style.rawValue).png"))
             }
-            MidgarLog.info("Demo poster: three letterings rendered at \(Int(PosterRenderer.exportWidth)) px in \(Int(Date().timeIntervalSince(renderStart) * 1000)) ms", category: .poster)
+            MidgarLog.info("Demo poster: \(PosterTitleStyle.allCases.count) letterings rendered at \(Int(PosterRenderer.exportWidth)) px in \(Int(Date().timeIntervalSince(renderStart) * 1000)) ms", category: .poster)
             if ProcessInfo.processInfo.environment["PX_POSTER_REEL"] == "1" {
                 let reelStart = Date()
                 defer { MidgarLog.info("Demo poster: reel written in \(Int(Date().timeIntervalSince(reelStart) * 1000)) ms", category: .poster) }

@@ -28,6 +28,10 @@ nonisolated enum PosterTitleLockup {
             return Look(titleFont: "SnellRoundhand-Black", namesFont: "Futura-Medium", uppercase: false,
                         fill: [UIColor(hex: 0xFFF1B8), UIColor(hex: 0xF7B733), UIColor(hex: 0xD9781F)],
                         outline: UIColor(hex: 0x1A0E05), glow: nil, namesColor: UIColor(hex: 0xF7D488), skew: 0)
+        case .wanted:
+            return Look(titleFont: "Rockwell-Bold", namesFont: "Rockwell", uppercase: true,
+                        fill: [UIColor(hex: 0xF7E9CD), UIColor(hex: 0xE6C795), UIColor(hex: 0xC79A5C)],
+                        outline: UIColor(hex: 0x1B1108), glow: nil, namesColor: UIColor(hex: 0xE9D5AC), skew: 0)
         }
     }
 
