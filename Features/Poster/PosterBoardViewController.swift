@@ -38,6 +38,7 @@ final class PosterBoardViewController: UIViewController {
     private var tallBeside: NSLayoutConstraint?
     private var sideBySide = false
     private var controlsWidth: NSLayoutConstraint?
+    private lazy var sideBar = SideBarHost(self) { [weak self] in self?.barItems() ?? [] }
     private let posterView = UIImageView()
     private var posterAspect: NSLayoutConstraint?
     private let spinner = UIActivityIndicatorView(style: .medium)
@@ -103,6 +104,35 @@ final class PosterBoardViewController: UIViewController {
         let slots = pendingSlots
         pendingSlots = []
         start(slots)
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        sideBar.refresh()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        sideBar.release()
+    }
+
+    /// The foot of the bar: what a finished poster is for, with the video last because it is the
+    /// one press this screen is for.
+    private func barItems() -> [UIBarButtonItem] {
+        let save = PixieBarItems.action(String(localized: "Save"), "square.and.arrow.down") { [weak self] in
+            self?.savePoster()
+        }
+        let share = PixieBarItems.action(String(localized: "Share"), "square.and.arrow.up") { [weak self] in
+            self?.sharePoster()
+        }
+        let video = PixieBarItems.action(String(localized: "Make a Video"), "film.stack") { [weak self] in
+            self?.makeVideo()
+        }
+        save.isEnabled = saveButton.isEnabled
+        share.isEnabled = shareButton.isEnabled
+        video.isEnabled = videoButton.isEnabled && !videoButton.isHidden
+        VerticalBar.rank(video, .keep)
+        return [save, share, video]
     }
 
     private func buildLayout() {
@@ -171,9 +201,9 @@ final class PosterBoardViewController: UIViewController {
         column.translatesAutoresizingMaskIntoConstraints = false
         scrollView.addSubview(column)
 
-        let readable = column.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor, constant: -Theme.Space.xl * 2)
+        let readable = column.widthAnchor.constraint(equalTo: scrollView.safeAreaLayoutGuide.widthAnchor, constant: -Theme.Space.xl * 2)
         readable.priority = .required - 1
-        let inside = column.widthAnchor.constraint(lessThanOrEqualTo: scrollView.frameLayoutGuide.widthAnchor, constant: -Theme.Space.xl * 2)
+        let inside = column.widthAnchor.constraint(lessThanOrEqualTo: scrollView.safeAreaLayoutGuide.widthAnchor, constant: -Theme.Space.xl * 2)
         let tall = posterView.heightAnchor.constraint(lessThanOrEqualTo: scrollView.frameLayoutGuide.heightAnchor, multiplier: 0.66)
         tallInColumn = tall
         tallBeside = posterView.heightAnchor.constraint(lessThanOrEqualTo: scrollView.safeAreaLayoutGuide.heightAnchor, constant: -Theme.Space.xxl * 2)
@@ -182,7 +212,7 @@ final class PosterBoardViewController: UIViewController {
         NSLayoutConstraint.activate([
             column.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: Theme.Space.md),
             column.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -Theme.Space.xxl),
-            column.centerXAnchor.constraint(equalTo: scrollView.frameLayoutGuide.centerXAnchor),
+            column.centerXAnchor.constraint(equalTo: scrollView.safeAreaLayoutGuide.centerXAnchor),
             limit,
             readable,
             inside,
@@ -260,6 +290,7 @@ final class PosterBoardViewController: UIViewController {
             spinner.stopAnimating()
         }
         posterView.accessibilityLabel = statusLabel.text
+        sideBar.refresh()
     }
 
     private func setStatus(_ text: String, retry: Bool = false) {

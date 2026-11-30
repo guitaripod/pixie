@@ -43,7 +43,7 @@ extension ChatGenerationViewController: ChatTableViewDelegate {
               index < images.count else { return }
         let image = images[index]
         let previewVC = ImagePreviewViewController(image: image)
-        previewVC.modalPresentationStyle = .pageSheet
+        previewVC.modalPresentationStyle = ModalPresentation.style(for: self)
         present(previewVC, animated: true)
     }
     func chatTableView(_ chatTableView: ChatTableView, didLongPressImageAt index: Int, in message: ChatMessage) {

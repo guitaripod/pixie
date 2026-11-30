@@ -18,6 +18,7 @@ class TransactionHistoryViewController: UIViewController {
     private var isShowingRefreshError = false
     private var lastAnnouncedState: ListState?
     private var previousPrefersLargeTitles: Bool?
+    private lazy var sideBar = SideBarHost(self) { [weak self] in self?.barItems() ?? [] }
 
     private static let pageSize = 50
 
@@ -47,6 +48,7 @@ class TransactionHistoryViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        sideBar.refresh()
         guard let bar = navigationController?.navigationBar else { return }
         previousPrefersLargeTitles = bar.prefersLargeTitles
         bar.prefersLargeTitles = true
@@ -54,9 +56,24 @@ class TransactionHistoryViewController: UIViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        sideBar.release()
         if let previous = previousPrefersLargeTitles {
             navigationController?.navigationBar.prefersLargeTitles = previous
         }
+    }
+
+    /// The foot of the bar: the other rooms and the store, which is where a history of edits
+    /// usually sends a person.
+    private func barItems() -> [UIBarButtonItem] {
+        let buy = PixieBarItems.action(String(localized: "Get edits"), "plus.circle.fill") { [weak self] in
+            guard let self else { return }
+            CreditStoreViewController.present(from: self)
+        }
+        VerticalBar.rank(buy, .keep)
+        return PixieBarItems.rooms(without: .credits) { [weak self] section in
+            guard let self, let split = self.splitViewController as? MainSplitViewController else { return }
+            split.navigateToSection(section)
+        } + [buy]
     }
 
     private func setupUI() {

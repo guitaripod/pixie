@@ -42,6 +42,7 @@ class ChatGenerationViewController: UIViewController {
     }()
     private var composerWidthConstraint: NSLayoutConstraint!
     private let bottomFade = EdgeFadeView(edge: .bottom)
+    private lazy var sideBar = SideBarHost(self) { [weak self] in self?.barItems() ?? [] }
     private var notificationObserver: NSObjectProtocol?
     private var presetLinkObserver: NSObjectProtocol?
     private var posterLinkObserver: NSObjectProtocol?
@@ -85,6 +86,7 @@ class ChatGenerationViewController: UIViewController {
         super.viewWillAppear(animated)
         navigationController?.setNavigationBarHidden(true, animated: animated)
         topBar.setShowsAdminBadge(AuthenticationManager.shared.currentUser?.isAdmin ?? false)
+        sideBar.refresh()
         #if DEBUG
         if DemoMode.isActive { return }
         #endif
@@ -93,6 +95,7 @@ class ChatGenerationViewController: UIViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        sideBar.release()
         if let navigationController, navigationController.topViewController !== self {
             navigationController.setNavigationBarHidden(false, animated: animated)
         }
@@ -115,6 +118,7 @@ class ChatGenerationViewController: UIViewController {
         }
         #endif
         presentOnboardingIfNeeded()
+        beginQueuedPreset()
         consumePresetLink()
         consumePosterLink()
     }
@@ -123,6 +127,27 @@ class ChatGenerationViewController: UIViewController {
     private func consumePosterLink() {
         guard viewIfLoaded?.window != nil, presentedViewController == nil, PosterLink.take() else { return }
         PosterStudioViewController.present(from: self)
+    }
+
+    private var queuedPreset: EditPreset?
+
+    /// Queues a one-tap edit asked for from another room. The chat starts it as soon as it is
+    /// the screen on the display, so a pick made in Settings still asks for the photo here.
+    func queuePreset(_ preset: EditPreset) {
+        queuedPreset = preset
+        beginQueuedPreset()
+    }
+
+    private func beginQueuedPreset() {
+        guard let preset = queuedPreset, viewIfLoaded?.window != nil, presentedViewController == nil,
+              !viewModel.isGenerating else { return }
+        queuedPreset = nil
+        if case .edit = toolbarMode {
+            switchToGenerateMode()
+        }
+        transitionToState(.suggestions, animated: false)
+        pendingPreset = preset
+        presentPhotoPicker()
     }
 
     /// Starts a preset that arrived through a `pixie://preset/…` link once nothing is
@@ -885,18 +910,47 @@ class ChatGenerationViewController: UIViewController {
         }
     }
     @objc func galleryTapped() {
-        haptics.impact(.click)
-        let galleryVC = GalleryViewController()
-        navigationController?.pushViewController(galleryVC, animated: true)
+        openRoom(.gallery)
     }
     @objc private func creditsTapped() {
         haptics.impact(.click)
         CreditStoreViewController.present(from: self)
     }
     @objc private func settingsTapped() {
+        openRoom(.settings)
+    }
+
+    /// The foot of the bar: the rooms Pixie has, then the one press this screen is for.
+    private func barItems() -> [UIBarButtonItem] {
+        let new = PixieBarItems.action(String(localized: "New Chat"), "square.and.pencil") { [weak self] in
+            self?.newChatTapped()
+        }
+        VerticalBar.rank(new, .keep)
+        return PixieBarItems.rooms(without: .chat) { [weak self] section in
+            self?.openRoom(section)
+        } + [new]
+    }
+
+    /// Switches to a room through the split view, so the sidebar, the detail column and the
+    /// collapsed stack all agree on where the person is.
+    func openRoom(_ section: SidebarSection) {
         haptics.impact(.click)
-        let settingsVC = SettingsViewController()
-        navigationController?.pushViewController(settingsVC, animated: true)
+        if let split = splitViewController as? MainSplitViewController {
+            split.navigateToSection(section)
+            return
+        }
+        switch section {
+        case .gallery:
+            navigationController?.pushViewController(GalleryViewController(), animated: true)
+        case .settings:
+            navigationController?.pushViewController(SettingsViewController(), animated: true)
+        case .credits:
+            CreditStoreViewController.present(from: self)
+        case .admin:
+            navigationController?.pushViewController(AdminDashboardViewController(), animated: true)
+        case .chat:
+            newChatTapped()
+        }
     }
     private func cancelGeneration() {
         viewModel.cancelGeneration()
@@ -941,7 +995,7 @@ class ChatGenerationViewController: UIViewController {
     }
     func presentImagePreviewForEdit(_ image: UIImage) {
         let previewVC = ImagePreviewViewController(image: image)
-        previewVC.modalPresentationStyle = .pageSheet
+        previewVC.modalPresentationStyle = ModalPresentation.style(for: self)
         previewVC.onEditConfirmed = { [weak self] in
             self?.dismiss(animated: true) {
                 self?.switchToEditMode(with: image, url: nil)

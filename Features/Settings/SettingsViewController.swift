@@ -36,6 +36,7 @@ class SettingsViewController: UIViewController {
     private var connectionRow: SettingsRowView?
     private var deleteRow: SettingsRowView?
     private var signInButton: PixieButton?
+    private lazy var sideBar = SideBarHost(self) { [weak self] in self?.barItems() ?? [] }
 
     private enum ConnectionStatus {
         case idle
@@ -74,11 +75,33 @@ class SettingsViewController: UIViewController {
             refreshConsent()
         }
         loadCacheSize()
+        sideBar.refresh()
     }
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        sideBar.release()
         navigationController?.navigationBar.prefersLargeTitles = false
+    }
+
+    /// The foot of the bar: the other rooms and the one thing settings can still do for a person
+    /// who is stuck, which is the help pages.
+    private func barItems() -> [UIBarButtonItem] {
+        let help = PixieBarItems.action(String(localized: "Help"), "questionmark.circle") { [weak self] in
+            self?.presentHelpDocumentation()
+        }
+        VerticalBar.rank(help, .keep)
+        return PixieBarItems.rooms(without: .settings) { [weak self] section in
+            self?.openRoom(section)
+        } + [help]
+    }
+
+    private func openRoom(_ section: SidebarSection) {
+        if let split = splitViewController as? MainSplitViewController {
+            split.navigateToSection(section)
+            return
+        }
+        navigationController?.popToRootViewController(animated: true)
     }
 
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {

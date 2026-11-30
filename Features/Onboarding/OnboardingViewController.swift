@@ -779,7 +779,7 @@ private final class OnboardingPageContentViewController: UIViewController {
     private func showDetails() {
         HapticsManager.shared.selection()
         let details = ConsentDetailsViewController()
-        details.modalPresentationStyle = .pageSheet
+        details.modalPresentationStyle = ModalPresentation.style(for: self)
         if let sheet = details.sheetPresentationController {
             sheet.detents = [.medium(), .large()]
             sheet.prefersGrabberVisible = true

@@ -229,6 +229,13 @@ extension MainSplitViewController: SidebarViewControllerDelegate {
     func sidebarViewController(_ controller: SidebarViewController, didSelectSection section: SidebarSection) {
         navigateToSection(section)
     }
+
+    /// A one-tap edit picked from the sidebar's shelf runs in the chat, which is where every
+    /// edit starts, so the room changes first and the chat asks for the photo once it is up.
+    func sidebarViewController(_ controller: SidebarViewController, didSelectPreset preset: EditPreset) {
+        navigateToSection(.chat)
+        chatViewController.queuePreset(preset)
+    }
 }
 
 #if DEBUG

@@ -7,6 +7,17 @@ class ImagePreviewViewController: UIViewController {
     private lazy var editButton = PixieButton(style: .primary, size: .large, title: String(localized: "Edit Image"), symbol: "wand.and.stars") { [weak self] in
         self?.editButtonTapped()
     }
+    private let closeGlass = GlassMaterial.cardView(cornerRadius: 22, interactive: true)
+    private lazy var closeButton: UIButton = {
+        var config = UIButton.Configuration.plain()
+        config.image = UIImage(systemName: "xmark", withConfiguration: UIImage.SymbolConfiguration(pointSize: 15, weight: .bold))
+        config.baseForegroundColor = .white
+        let button = UIButton(configuration: config)
+        button.accessibilityLabel = String(localized: "Close")
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.addAction(UIAction { [weak self] _ in self?.dismiss(animated: true) }, for: .touchUpInside)
+        return button
+    }()
     private var image: UIImage
     private var modelRegionObserver: ModelFeatureObservation?
     var onEditConfirmed: (() -> Void)?
@@ -38,6 +49,9 @@ class ImagePreviewViewController: UIViewController {
         imageView.translatesAutoresizingMaskIntoConstraints = false
         imageView.describe(String(localized: "Generated image"), hint: String(localized: "Double tap to zoom"), traits: .image)
         scrollView.addSubview(imageView)
+        closeGlass.isUserInteractionEnabled = false
+        view.addSubview(closeGlass)
+        view.addSubview(closeButton)
         if onEditConfirmed != nil {
             setupEditButton()
         }
@@ -60,6 +74,16 @@ class ImagePreviewViewController: UIViewController {
         editButton.isHidden = hidden
     }
     private func setupConstraints() {
+        NSLayoutConstraint.activate([
+            closeButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: Theme.Space.md),
+            closeButton.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -Theme.Space.lg),
+            closeButton.widthAnchor.constraint(equalToConstant: 44),
+            closeButton.heightAnchor.constraint(equalToConstant: 44),
+            closeGlass.centerXAnchor.constraint(equalTo: closeButton.centerXAnchor),
+            closeGlass.centerYAnchor.constraint(equalTo: closeButton.centerYAnchor),
+            closeGlass.widthAnchor.constraint(equalToConstant: 40),
+            closeGlass.heightAnchor.constraint(equalToConstant: 40)
+        ])
         var constraints = [
             scrollView.topAnchor.constraint(equalTo: view.topAnchor),
             scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),

@@ -193,7 +193,7 @@ class AdminCreditAdjustmentViewController: UIViewController {
             self?.presentAdjustmentSuccess(newBalance: newBalance)
         }
         let navigation = UINavigationController(rootViewController: form)
-        navigation.modalPresentationStyle = .pageSheet
+        navigation.modalPresentationStyle = ModalPresentation.style(for: self)
         navigation.sheetPresentationController?.detents = [.medium(), .large()]
         haptics.impact(.click)
         present(navigation, animated: true)

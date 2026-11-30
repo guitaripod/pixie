@@ -6,6 +6,7 @@ class HelpViewController: UIViewController {
     private let haptics = HapticManager.shared
     private weak var topicStack: UIStackView?
     private var modelRegionObserver: ModelFeatureObservation?
+    private lazy var sideBar = SideBarHost(self) { [weak self] in self?.barItems() ?? [] }
 
     private struct Point {
         let heading: String?
@@ -19,6 +20,16 @@ class HelpViewController: UIViewController {
             self.marker = marker
             self.alignsWithMarkers = alignsWithMarkers
         }
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        sideBar.refresh()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        sideBar.release()
     }
 
     override func viewDidLoad() {
@@ -117,6 +128,18 @@ class HelpViewController: UIViewController {
         card.contentView.addSubview(stack)
         stack.pinEdges(to: card.contentView)
         return card
+    }
+
+    /// The foot of the bar: the other rooms and the one press a help page owes a stuck person.
+    private func barItems() -> [UIBarButtonItem] {
+        let contact = PixieBarItems.action(String(localized: "Contact"), "envelope.fill") { [weak self] in
+            self?.openSupport()
+        }
+        VerticalBar.rank(contact, .keep)
+        return PixieBarItems.rooms(without: .settings) { [weak self] section in
+            guard let self, let split = self.splitViewController as? MainSplitViewController else { return }
+            split.navigateToSection(section)
+        } + [contact]
     }
 
     private func contactCard() -> UIView {

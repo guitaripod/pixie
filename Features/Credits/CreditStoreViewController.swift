@@ -104,7 +104,7 @@ final class CreditStoreViewController: UIViewController {
         }
         let store = CreditStoreViewController(shortfall: shortfall, poster: poster)
         let navigation = UINavigationController(rootViewController: store)
-        navigation.modalPresentationStyle = .pageSheet
+        navigation.modalPresentationStyle = ModalPresentation.style(for: presenter)
         if let sheet = navigation.sheetPresentationController {
             sheet.detents = [.large()]
             sheet.prefersGrabberVisible = true
@@ -415,8 +415,8 @@ final class CreditStoreViewController: UIViewController {
             scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
 
-            bottomBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            bottomBar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            bottomBar.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            bottomBar.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             bottomBar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
     }

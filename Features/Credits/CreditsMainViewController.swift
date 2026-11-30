@@ -26,6 +26,7 @@ class CreditsMainViewController: UIViewController {
     private var isShowingBalanceError = false
     private var hasAnnouncedLowBalance = false
     private var modelRegionObserver: ModelFeatureObservation?
+    private lazy var sideBar = SideBarHost(self) { [weak self] in self?.barItems() ?? [] }
 
     init(viewModel: CreditsViewModel? = nil) {
         self.viewModel = viewModel ?? CreditsViewModel()
@@ -44,6 +45,11 @@ class CreditsMainViewController: UIViewController {
         viewModel.refresh()
     }
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        sideBar.refresh()
+    }
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         MidgarSignals.noteScreen("credits")
@@ -53,8 +59,33 @@ class CreditsMainViewController: UIViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        sideBar.release()
         freshnessTimer?.invalidate()
         freshnessTimer = nil
+    }
+
+    /// The foot of the bar: the other rooms, the history of what the edits paid for, and the
+    /// store, which is what this screen exists to open.
+    private func barItems() -> [UIBarButtonItem] {
+        let history = PixieBarItems.action(String(localized: "History"), "clock.arrow.circlepath") { [weak self] in
+            self?.navigateToHistory()
+        }
+        let buy = PixieBarItems.action(String(localized: "Get edits"), "plus.circle.fill") { [weak self] in
+            self?.navigateToCreditPacks()
+        }
+        VerticalBar.rank(history, .standard)
+        VerticalBar.rank(buy, .keep)
+        return PixieBarItems.rooms(without: .credits) { [weak self] section in
+            self?.openRoom(section)
+        } + [history, buy]
+    }
+
+    private func openRoom(_ section: SidebarSection) {
+        if let split = splitViewController as? MainSplitViewController {
+            split.navigateToSection(section)
+            return
+        }
+        navigationController?.popToRootViewController(animated: true)
     }
 
     override func viewDidLayoutSubviews() {

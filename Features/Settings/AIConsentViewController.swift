@@ -31,9 +31,9 @@ final class AIConsentViewController: UIViewController {
         let consent = AIConsentViewController()
         consent.onContinue = onContinue
         consent.onDeclined = onDeclined
-        consent.modalPresentationStyle = .pageSheet
+        consent.modalPresentationStyle = ModalPresentation.style(for: presenter)
         if let sheet = consent.sheetPresentationController {
-            sheet.detents = [.medium(), .large()]
+            sheet.detents = [.large()]
             sheet.prefersGrabberVisible = true
             sheet.preferredCornerRadius = Theme.Radius.sheet
         }

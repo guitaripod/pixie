@@ -165,7 +165,7 @@ final class ImageDetailViewController: UIViewController {
         sheetLeadingConstraint = sheetScrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor)
         NSLayoutConstraint.activate([
             sheetScrollView.topAnchor.constraint(equalTo: view.topAnchor),
-            sheetScrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            sheetScrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             sheetScrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             sheetLeadingConstraint,
         ])

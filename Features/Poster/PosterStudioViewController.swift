@@ -36,8 +36,8 @@ final class PosterStudioViewController: UIViewController {
     private var style: PosterTitleStyle = .sunset
     private var pickingSlot = 0
     private var previewTicket = 0
-    private var keyboardOverlap: CGFloat = 0
     private var balanceObserver: AnyCancellable?
+    private lazy var sideBar = SideBarHost(self) { [weak self] in self?.barItems() ?? [] }
 
     /// Opens the studio, or with `resuming` the board of that saved poster on top of it.
     @discardableResult
@@ -48,7 +48,7 @@ final class PosterStudioViewController: UIViewController {
         if let project {
             navigation.pushViewController(PosterBoardViewController(project: project, cast: PosterLibrary.shared.cast(of: project), shootSlots: []), animated: false)
         }
-        navigation.modalPresentationStyle = .pageSheet
+        navigation.modalPresentationStyle = ModalPresentation.style(for: presenter)
         presenter.present(navigation, animated: animated)
         MidgarSignals.noteScreen("poster", feature: true)
         return studio
@@ -71,12 +71,28 @@ final class PosterStudioViewController: UIViewController {
             self?.refreshCost()
         }
         Task { await CreditBalanceStore.shared.refresh() }
-        observeKeyboard()
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         refreshRecent()
+        sideBar.refresh()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        sideBar.release()
+    }
+
+    /// The foot of the bar carries the one press this page is for, in reach of the thumb while
+    /// the form above scrolls.
+    private func barItems() -> [UIBarButtonItem] {
+        let make = PixieBarItems.action(makeButton.title ?? String(localized: "Make My Poster"), "wand.and.stars") { [weak self] in
+            self?.makeTapped()
+        }
+        make.isEnabled = makeButton.isEnabled && !makeButton.isLoading
+        VerticalBar.rank(make, .keep)
+        return [make]
     }
 
     private func buildLayout() {
@@ -104,8 +120,8 @@ final class PosterStudioViewController: UIViewController {
         let inside = content.widthAnchor.constraint(lessThanOrEqualTo: scrollView.frameLayoutGuide.widthAnchor, constant: -Theme.Space.xl * 2)
         NSLayoutConstraint.activate([
             scrollView.topAnchor.constraint(equalTo: view.topAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             content.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: Theme.Space.lg),
             content.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -Theme.Space.xxl),
@@ -113,8 +129,8 @@ final class PosterStudioViewController: UIViewController {
             content.widthAnchor.constraint(lessThanOrEqualToConstant: Theme.Width.form),
             readable,
             inside,
-            bottomBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            bottomBar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            bottomBar.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            bottomBar.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             bottomBar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             barStack.topAnchor.constraint(equalTo: bottomBar.contentView.topAnchor, constant: Theme.Space.md),
             barStack.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Theme.Space.md),
@@ -143,28 +159,27 @@ final class PosterStudioViewController: UIViewController {
         applyBottomInset()
     }
 
-    /// The scroll content clears the bottom bar, or the keyboard when it is taller. The keyboard is followed through
-    /// its notifications rather than the keyboard layout guide, which costs a slow phone a frame on every push.
+    /// The scroll content clears the bottom bar, or the keyboard when that is taller. The
+    /// keyboard is measured through the keyboard layout guide, which follows it in every window
+    /// size and on either display of a folded device, rather than through screen coordinates
+    /// that keep the cover display's size.
     private func applyBottomInset() {
         let inset = max(bottomBar.bounds.height, keyboardOverlap)
         guard scrollView.contentInset.bottom != inset else { return }
         scrollView.contentInset.bottom = inset
         scrollView.verticalScrollIndicatorInsets.bottom = inset
+        scrollFocusedFieldIntoView()
     }
 
-    private func observeKeyboard() {
-        NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main) { [weak self] note in
-            let frame = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue
-            MainActor.assumeIsolated {
-                guard let self, let frame, let window = self.view.window else { return }
-                let local = self.view.convert(frame, from: window.screen.coordinateSpace)
-                self.keyboardOverlap = max(0, self.view.bounds.maxY - local.minY)
-                self.applyBottomInset()
-                if let field = [self.titleField, self.namesField].first(where: \.isFirstResponder) {
-                    self.scrollView.scrollRectToVisible(field.convert(field.bounds, to: self.scrollView).insetBy(dx: 0, dy: -Theme.Space.lg), animated: true)
-                }
-            }
-        }
+    private var keyboardOverlap: CGFloat {
+        let top = view.keyboardLayoutGuide.layoutFrame.minY
+        guard top < view.bounds.maxY else { return 0 }
+        return view.bounds.maxY - top
+    }
+
+    private func scrollFocusedFieldIntoView() {
+        guard let field = [titleField, namesField].first(where: \.isFirstResponder) else { return }
+        scrollView.scrollRectToVisible(field.convert(field.bounds, to: scrollView).insetBy(dx: 0, dy: -Theme.Space.lg), animated: true)
     }
 
     private func makeHero() -> UIView {
@@ -421,6 +436,7 @@ final class PosterStudioViewController: UIViewController {
             costLabel.text = String(localized: "\(edits) · you need \(cost.missing) more")
         }
         makeButton.title = sceneIDs.count < panels ? String(localized: "Pick \(panels - sceneIDs.count) More Scenes") : action
+        sideBar.refresh()
     }
 
     private func refreshRecent() {

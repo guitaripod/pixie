@@ -26,6 +26,7 @@ final class GalleryViewController: UIViewController {
 
     private let selectionBar = GallerySelectionBar()
     private let navTitleLabel = UILabel()
+    private lazy var sideBar = SideBarHost(self) { [weak self] in self?.barItems() ?? [] }
 
     private static let undoWindow: TimeInterval = 5
     private static let batchConfirmationThreshold = 5
@@ -47,6 +48,7 @@ final class GalleryViewController: UIViewController {
         setupUI()
         setupNavigationBar()
         setupSelectionBar()
+        VerticalBar.observe(self) { gallery in gallery.applySelectionBarVisibility() }
 
         NotificationCenter.default.addObserver(
             self,
@@ -76,10 +78,66 @@ final class GalleryViewController: UIViewController {
         isSelecting || !isHeaderTitleHidden ? 1 : 0
     }
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        sideBar.refresh()
+    }
+
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        sideBar.release()
         commitPendingDeletion()
         setSelecting(false)
+    }
+
+    /// The foot of the bar: the rooms beside this one and Select, which is what a gallery is for
+    /// once the pictures are in it. While selecting it carries the selection's own actions, in
+    /// place of the floating bar that has no room for its labels on a vertical bar.
+    private func barItems() -> [UIBarButtonItem] {
+        guard isSelecting else {
+            let select = PixieBarItems.action(String(localized: "Select"), "checkmark.circle") { [weak self] in
+                self?.toggleSelecting()
+            }
+            VerticalBar.rank(select, .keep)
+            return PixieBarItems.rooms(without: .gallery) { [weak self] section in
+                self?.openRoom(section)
+            } + [select]
+        }
+        let hasPicks = !galleryPageVC.selectedImages.isEmpty && !isBusy
+        let save = PixieBarItems.action(String(localized: "Save"), "square.and.arrow.down") { [weak self] in
+            guard let self else { return }
+            self.saveImages(self.galleryPageVC.selectedImages)
+        }
+        let share = PixieBarItems.action(String(localized: "Share"), "square.and.arrow.up") { [weak self] in
+            guard let self else { return }
+            self.shareImages(self.galleryPageVC.selectedImages)
+        }
+        let delete = PixieBarItems.action(String(localized: "Delete"), "trash") { [weak self] in
+            self?.deleteSelectedImages()
+        }
+        let done = PixieBarItems.action(String(localized: "Done"), "checkmark") { [weak self] in
+            self?.toggleSelecting()
+        }
+        [save, share, delete].forEach { $0.isEnabled = hasPicks }
+        VerticalBar.rank(save, .standard)
+        VerticalBar.rank(share, .standard)
+        VerticalBar.rank(delete, .standard)
+        VerticalBar.rank(done, .keep)
+        return [save, share, delete, done]
+    }
+
+    private func toggleSelecting() {
+        HapticManager.shared.impact(.click)
+        setSelecting(!isSelecting)
+    }
+
+    private func openRoom(_ section: SidebarSection) {
+        HapticManager.shared.impact(.click)
+        if let split = splitViewController as? MainSplitViewController {
+            split.navigateToSection(section)
+            return
+        }
+        navigationController?.popToRootViewController(animated: true)
     }
 
     @objc private func appDidEnterBackground() {
@@ -148,10 +206,15 @@ final class GalleryViewController: UIViewController {
         galleryPageVC.setSelecting(selecting)
         setSelectionBarVisible(selecting)
         updateSelectionUI(count: 0)
+        sideBar.refresh()
         Announce.layoutChanged()
     }
 
     private func setSelectionBarVisible(_ visible: Bool) {
+        if VerticalBar.isPresent(in: traitCollection) {
+            applySelectionBarVisibility()
+            return
+        }
         if visible {
             selectionBar.isHidden = false
             selectionBar.transform = Motion.isReduced ? .identity : CGAffineTransform(translationX: 0, y: 40)
@@ -169,6 +232,15 @@ final class GalleryViewController: UIViewController {
         }
     }
 
+    /// The floating bar belongs to a bottom-edge layout; a vertical bar carries the same actions
+    /// in its foot, so the bar follows whichever the window has now.
+    private func applySelectionBarVisibility() {
+        let hidden = !isSelecting || VerticalBar.isPresent(in: traitCollection)
+        selectionBar.isHidden = hidden
+        selectionBar.alpha = hidden ? 0 : 1
+        selectionBar.transform = .identity
+    }
+
     /// Keeps the title, the Select/Done button and the action bar in step with how many
     /// images are chosen, so the count is always in the title and actions only light up
     /// when there is something to act on.
@@ -177,6 +249,7 @@ final class GalleryViewController: UIViewController {
         selectButton.isEnabled = isSelecting || hasImages
         updateNavigationTitle(count: count)
         selectionBar.actionsEnabled = isSelecting && count > 0 && !isBusy
+        sideBar.refresh()
     }
 
     private func updateNavigationTitle(count: Int) {
@@ -203,6 +276,7 @@ extension GalleryViewController: GalleryPageViewControllerDelegate {
     func presentDetail(for image: ImageMetadata) {
         let previewVC = ImageDetailViewController(image: image)
         previewVC.delegate = self
+        previewVC.modalPresentationStyle = ModalPresentation.style(for: self)
 
         if let sheet = previewVC.sheetPresentationController {
             sheet.detents = [.large()]

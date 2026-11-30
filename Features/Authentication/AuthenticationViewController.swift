@@ -569,7 +569,7 @@ class AuthenticationViewController: UIViewController {
         haptics.impact(.click)
 
         let modalVC = WhySignInViewController()
-        modalVC.modalPresentationStyle = .pageSheet
+        modalVC.modalPresentationStyle = ModalPresentation.style(for: self)
         if let sheet = modalVC.sheetPresentationController {
             sheet.detents = [.medium(), .large()]
             sheet.prefersGrabberVisible = true
