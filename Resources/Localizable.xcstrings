@@ -10062,7 +10062,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Katsotaan…"
+            "value" : "Tarkistetaan…"
           }
         },
         "fr" : {
@@ -11408,7 +11408,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "네온의 열기"
+            "value" : "네온 히트"
           }
         },
         "nb" : {
@@ -17126,7 +17126,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standard kostar en redigering, Max kostar fem. Du kan byta för varje enskild redigering i redigeringsvyn."
+            "value" : "Standard kostar en redigering, Max kostar fem. Du kan byta för varje enskild redigering i skrivfältet."
           }
         },
         "zh-Hans" : {
@@ -17154,7 +17154,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sei dabei in einem handgemalten Krimi-Coup, allein oder mit deinem Komplizen."
+            "value" : "Spiele die Hauptrolle in einem handgemalten Krimi-Coup, allein oder mit deinem Komplizen."
           }
         },
         "es" : {
@@ -18885,7 +18885,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "other: Denne layouten har %lld paneler igjen å male · %@"
+                  "value" : "Denne layouten har %lld panel igjen å male · %@"
                 }
               }
             }
@@ -24641,7 +24641,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "プロのプロフィール写真、復元した古い写真、3Dフィギュアなど、どれもワンタップ。"
+            "value" : "プロの証明写真、復元した古い写真、3Dフィギュアなど、どれもワンタップ。"
           }
         },
         "ko" : {
@@ -25662,7 +25662,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Account"
+            "value" : "Konto"
           }
         },
         "es" : {
@@ -41896,7 +41896,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lösche deinen Account und alles darin in den Einstellungen."
+            "value" : "Lösche dein Konto und alle zugehörigen Daten in den Einstellungen."
           }
         },
         "es" : {
@@ -44698,7 +44698,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Szacowanie"
+            "value" : "Oszacowanie"
           }
         },
         "pt-BR" : {
@@ -53864,7 +53864,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eru gögnin mín persónuleg?"
+            "value" : "Er gögnunum mínum haldið í trúnaði?"
           }
         },
         "it" : {
@@ -75322,7 +75322,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用 Apple 登入"
+            "value" : "透過 Apple 登入"
           }
         }
       }
@@ -78398,7 +78398,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Synkroniser på alle enhetene dine"
+            "value" : "Synkroniseres på alle enhetene dine"
           }
         },
         "pl" : {
@@ -87185,7 +87185,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tus claves de API se almacenan de forma segura en tu dispositivo. Las imágenes que generas son privadas y solo tú puedes verlas. Puedes guardar imágenes localmente o compartirlas con otras apps."
+            "value" : "Tus claves de API se almacenan de forma segura en tu dispositivo. Las imágenes que generas son privadas para tu cuenta y solo tú puedes verlas. Puedes guardar imágenes localmente o compartirlas con otras apps."
           }
         },
         "fi" : {
@@ -88150,7 +88150,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il tuo animale come nobiltà rinascimentale"
+            "value" : "Il tuo animale come nobile rinascimentale"
           }
         },
         "ja" : {
