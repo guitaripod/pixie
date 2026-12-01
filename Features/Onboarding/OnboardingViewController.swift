@@ -12,6 +12,8 @@ private struct OnboardingPage {
     let title: String
     let body: String
     var showsConsent = false
+    var beforeLabel = String(localized: "Before")
+    var afterLabel = String(localized: "After")
 }
 
 private final class OnboardingPageIndicator: UIView {
@@ -106,6 +108,14 @@ final class OnboardingViewController: UIViewController {
             afterImage: "onboarding_after_2",
             title: String(localized: "Then refine it\nby chat"),
             body: String(localized: "Ask for changes in plain words, and each message edits your latest image. Or describe a brand-new picture from scratch.")
+        ),
+        OnboardingPage(
+            beforeImage: "tier_free_arch",
+            afterImage: "tier_max_arch",
+            title: String(localized: "Same prompt.\nTwo models"),
+            body: String(localized: "Your free week makes the one on the left. A pack buys the one on the right: the same words, warmer light, and the detail you pictured."),
+            beforeLabel: String(localized: "Free"),
+            afterLabel: String(localized: "Max")
         ),
         OnboardingPage(
             beforeImage: "onboarding_before_3",
@@ -468,7 +478,7 @@ private final class BeforeAfterCardView: UIView {
     private let afterPill = PillLabel()
     private var revealProgress: CGFloat
 
-    init(beforeImage: String, afterImage: String) {
+    init(beforeImage: String, afterImage: String, beforeLabel: String = String(localized: "Before"), afterLabel: String = String(localized: "After")) {
         revealProgress = Motion.isReduced ? 1 : 0
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
@@ -516,8 +526,8 @@ private final class BeforeAfterCardView: UIView {
         handle.addSubview(handleIcon)
         content.addSubview(handle)
 
-        beforePill.text = String(localized: "Before")
-        afterPill.text = String(localized: "After")
+        beforePill.text = beforeLabel
+        afterPill.text = afterLabel
         content.addSubview(beforePill)
         content.addSubview(afterPill)
 
@@ -587,7 +597,7 @@ private final class OnboardingPageContentViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .clear
 
-        let card = BeforeAfterCardView(beforeImage: page.beforeImage, afterImage: page.afterImage)
+        let card = BeforeAfterCardView(beforeImage: page.beforeImage, afterImage: page.afterImage, beforeLabel: page.beforeLabel, afterLabel: page.afterLabel)
         let preferredWidth = card.widthAnchor.constraint(equalToConstant: Self.maxCardWidth)
         preferredWidth.priority = .defaultHigh
         let aspect = card.widthAnchor.constraint(equalTo: card.heightAnchor, multiplier: Self.cardAspect)

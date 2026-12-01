@@ -50,6 +50,12 @@ final class CreditStoreViewController: UIViewController {
     private let viewModel = CreditsViewModel()
     private let shortfall: Int?
     private let poster: PosterOffer?
+    private var tierProofPack: TierProofView.Pack?
+    private lazy var tierProofTeaser: TierProofTeaser = {
+        let teaser = TierProofTeaser()
+        teaser.addTarget(self, action: #selector(showTierProof), for: .touchUpInside)
+        return teaser
+    }()
     private let purchaseManager = CreditPurchaseManager.shared
     private var cancellables = Set<AnyCancellable>()
     private var packs: [StorePackDisplay] = []
@@ -337,6 +343,11 @@ final class CreditStoreViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         noteShownOnce()
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["PX_TIER_PROOF"] == "1", presentedViewController == nil {
+            showTierProof()
+        }
+        #endif
     }
 
     /// Reports the store once per presentation as a `limit` when a request ran short of credits, otherwise as a `feature`.
@@ -430,12 +441,38 @@ final class CreditStoreViewController: UIViewController {
             column.addArrangedSubview(makeShortfallBanner(shortfall))
         }
 
+        column.addArrangedSubview(tierProofTeaser)
+        column.setCustomSpacing(Theme.Space.lg, after: tierProofTeaser)
+
         column.addArrangedSubview(skeletonStack)
         column.addArrangedSubview(failedState)
         column.addArrangedSubview(packsStack)
         column.addArrangedSubview(perksLabel)
         column.setCustomSpacing(Theme.Space.lg, after: packsStack)
         applyPacksState()
+    }
+
+    @objc private func showTierProof() {
+        let proof = TierProofViewController(pack: tierProofPack) { [weak self] in
+            guard let self else { return }
+            self.select(packId: PixiePacks.starter.id)
+            self.scrollToPacks()
+        }
+        let navigation = UINavigationController(rootViewController: proof)
+        navigation.modalPresentationStyle = .pageSheet
+        if let sheet = navigation.sheetPresentationController {
+            sheet.detents = [.large()]
+            sheet.prefersGrabberVisible = true
+            sheet.preferredCornerRadius = Theme.Radius.sheet
+        }
+        present(navigation, animated: true)
+    }
+
+    /// Brings the packs back into view after the proof sheet hands the person over, with the starter pack chosen.
+    private func scrollToPacks() {
+        view.layoutIfNeeded()
+        let rect = packsStack.convert(packsStack.bounds, to: scrollView)
+        scrollView.scrollRectToVisible(rect.insetBy(dx: 0, dy: -Theme.Space.lg), animated: true)
     }
 
     private func makeShortfallBanner(_ shortfall: Int) -> UIView {
@@ -495,6 +532,9 @@ final class CreditStoreViewController: UIViewController {
                         perEdit: StorePackDisplay.perEditPrice(of: $0.product, edits: edits)
                     )
                 }
+                self.tierProofPack = self.packs
+                    .first(where: { $0.id == PixiePacks.starter.id })
+                    .map { TierProofView.Pack(edits: $0.edits, price: $0.price) }
                 self.reloadPacks()
             }
             .store(in: &cancellables)
