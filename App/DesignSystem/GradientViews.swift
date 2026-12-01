@@ -37,6 +37,7 @@ final class GradientView: UIView {
 final class InkBackdropView: UIView {
     private let violetGlow = CAGradientLayer()
     private let pinkGlow = CAGradientLayer()
+    private var glowTint = UIColor(hex: 0x6C47FF)
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -52,8 +53,31 @@ final class InkBackdropView: UIView {
         pinkGlow.colors = [UIColor(hex: 0xFF6FA3, alpha: 0.20).cgColor, UIColor(hex: 0xFF6FA3, alpha: 0).cgColor]
     }
 
+    /// The light behind the page, so each screen of a sequence can warm to its own colour.
+    func setTint(_ color: UIColor, animated: Bool) {
+        let resolved = color.resolvedColor(with: traitCollection)
+        let colors = [resolved.withAlphaComponent(0.42).cgColor, resolved.withAlphaComponent(0).cgColor]
+        if animated, !Motion.isReduced {
+            let fade = CABasicAnimation(keyPath: "colors")
+            fade.fromValue = violetGlow.colors
+            fade.toValue = colors
+            fade.duration = 0.55
+            fade.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            violetGlow.add(fade, forKey: "colors")
+        }
+        glowTint = color
+        violetGlow.colors = colors
+    }
+
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError() }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        let resolved = glowTint.resolvedColor(with: traitCollection)
+        violetGlow.colors = [resolved.withAlphaComponent(0.42).cgColor, resolved.withAlphaComponent(0).cgColor]
+        pinkGlow.colors = [UIColor(hex: 0xFF6FA3, alpha: 0.20).cgColor, UIColor(hex: 0xFF6FA3, alpha: 0).cgColor]
+    }
 
     override func layoutSubviews() {
         super.layoutSubviews()

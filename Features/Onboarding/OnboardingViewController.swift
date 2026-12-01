@@ -14,6 +14,9 @@ private struct OnboardingPage {
     var showsConsent = false
     var beforeLabel = String(localized: "Before")
     var afterLabel = String(localized: "After")
+    var tint = UIColor(hex: 0x6C47FF)
+    var offerTitle: String?
+    var offerSubtitle: String?
 }
 
 private final class OnboardingPageIndicator: UIView {
@@ -94,35 +97,40 @@ final class OnboardingViewController: UIViewController {
     private var isWaiting = false
     private var isShortLayout = false
     private var bottomStack: UIStackView!
+    private var backdrop: InkBackdropView?
     private var shortNotNowConstraints: [NSLayoutConstraint] = []
 
     private let pages: [OnboardingPage] = [
         OnboardingPage(
             beforeImage: "onboarding_before_1",
             afterImage: "onboarding_after_1",
-            title: String(localized: "Edit any photo\nin one tap"),
-            body: String(localized: "Pick a photo, then tap an edit: a pro headshot, a restored old photo, a 3D figurine and more.")
+            title: String(localized: "Any photo.\nOne tap."),
+            body: String(localized: "A pro headshot, an old photo made new, a 3D figurine, a painting. Pick a picture, tap a look, done — no prompt to learn.")
         ),
         OnboardingPage(
             beforeImage: "onboarding_before_2",
             afterImage: "onboarding_after_2",
-            title: String(localized: "Then refine it\nby chat"),
-            body: String(localized: "Ask for changes in plain words, and each message edits your latest image. Or describe a brand-new picture from scratch.")
+            title: String(localized: "Then change it\nby talking."),
+            body: String(localized: "Say what should be different — warmer light, a hat, snow — and each message edits the last picture. Or describe something that never happened."),
+            tint: UIColor(hex: 0x2F7BFF)
         ),
         OnboardingPage(
             beforeImage: "tier_free_arch",
             afterImage: "tier_max_arch",
-            title: String(localized: "Same prompt.\nTwo models"),
-            body: String(localized: "Your free week makes the one on the left. A pack buys the one on the right: the same words, warmer light, and the detail you pictured."),
+            title: String(localized: "Same words.\nTwo models."),
+            body: String(localized: "Your free week makes the left. A pack makes the right: five edits a picture, and the detail you actually asked for."),
             beforeLabel: String(localized: "Free"),
-            afterLabel: String(localized: "Max")
+            afterLabel: String(localized: "Max"),
+            tint: UIColor(hex: 0xFF6FA3)
         ),
         OnboardingPage(
             beforeImage: "onboarding_before_3",
             afterImage: "onboarding_after_3",
-            title: String(localized: "A free week\nto start"),
-            body: String(localized: "\(PixieWeek.promise()). No sign-up. Then keep going with Plus or a pack that never expires."),
-            showsConsent: !CloudAIConsent.isGranted
+            title: String(localized: "Seven nights.\nSeven pictures."),
+            body: String(localized: "Your first edit starts it: one free picture a day for seven days, no sign-up."),
+            showsConsent: !CloudAIConsent.isGranted,
+            offerTitle: String(localized: "One pack, ten pictures"),
+            offerSubtitle: String(localized: "Never expires · no subscription")
         ),
     ]
 
@@ -188,6 +196,7 @@ final class OnboardingViewController: UIViewController {
         backdrop.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(backdrop)
         backdrop.pinEdges(to: view)
+        self.backdrop = backdrop
 
         addChild(pageController)
         pageController.view.translatesAutoresizingMaskIntoConstraints = false
@@ -305,8 +314,9 @@ final class OnboardingViewController: UIViewController {
 
     private func advance() {
         guard !isWaiting else { return }
+        HapticsManager.shared.impact(.light)
         if pageIndex >= pages.count - 1 {
-            HapticsManager.shared.impact(.light)
+            HapticsManager.shared.notification(.success)
             if needsConsent { CloudAIConsent.grant() }
             finish()
         } else {
@@ -340,11 +350,12 @@ final class OnboardingViewController: UIViewController {
 
     private var primaryButtonTitle: String {
         guard isOnLastPage else { return String(localized: "Continue") }
-        return needsConsent ? String(localized: "Agree & Start Creating") : String(localized: "Start Creating")
+        return needsConsent ? String(localized: "Agree & start my free week") : String(localized: "Start my free week")
     }
 
     private func updateChrome() {
         pageIndicator.currentPage = pageIndex
+        backdrop?.setTint(pages[pageIndex].tint, animated: true)
         pageIndicator.describe(
             String(localized: "Page"),
             value: String(localized: "\(pageIndex + 1) of \(pages.count)"),
@@ -544,6 +555,11 @@ private final class BeforeAfterCardView: UIView {
         Motion.animate(0.9, delay: 0.2, options: [.curveEaseInOut]) {
             self.layoutIfNeeded()
         }
+        guard !Motion.isReduced else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.62) { [weak self] in
+            guard self?.window != nil else { return }
+            HapticsManager.shared.impact(.soft)
+        }
     }
 
     override func layoutSubviews() {
@@ -583,6 +599,7 @@ private final class OnboardingPageContentViewController: UIViewController {
     private var textFillsWidth: NSLayoutConstraint!
     private var stackMaxWidth: NSLayoutConstraint!
     private var isSideBySide = false
+    private var hasEntered = false
 
     init(page: OnboardingPage, index: Int) {
         self.page = page
@@ -624,6 +641,9 @@ private final class OnboardingPageContentViewController: UIViewController {
         textStack.spacing = Theme.Space.md
         textStack.addArrangedSubview(titleLabel)
         textStack.addArrangedSubview(bodyLabel)
+        if let offer = page.offerTitle, let subtitle = page.offerSubtitle {
+            textStack.addArrangedSubview(makeOffer(title: offer, subtitle: subtitle))
+        }
         if let consentRow { textStack.addArrangedSubview(consentRow) }
         textStack.setCustomSpacing(Theme.Space.xl, after: bodyLabel)
 
@@ -670,7 +690,23 @@ private final class OnboardingPageContentViewController: UIViewController {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        card?.reveal()
+        if card?.isHidden == false {
+            card?.reveal()
+            HapticsManager.shared.impact(.soft)
+        }
+        bringWordsIn()
+    }
+
+    /// The words land a beat after the picture, so the page reads as one thing arriving rather than a slide of text.
+    private func bringWordsIn() {
+        guard !Motion.isReduced, !hasEntered else { return }
+        hasEntered = true
+        textStack.alpha = 0
+        textStack.transform = CGAffineTransform(translationX: 0, y: 14)
+        Motion.animate(0.55, delay: 0.12, options: [.curveEaseOut]) {
+            self.textStack.alpha = 1
+            self.textStack.transform = .identity
+        }
     }
 
     override func viewDidLayoutSubviews() {
@@ -699,9 +735,10 @@ private final class OnboardingPageContentViewController: UIViewController {
     /// The card takes a share of the window's height, so it shrinks on short phones and
     /// windows instead of pushing the title and the body off the screen.
     private func scaleCardToWindow() {
+        let share = page.showsConsent ? Self.consentCardHeightShare : Self.cardHeightShare
         let height = isSideBySide
             ? min(Self.maxSideBySideCardHeight, max(Self.minCardHeight, view.bounds.height - 2 * Theme.Space.md))
-            : min(Self.maxCardHeight, max(Self.minCardHeight, windowHeight * Self.cardHeightShare))
+            : min(Self.maxCardHeight, max(Self.minCardHeight, windowHeight * share))
         guard abs((cardHeightCap?.constant ?? 0) - height) > 0.5 else { return }
         cardHeightCap?.constant = height
     }
@@ -723,6 +760,7 @@ private final class OnboardingPageContentViewController: UIViewController {
     private static let maxCardHeight: CGFloat = maxCardWidth / cardAspect
     private static let minCardHeight: CGFloat = 180
     private static let cardHeightShare: CGFloat = 0.4
+    private static let consentCardHeightShare: CGFloat = 0.26
 
     /// A one-sentence summary with a Details link. The full third-party disclosure stays one
     /// tap away and is what VoiceOver reads, so the primary button is still an informed agreement.
@@ -766,6 +804,32 @@ private final class OnboardingPageContentViewController: UIViewController {
             content.trailingAnchor.constraint(equalTo: row.trailingAnchor, constant: -Theme.Space.md),
         ])
         return row
+    }
+
+    /// The offer under the last page's sentence: what it costs to keep going, in one line.
+    private func makeOffer(title: String, subtitle: String) -> UIView {
+        let card = UIView()
+        card.backgroundColor = Theme.Color.onBackdropFill
+        card.layer.cornerRadius = Theme.Radius.lg
+        card.layer.cornerCurve = .continuous
+        card.layer.borderWidth = 1
+        card.layer.borderColor = Theme.Color.onBackdropLine.cgColor
+
+        let titleLabel = UILabel()
+        titleLabel.setStyledText(title, .headline, color: Theme.Color.onBackdrop, alignment: .natural)
+        let subtitleLabel = UILabel()
+        subtitleLabel.setStyledText(subtitle, .caption, color: Theme.Color.onBackdropSecondary, alignment: .natural)
+
+        let stack = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
+        stack.axis = .vertical
+        stack.spacing = 1
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        card.addSubview(stack)
+        stack.pinEdges(to: card, insets: UIEdgeInsets(top: Theme.Space.sm, left: Theme.Space.md, bottom: Theme.Space.sm, right: Theme.Space.md))
+        card.isAccessibilityElement = true
+        card.accessibilityTraits = .staticText
+        card.accessibilityLabel = "\(title). \(subtitle)"
+        return card
     }
 
     private func makeDetailsButton() -> UIButton {
