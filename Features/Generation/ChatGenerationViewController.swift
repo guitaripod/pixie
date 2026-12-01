@@ -11,7 +11,7 @@ class ChatGenerationViewController: UIViewController {
         case suggestions
         case chat
     }
-    private var currentState: ViewState = .suggestions
+    var currentState: ViewState = .suggestions
     let suggestionsView = FullScreenSuggestionsView()
     let chatView = ChatTableView()
     let inputBar = ChatInputBar()
@@ -19,11 +19,11 @@ class ChatGenerationViewController: UIViewController {
     var modelRegionObserver: ModelFeatureObservation?
     private let selectedSuggestionsManager = SelectedSuggestionsManager()
     private let photoIdeas = PhotoIdeasModel.standard()
-    private var toolbarMode: ToolbarMode = .generate
+    var toolbarMode: ToolbarMode = .generate
     private let chatId = UUID().uuidString
     lazy var viewModel = GenerationViewModel(chatId: self.chatId)
     private var cancellables = Set<AnyCancellable>()
-    private var currentOptions = GenerationOptions.default
+    var currentOptions = GenerationOptions.default
     let haptics = HapticManager.shared
     private var suggestionsBottomConstraint: NSLayoutConstraint!
     private var chatBottomConstraint: NSLayoutConstraint!
@@ -176,68 +176,7 @@ class ChatGenerationViewController: UIViewController {
     }
 
     #if DEBUG
-    private var demoApplied = false
-
-    #if DEBUG
-    /// `PX_AUTOGENERATE=<prompt>` starts a generation as soon as the chat appears, skipping the
-    /// consent and balance checks; with `PX_FAKE_GENERATION` it exercises the whole result path,
-    /// Live Activity included, without a server.
-    private func autogenerate(_ prompt: String) {
-        transitionToState(.chat, animated: false)
-        viewModel.prompt = prompt
-        currentOptions.prompt = prompt
-        currentOptions.model = ImageModel.standard.value
-        viewModel.generateImages(with: currentOptions)
-    }
-    #endif
-
-    private func applyDemoScenario(_ scenario: DemoScenario) {
-        if case .fresh = scenario {
-            return
-        }
-        if case let .home(big) = scenario {
-            let photo = PickedPhoto.fitted(big)
-            toolbarMode = .edit(selectedImage: SelectedImage(image: photo, url: nil, displayName: nil))
-            inputBar.setEditMode(true, selectedImage: photo)
-            suggestionsView.setEditMode(true, photo: photo)
-            return
-        }
-        if case let .compose(photo, prompt) = scenario {
-            toolbarMode = .edit(selectedImage: SelectedImage(image: photo, url: nil, displayName: nil))
-            inputBar.setEditMode(true, selectedImage: photo)
-            suggestionsView.setEditMode(true, photo: photo)
-            inputBar.setText(prompt)
-            inputBar.expand()
-            return
-        }
-        suggestionsView.alpha = 0
-        chatView.alpha = 1
-        currentState = .chat
-        updateAccessibilityVisibility()
-        updateTopBarLeading(animated: false)
-        let messages: [ChatMessage]
-        switch scenario {
-        case .edit:
-            messages = DemoChatBuilder.editConversation()
-        case .create:
-            messages = DemoChatBuilder.createConversation()
-        case .empty, .home, .fresh, .compose:
-            messages = []
-        case .conversation(let conversation):
-            messages = conversation
-        case .reveal(let finished):
-            messages = Array(finished.prefix(1)) + [ChatMessage(role: .loading)]
-            landDemoResult(finished)
-        }
-        chatView.setMessages(messages, animated: false)
-        if messages.last?.role == .loading {
-            inputBar.setGenerating(true)
-        }
-        if let latest = messages.last(where: { $0.role == .assistant })?.images?.first {
-            toolbarMode = .edit(selectedImage: SelectedImage(image: latest, url: nil, displayName: nil))
-            inputBar.setEditMode(true, selectedImage: latest)
-        }
-    }
+    var demoApplied = false
     #endif
     
     isolated deinit {
@@ -410,7 +349,7 @@ class ChatGenerationViewController: UIViewController {
         updateBalanceChip(creditsViewModel.balance)
     }
 
-    private func updateTopBarLeading(animated: Bool) {
+    func updateTopBarLeading(animated: Bool) {
         topBar.setLeadingStyle(currentState == .chat ? .newChat : .wordmark, animated: animated)
     }
 
@@ -668,7 +607,7 @@ class ChatGenerationViewController: UIViewController {
         }
     }
     
-    private func transitionToState(_ newState: ViewState, animated: Bool) {
+    func transitionToState(_ newState: ViewState, animated: Bool) {
         guard newState != currentState else { return }
         let fromView: UIView
         let toView: UIView
@@ -710,7 +649,7 @@ class ChatGenerationViewController: UIViewController {
 
     /// Only the visible one of the suggestions and the chat is reachable by VoiceOver; the
     /// other is just faded out.
-    private func updateAccessibilityVisibility() {
+    func updateAccessibilityVisibility() {
         suggestionsView.accessibilityElementsHidden = currentState != .suggestions
         chatView.accessibilityElementsHidden = currentState != .chat
     }
