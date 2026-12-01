@@ -1,5 +1,6 @@
 import UIKit
 import MidgarCore
+import MidgarUI
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -41,6 +42,16 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         guard let url = URLContexts.first?.url else { return }
         handleUniversalLink(url)
+    }
+
+    /// Dissolves the old picture out over the new layout when the scene moves between the Duo's
+    /// displays; the window still wears its old size when this arrives.
+    @available(iOS 26.0, *)
+    func windowScene(
+        _ windowScene: UIWindowScene, didUpdateEffectiveGeometry previousEffectiveGeometry: UIWindowScene.Geometry
+    ) {
+        guard !windowScene.effectiveGeometry.isInteractivelyResizing else { return }
+        MidgarDisplayMove.perform(in: window)
     }
     
     func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
