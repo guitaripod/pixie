@@ -665,6 +665,16 @@ private final class OnboardingPageContentViewController: UIViewController {
         stackMaxWidth = stack.widthAnchor.constraint(lessThanOrEqualToConstant: Self.portraitContentWidth)
         stackMaxWidth.isActive = true
         CenteredScrollContent.make(containing: stack, in: view, horizontalInset: Theme.screenMargin(for: traitCollection), maxContentWidth: Self.sideBySideContentWidth)
+
+        hideWordsUntilAppear()
+    }
+
+    /// Puts the words out of sight before the page is ever on screen: a page that is already sliding in shows nothing
+    /// where the words will be, so nothing redraws when it settles and `bringWordsIn` is the only entrance there is.
+    private func hideWordsUntilAppear() {
+        guard !Motion.isReduced else { return }
+        textStack.alpha = 0
+        textStack.transform = CGAffineTransform(translationX: 0, y: 14)
     }
 
     private func applyTextAlignment() {
@@ -701,8 +711,6 @@ private final class OnboardingPageContentViewController: UIViewController {
     private func bringWordsIn() {
         guard !Motion.isReduced, !hasEntered else { return }
         hasEntered = true
-        textStack.alpha = 0
-        textStack.transform = CGAffineTransform(translationX: 0, y: 14)
         Motion.animate(0.55, delay: 0.12, options: [.curveEaseOut]) {
             self.textStack.alpha = 1
             self.textStack.transform = .identity
