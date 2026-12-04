@@ -79,7 +79,11 @@ class LoadingMessageCell: ChatColumnCell {
         sizingConstraints = sizeCard(card, in: container, aspect: aspect, maxWidth: maxImageHeight > 0 ? maxImageHeight / aspect : nil, centerOffset: offset)
     }
 
+    /// Runs the portal only while the card is on screen: the table configures a card before it shows it, and a
+    /// request that fails at once removes the card before it ever reaches the window, which left the breath in the
+    /// hand going on with nothing on screen. `didMoveToWindow` starts it when the card arrives.
     func startAnimating() {
+        guard window != nil else { return }
         startTimer()
         portal.start()
         openIfFresh()
@@ -95,10 +99,16 @@ class LoadingMessageCell: ChatColumnCell {
         PortalHaptics.shared.open()
     }
 
-    override func prepareForReuse() {
-        super.prepareForReuse()
+    /// Stops the clock, the portal and the breath in the hand. The table calls it when the card leaves the screen,
+    /// because a removed card can stay in the table's view tree, still in the window, waiting to be reused.
+    func stopAnimating() {
         stopTimer()
         portal.stop()
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        stopAnimating()
         hasOpened = false
     }
 
@@ -119,11 +129,24 @@ class LoadingMessageCell: ChatColumnCell {
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
         guard !Motion.isReduced else { return }
-        let breath = Timer(timeInterval: PortalView.breathPeriod, repeats: true) { _ in
-            MainActor.assumeIsolated { PortalHaptics.shared.breath() }
+        let breath = Timer(timeInterval: PortalView.breathPeriod, repeats: true) { [weak self] timer in
+            guard let self else {
+                timer.invalidate()
+                return
+            }
+            MainActor.assumeIsolated { self.breathe() }
         }
         RunLoop.main.add(breath, forMode: .common)
         breathTimer = breath
+    }
+
+    /// One breath in the hand, or the end of the breathing once the card has left the screen.
+    private func breathe() {
+        guard window != nil else {
+            stopTimer()
+            return
+        }
+        PortalHaptics.shared.breath()
     }
 
     private func stopTimer() {

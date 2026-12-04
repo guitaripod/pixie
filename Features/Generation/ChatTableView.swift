@@ -403,6 +403,10 @@ class ChatTableView: UIView {
 }
 
 extension ChatTableView: UITableViewDelegate {
+    func tableView(_ tableView: UITableView, didEndDisplaying cell: UITableViewCell, forRowAt indexPath: IndexPath) {
+        (cell as? LoadingMessageCell)?.stopAnimating()
+    }
+
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
         guard let pending = pendingRevealID,
               let cell = cell as? AssistantMessageCell,
