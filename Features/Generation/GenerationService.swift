@@ -309,7 +309,10 @@ class GenerationService {
                     imageCache.setImage(image, for: urlString)
                     images.append(image)
                 }
-                
+                if let made = images.last {
+                    CreationShelf.shared.keep(made, from: urlString)
+                }
+
                 let progress = 0.6 + (0.4 * Float(index + 1) / Float(imageData.count))
                 progressSubject.send(progress)
                 delegate?.generationService(self, didUpdateProgress: progress)

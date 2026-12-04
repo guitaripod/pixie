@@ -62,8 +62,13 @@ nonisolated final class PosterLibrary: Sendable {
         }
     }
 
+    /// Where a panel's image is kept, for a reader that decodes it smaller than it is.
+    func file(of panel: PosterPanel, in project: PosterProject) -> URL {
+        folder(of: project.id).appendingPathComponent(panel.file)
+    }
+
     func image(of panel: PosterPanel, in project: PosterProject) -> UIImage? {
-        UIImage(contentsOfFile: folder(of: project.id).appendingPathComponent(panel.file).path)
+        UIImage(contentsOfFile: file(of: panel, in: project).path)
     }
 
     /// Every panel image of the project by slot.

@@ -17,7 +17,11 @@ final class CreditStoreViewController: UIViewController {
     private let purchaseManager = CreditPurchaseManager.shared
     private var cancellables = Set<AnyCancellable>()
     private var packs: [StorePackDisplay] = []
-    private var selectedPackId = StorePackDisplay.plusID
+    private var selectedPackId = StorePackDisplay.plusID {
+        didSet {
+            if hasChosenPack, selectedPackId != oldValue { hero?.pulse() }
+        }
+    }
     private var hasChosenPack = false
     private var plus: StorePackDisplay?
     private var hasPlus = false
@@ -116,7 +120,14 @@ final class CreditStoreViewController: UIViewController {
         return holder
     }()
 
-    private var headerArt: UIView { poster?.preview == nil ? headerBadge : posterPreview }
+    /// The person's own pictures on the stage, unless the store is led by the poster it would finish or the system
+    /// has no stage, where the badge stays.
+    private lazy var hero: (any CreditStoreHeroArt)? = poster?.preview == nil ? CreditStoreStage.hero() : nil
+
+    private var headerArt: UIView {
+        if let hero { return hero }
+        return poster?.preview == nil ? headerBadge : posterPreview
+    }
 
     private lazy var headerStack: UIStackView = {
         let stack = UIStackView(arrangedSubviews: [headerArt, titleLabel, subtitleLabel, balancePill])
@@ -733,7 +744,8 @@ final class CreditStoreViewController: UIViewController {
 
     /// Closes the store shortly after a purchase, leaving VoiceOver time to read the confirmation first.
     private func dismissAfterPurchase() {
-        let delay = UIAccessibility.isVoiceOverRunning ? Self.voiceOverDismissDelay : Self.dismissDelay
+        let celebration = hero?.celebrate() ?? 0
+        let delay = max(UIAccessibility.isVoiceOverRunning ? Self.voiceOverDismissDelay : Self.dismissDelay, celebration)
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
             self?.dismiss(animated: true)
         }

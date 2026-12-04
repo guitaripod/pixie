@@ -77,6 +77,7 @@ class AuthenticationService: AuthenticationServiceProtocol {
         }
         
         currentUser = nil
+        CreationShelf.shared.removeAll()
         
         NotificationCenter.default.post(
             name: Notification.Name("UserDidLogout"),

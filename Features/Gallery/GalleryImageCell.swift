@@ -147,10 +147,18 @@ final class GalleryImageCell: UICollectionViewCell {
                 self.imageView.image = image
                 self.placeholder.isHidden = true
                 self.failureIcon.isHidden = true
+                self.offerToShelf(image)
             } else {
                 self.failureIcon.isHidden = false
             }
         }
+    }
+
+    /// Offers the picture to the shelf the store hangs its hero from, under the picture's own address and the day it
+    /// was made, so the shelf holds the person's newest pictures however far the grid has been scrolled.
+    private func offerToShelf(_ image: UIImage) {
+        guard let metadata = currentImageMetadata, let madeAt = Self.parseDate(metadata.createdAt) else { return }
+        CreationShelf.shared.keep(image, from: metadata.url, madeAt: madeAt)
     }
 
     /// The pixel size a square cell draws at: a third of the widest phone, or a gutter column on

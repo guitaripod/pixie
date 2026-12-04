@@ -26,6 +26,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         clearSharedURLCache()
 
         PixieMidgar.shared.start()
+        CreditStoreStage.prepare()
         ReviewPrompt.beginSession()
         _ = GenerationActivity.shared
 

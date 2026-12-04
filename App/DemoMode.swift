@@ -392,7 +392,7 @@ enum DemoRootBuilder {
             return split(DemoLaunch(scenario: .conversation(DemoChatBuilder.refineConversation())))
         case .store:
             return split(DemoLaunch(scenario: .home(DemoMode.image("demo_selfie"))) { split, _ in
-                CreditStoreViewController.present(from: split)
+                CreditStoreStage.presentForCapture(from: split)
             })
         case .credits:
             return split(DemoLaunch(section: .credits))

@@ -114,6 +114,7 @@ class APIService: APIServiceProtocol {
 
     func deleteImage(id: String) async throws {
         try await networkService.delete("/v1/images/\(id)")
+        CreationShelf.shared.removeAll()
     }
 
     /// Asks mako's `photo.ideas.v1` alias for edits that fit the small copy of a photo the request carries.
