@@ -1,0 +1,15 @@
+What changed in 1.11.2: two fixes to how an edit starts and ends. Nothing about what is sent, charged or stored changed, and every screen is as in 1.11.1.
+
+• An edit started at the same moment as a photo's suggested ideas (tapping "Try a sample photo", or a popular edit right after picking a photo) could fail with "Too many requests". Our server now lets the two run side by side.
+• When an edit failed at once, the iPhone kept the soft pulsing haptic of the generating portal going with nothing on screen. It now stops with the portal.
+
+How to test (iPhone):
+1. Finish the welcome pages and agree to send photos to the AI providers (Guideline 5.1.2(i)), as in earlier versions.
+2. On the main screen, tap "Try a sample photo". The old photo is restored and colorized in about 15 seconds, with no error.
+3. Turn on Airplane Mode and start any edit: the error appears at once and the haptic pulsing stops with it.
+
+Pixie Week: the first successful edit starts it; 1 Standard edit a day is free for 7 days, decided by our server. After the free edit of the day, the next edit opens the store.
+
+Prices (US), unchanged: Plus is a weekly auto-renewing subscription at $6.99 a week, 60 edits a week, no free trial. Packs: 10 edits $2.99, 40 edits $9.99, 120 edits $24.99. An image costs 1 edit on Standard, 5 on Max.
+
+No account or sign-in is required; the app starts anonymously. Images are private to each user; there is no public gallery. Every request passes provider moderation.
