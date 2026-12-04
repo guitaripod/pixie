@@ -154,6 +154,15 @@ class NetworkService: NetworkServiceProtocol {
         
         return data
     }
+    /// Writes a refused request to `pixie.log` with mako's own words, so a failure the person sees can be traced to
+    /// the server's reason (a 429 here was once two requests sharing a lock, and the log said nothing).
+    private func logRefusal(of request: URLRequest, response: HTTPURLResponse, body: Data) {
+        guard !(200...299).contains(response.statusCode) else { return }
+        let path = request.url?.path ?? "?"
+        let reason = String(decoding: body.prefix(300), as: UTF8.self)
+        MidgarLog.notice("HTTP \(response.statusCode) on \(request.httpMethod ?? "GET") \(path): \(reason)", category: .generation)
+    }
+
     private func performRequest<T: Decodable>(_ request: URLRequest, type: T.Type) async throws -> T {
         let (data, response) = try await session.data(for: request)
         guard let httpResponse = response as? HTTPURLResponse else {
@@ -162,6 +171,7 @@ class NetworkService: NetworkServiceProtocol {
         if MidgarModelRegion.shared.note(statusCode: httpResponse.statusCode) {
             throw NetworkError.unavailableInRegion
         }
+        logRefusal(of: request, response: httpResponse, body: data)
         if httpResponse.statusCode == 401 {
             throw NetworkError.unauthorized
         }
