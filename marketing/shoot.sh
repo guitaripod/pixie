@@ -4,7 +4,7 @@
 # Usage: marketing/shoot.sh <Pixie.app built for iphonesimulator> [locale ...]
 # PX_SIM_UDID picks the simulator and PX_RAW_SUBDIR (e.g. "ipad") nests the captures, which is how the
 # 13-inch iPad set is shot; PX_SCREENS overrides the listing's screen list. Before/after entries in the listing have no "screen" and need no capture.
-# The posterboard screen also writes poster-sunset.png, the localized poster the Heist Poster panel shows.
+# The posterboard screen also writes poster-sunset.png, the localized poster the Movie Poster panel shows.
 set -euo pipefail
 APP=${1:?path to Pixie.app}; shift
 UDID=${PX_SIM_UDID:-B63090D4-6D6F-467D-B504-672EA3E95500}

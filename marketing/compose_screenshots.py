@@ -16,7 +16,7 @@ title, which is looked up in the app's String Catalog so the badge reads exactly
 localized app; it is drawn as two photo cards under the captions. The locale's top-level "labels" hold the
 localized "before" and "after" badge words. "before" may name two images, which then sit as two insets (a
 couple's photos), and "after_raw" names a capture in marketing/raw/<locale>/ to use instead of DemoArt, so a
-result whose lettering the app localizes (a Heist Poster title) reads in the panel's language.
+result whose lettering the app localizes (a Movie Poster title) reads in the panel's language.
 """
 
 import glob
