@@ -9,7 +9,7 @@
   "schedule": {
     "publishStart": "2026-11-28T09:00:00Z",
     "eventStart": "2026-11-29T00:00:00Z",
-    "eventEnd": "2026-12-29T23:00:00Z"
+    "eventEnd": "2026-12-05T16:00:00Z"
   },
   "localizations": {
     "en-US": {

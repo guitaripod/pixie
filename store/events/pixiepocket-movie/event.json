@@ -1,0 +1,136 @@
+{
+  "referenceName": "Movie Poster launch — Dec 2026",
+  "badge": "MAJOR_UPDATE",
+  "purpose": "ATTRACT_NEW_USERS",
+  "priority": "HIGH",
+  "primaryLocale": "en-US",
+  "deepLink": "pixie://poster",
+  "purchaseRequirement": "NO_COST_ASSOCIATED",
+  "schedule": {
+    "publishStart": "2026-12-08T09:00:00Z",
+    "eventStart": "2026-12-10T00:00:00Z",
+    "eventEnd": "2027-01-09T23:00:00Z"
+  },
+  "localizations": {
+    "en-US": {
+      "name": "Star in Your Own Movie",
+      "shortDescription": "A film poster of you and someone special",
+      "longDescription": "Pick the scenes, from a spy thriller to a western or deep space, and Pixie paints each one with your faces."
+    },
+    "en-GB": {
+      "name": "Star in Your Own Movie",
+      "shortDescription": "A film poster of you and someone special",
+      "longDescription": "Pick the scenes, from a spy thriller to a western or deep space, and Pixie paints each one with your faces."
+    },
+    "en-AU": {
+      "name": "Star in Your Own Movie",
+      "shortDescription": "A film poster of you and someone special",
+      "longDescription": "Pick the scenes, from a spy thriller to a western or deep space, and Pixie paints each one with your faces."
+    },
+    "ar-SA": {
+      "name": "كن نجم فيلمك الخاص",
+      "shortDescription": "ملصق فيلم يجمعك بشخص مميز",
+      "longDescription": "اختر المشاهد، من تشويق التجسس إلى الغرب الأمريكي أو الفضاء السحيق، وسيرسم Pixie كل مشهد بوجهك."
+    },
+    "da": {
+      "name": "Vær stjerne i din egen film",
+      "shortDescription": "Dit eget filmplakat med dig og en, du holder af",
+      "longDescription": "Vælg scenerne, fra spionthriller til western eller det dybe rum, og Pixie maler hver af dem med dine ansigter."
+    },
+    "de-DE": {
+      "name": "Sei der Star in deinem Film",
+      "shortDescription": "Ein Filmplakat mit dir und jemandem Besonderem",
+      "longDescription": "Wähl die Szenen, vom Spionagethriller bis zum Western oder Weltall, und Pixie malt jede mit deinen Gesichtern."
+    },
+    "es-ES": {
+      "name": "Protagoniza tu película",
+      "shortDescription": "Póster de cine contigo y alguien especial",
+      "longDescription": "Elige escenas, desde thriller de espías hasta western o espacio profundo, y Pixie pinta cada una con tus caras."
+    },
+    "es-MX": {
+      "name": "Protagoniza tu película",
+      "shortDescription": "Póster de cine contigo y alguien especial",
+      "longDescription": "Escoge escenas, desde thriller de espías hasta western o espacio profundo, y Pixie pinta cada una con tus caras."
+    },
+    "fi": {
+      "name": "Tähti omassa elokuvassasi",
+      "shortDescription": "Elokuvajuliste sinusta ja läheisestäsi",
+      "longDescription": "Valitse kohtaukset vakoojatrilleristä länkkäriin tai avaruuteen, ja Pixie maalaa jokaisen kasvoillasi."
+    },
+    "fr-FR": {
+      "name": "Jouez dans votre propre film",
+      "shortDescription": "Une affiche de film avec vous et un proche",
+      "longDescription": "Choisissez les scènes, du thriller d'espionnage au western ou à l'espace, et Pixie peint chacune avec vos visages."
+    },
+    "id": {
+      "name": "Jadi Bintang di Filmmu",
+      "shortDescription": "Poster film kamu bersama orang spesial",
+      "longDescription": "Pilih adegannya, dari thriller mata-mata sampai western atau angkasa, lalu Pixie melukis tiap adegan dengan wajahmu."
+    },
+    "it": {
+      "name": "Sei la star del tuo film",
+      "shortDescription": "Locandina del film con te e qualcuno di speciale",
+      "longDescription": "Scegli le scene, dal thriller di spionaggio al western allo spazio profondo, e Pixie dipinge ognuna con i tuoi volti."
+    },
+    "ja": {
+      "name": "自分が主役の映画をつくろう",
+      "shortDescription": "あなたと大切な人の映画ポスター",
+      "longDescription": "スパイ映画からウエスタン、宇宙まで好きなシーンを選ぶと、Pixieがあなたの顔でそれぞれを描くよ。"
+    },
+    "ko": {
+      "name": "나만의 영화 주인공이 되어 봐",
+      "shortDescription": "너와 소중한 사람이 나오는 영화 포스터",
+      "longDescription": "스파이 스릴러부터 서부극, 우주까지 장면을 고르면 Pixie가 각 장면을 너의 얼굴로 그려 줄게."
+    },
+    "no": {
+      "name": "Vær stjernen i din egen film",
+      "shortDescription": "Filmplakat med deg og noen du er glad i",
+      "longDescription": "Velg scenene, fra spionthriller til western eller det dype verdensrommet, så maler Pixie hver av dem med ansiktene dine."
+    },
+    "pl": {
+      "name": "Zagraj w swoim filmie",
+      "shortDescription": "Plakat filmowy z tobą i kimś wyjątkowym",
+      "longDescription": "Wybierz sceny, od thrillera szpiegowskiego po western czy głęboki kosmos, a Pixie namaluje każdą z twoimi twarzami."
+    },
+    "pt-BR": {
+      "name": "Estrele seu próprio filme",
+      "shortDescription": "Pôster de filme com você e alguém especial",
+      "longDescription": "Escolha as cenas, de thriller de espionagem a faroeste ou espaço sideral, e Pixie pinta cada uma com seus rostos."
+    },
+    "ru": {
+      "name": "Стань звездой своего фильма",
+      "shortDescription": "Киноафиша с тобой и тем, кто тебе дорог",
+      "longDescription": "Выбирай сцены: от шпионского триллера до вестерна или далёкого космоса, а Pixie нарисует каждую с твоими лицами."
+    },
+    "sv": {
+      "name": "Var stjärnan i din egen film",
+      "shortDescription": "Filmaffisch med dig och någon speciell",
+      "longDescription": "Välj scenerna, från spionthriller till western eller djupa rymden, så målar Pixie upp var och en med dina ansikten."
+    },
+    "th": {
+      "name": "เป็นดาราในหนังของตัวเอง",
+      "shortDescription": "โปสเตอร์หนังของคุณกับคนพิเศษ",
+      "longDescription": "เลือกฉากได้ตั้งแต่หนังสายลับ ตะวันตก ไปจนถึงอวกาศ แล้ว Pixie จะวาดทุกฉากด้วยใบหน้าของคุณ"
+    },
+    "tr": {
+      "name": "Kendi filminin yıldızı ol",
+      "shortDescription": "Sen ve sevdiğin biriyle film afişi",
+      "longDescription": "Casus gerilimden vahşi batıya ya da derin uzaya kadar sahneleri seç, Pixie her birini yüzlerinle çizsin."
+    },
+    "vi": {
+      "name": "Là ngôi sao phim của bạn",
+      "shortDescription": "Poster phim có bạn và người đặc biệt",
+      "longDescription": "Chọn cảnh, từ phim gián điệp đến miền Tây hoang dã hay không gian sâu thẳm, rồi Pixie vẽ từng cảnh với gương mặt bạn."
+    },
+    "zh-Hans": {
+      "name": "做你自己电影的主角",
+      "shortDescription": "你和特别的人的电影海报",
+      "longDescription": "从间谍惊悚到西部片再到深空，选好场景，Pixie就用你们的脸把每一幕画成电影海报。"
+    },
+    "zh-Hant": {
+      "name": "做你自己電影的主角",
+      "shortDescription": "你和特別的人的電影海報",
+      "longDescription": "從間諜驚悚到西部片再到深空，選好場景，Pixie就用你們的臉把每一幕畫成電影海報。"
+    }
+  }
+}
