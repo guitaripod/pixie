@@ -8,7 +8,7 @@
     {"master": "marketing/raw/en-US/pack.png", "height": 1560, "center": 3110, "top": 560, "angle": -7}
   ],
   "search": [
-    {"master": "marketing/raw/en-US/posterboard.png", "height": 2520, "center": 2320, "top": 300, "angle": 0},
-    {"master": "marketing/raw/en-US/home.png", "height": 1820, "center": 1440, "top": 850, "angle": -6}
+    {"master": "marketing/raw/en-US/posterboard.png", "height": 2520, "center": 2400, "top": 300, "angle": 0},
+    {"master": "marketing/raw/en-US/home.png", "height": 1820, "center": 1230, "top": 850, "angle": -6}
   ]
 }
