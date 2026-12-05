@@ -2,7 +2,7 @@ import Combine
 import PixiepocketCore
 import UIKit
 
-/// The home screen's way into Heist Poster: a sunset card with an example poster tilted on its trailing side. While
+/// The home screen's way into Movie Poster: a velvet-and-marquee card with an example poster tilted on its trailing side. While
 /// the person's newest poster still has scenes to paint, the card shows that poster and offers to finish it.
 final class PosterBannerCell: UICollectionViewCell {
     static let reuseIdentifier = "PosterBannerCell"
@@ -30,7 +30,7 @@ final class PosterBannerCell: UICollectionViewCell {
         contentView.layer.cornerRadius = Theme.Radius.lg
         contentView.layer.cornerCurve = .continuous
         contentView.clipsToBounds = true
-        gradient.colors = [UIColor(hex: 0x24103A), UIColor(hex: 0x7C2563), UIColor(hex: 0xF26B4F)].map(\.cgColor)
+        gradient.colors = [UIColor(hex: 0x0C0A14), UIColor(hex: 0x4A1426), UIColor(hex: 0xB7782A)].map(\.cgColor)
         gradient.startPoint = CGPoint(x: 0, y: 0)
         gradient.endPoint = CGPoint(x: 1, y: 1)
         contentView.layer.addSublayer(gradient)
@@ -124,16 +124,16 @@ final class PosterBannerCell: UICollectionViewCell {
         let isWaiting = poster != nil
         let subtitle = isWaiting
             ? String(localized: "Your opening scene is in. The rest of your poster is waiting.")
-            : String(localized: "Star in a hand-painted crime caper, alone or with your partner in crime.")
+            : String(localized: "Star in your own movie poster, alone or with someone special.")
         badge.text = (isWaiting ? String(localized: "Unfinished") : String(localized: "New")).uppercased()
-        titleLabel.setStyledText(isWaiting ? String(localized: "Finish Your Poster") : String(localized: "Heist Poster"), .title, color: .white)
+        titleLabel.setStyledText(isWaiting ? String(localized: "Finish Your Poster") : String(localized: "Movie Poster"), .title, color: .white)
         subtitleLabel.setStyledText(subtitle, .subhead, color: UIColor(white: 1, alpha: 0.88))
         cta.setStyledText((isWaiting ? String(localized: "Finish it") : String(localized: "Make yours")) + "  →", .headline, color: UIColor(hex: 0xFFD166))
         titleLabel.numberOfLines = 1
         subtitleLabel.numberOfLines = 3
         badgeWidth?.constant = ceil(badge.intrinsicContentSize.width) + 16
         art.image = poster ?? Self.preparedArt
-        accessibilityLabel = isWaiting ? String(localized: "Finish Your Poster") : String(localized: "Heist Poster, new")
+        accessibilityLabel = isWaiting ? String(localized: "Finish Your Poster") : String(localized: "Movie Poster, new")
         accessibilityHint = subtitle
     }
 

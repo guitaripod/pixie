@@ -59,7 +59,7 @@ public enum PosterCast: String, Codable, Sendable, CaseIterable {
         case .solo:
             return "The person from the reference photo is the star."
         case .duo:
-            return "The two people from the two reference photos are partners in crime, both in the scene together: the first photo shows one of them and the second photo the other."
+            return "The two people from the two reference photos are the film's two leads, both in the scene together: the first photo shows one of them and the second photo the other."
         }
     }
 }
@@ -149,9 +149,9 @@ public enum PosterLayout: String, Codable, Sendable, CaseIterable {
 /// The instruction for one panel: the house style every panel shares, who is in it, the scene and its framing.
 /// The style is what keeps four separate images reading as one poster.
 public enum PosterPrompt {
-    static let style = "Bold hand-painted crime-caper illustration in the style of modern open-world video game loading-screen art: confident black ink outlines, cel-shaded colour with soft painted gradients, a saturated sun-drenched palette of hot pink, teal, orange and gold, strong graphic shadows, slightly stylised proportions and dramatic cinematic lighting."
+    static let style = "A cinematic still from a big-budget feature film, shot on 35mm film with an anamorphic lens: photographic realism, a rich colour grade with deep shadows and warm highlights, shallow depth of field, subtle film grain and dramatic motivated lighting."
     static let identity = "Keep every face, facial feature, skin tone, hairstyle and identity clearly recognisable from the reference photos; restyle the clothes to suit the scene."
-    static let guardrails = "Original characters and places only. No text, letters, numbers, logos, brand names, signs with writing, watermarks, borders, guns or other weapons."
+    static let guardrails = "Original characters and places only, never in the look of an existing film, game or franchise. No text, letters, numbers, logos, brand names, signs with writing, watermarks, borders, guns or other weapons."
 
     public static func compose(scene: String, cast: PosterCast, shape: PanelShape) -> String {
         [style, cast.subject, "Scene: \(scene)", shape.framing, identity, guardrails].joined(separator: " ")

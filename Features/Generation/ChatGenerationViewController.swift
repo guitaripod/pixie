@@ -123,7 +123,7 @@ class ChatGenerationViewController: UIViewController {
         consumePosterLink()
     }
 
-    /// Opens Heist Poster from a `pixie://poster` link once nothing is covering this screen.
+    /// Opens Movie Poster from a `pixie://poster` link once nothing is covering this screen.
     private func consumePosterLink() {
         guard viewIfLoaded?.window != nil, presentedViewController == nil, PosterLink.take() else { return }
         PosterStudioViewController.present(from: self)

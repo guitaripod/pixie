@@ -3,19 +3,19 @@ import MidgarCore
 import PixiepocketCore
 import UIKit
 
-/// Heist Poster in store captures (`PX_DEMO=poster`, `posterboard`, `posterpaint`): the two demo people as partners
-/// in crime with panels painted ahead of time, so nothing reaches a server. `postertaste` is the board of someone on
+/// Movie Poster in store captures (`PX_DEMO=poster`, `posterboard`, `posterpaint`): the two demo people as the
+/// leads of a spy thriller with panels painted ahead of time, so nothing reaches a server. `postertaste` is the board of someone on
 /// the Pixie Week alone, the opening scene painted and the rest sealed, and `posterunlock` the store it opens. `PX_POSTER_EXPORT=<path>` also writes
 /// the finished poster in every lettering as PNGs (and the reel with `PX_POSTER_REEL=1`), which is how the bundled
 /// example art and the localized store panels are made. `PX_POSTER_PUSH_DELAY=<seconds>` opens the studio, or pushes
 /// the board, that long after launch with its animation, so a device frame watch sees it apart from the launch.
 enum DemoPoster {
-    static let sceneIDs = ["getaway", "neon", "swamp", "vault"]
+    static let sceneIDs = ["spy", "neon", "finale"]
     static let names = "ANA & LEO"
 
     static func project() -> PosterProject {
-        let layout = PosterLayout.classic
-        return PosterProject(layout: layout, cast: .duo, sceneIDs: sceneIDs, title: String(localized: "Partners in Crime"), names: names, titleStyle: PosterTitleStyle.sunset.rawValue,
+        let layout = PosterLayout.hero
+        return PosterProject(layout: layout, cast: .duo, sceneIDs: sceneIDs, title: String(localized: "Into the Night"), names: names, titleStyle: PosterTitleStyle.sunset.rawValue,
                              panels: sceneIDs.indices.map { PosterPanel(slot: $0, sceneID: sceneIDs[$0], file: "demo-\($0)", shape: layout.shapes[$0]) })
     }
 
@@ -31,8 +31,8 @@ enum DemoPoster {
             }
             guard let studio = PosterStudioViewController.present(from: presenter, animated: delay != nil) else { return }
             studio.loadViewIfNeeded()
-            studio.applyDemo(cast: .duo, photos: [DemoMode.image("demo_selfie"), DemoMode.image("demo_man")], layout: .classic, sceneIDs: sceneIDs,
-                             title: String(localized: "Partners in Crime"), names: names)
+            studio.applyDemo(cast: .duo, photos: [DemoMode.image("demo_selfie"), DemoMode.image("demo_man")], layout: .hero, sceneIDs: sceneIDs,
+                             title: String(localized: "Into the Night"), names: names)
         }
     }
 

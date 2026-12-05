@@ -4,8 +4,8 @@ import PhotosUI
 import PixiepocketCore
 import UIKit
 
-/// Heist Poster: a person picks who stars (one photo or two), a layout, the scenes and a title, and the app paints
-/// a multi-panel crime-caper poster of them, one standard edit per panel. On the Pixie Week alone the opening scene
+/// Movie Poster: a person picks who stars (one photo or two), a layout, the scenes and a title, and the app paints
+/// a multi-panel film poster starring them, one standard edit per panel. On the Pixie Week alone the opening scene
 /// is painted and the rest waits on the board for Plus or a pack of edits.
 final class PosterStudioViewController: UIViewController {
     private let scrollView = UIScrollView()
@@ -31,8 +31,8 @@ final class PosterStudioViewController: UIViewController {
     private var cast: PosterCast = .solo
     private var photos: [UIImage?] = [nil, nil]
     private var faceChecks: [PosterCastSlot.FaceCheck] = [.unknown, .unknown]
-    private var layout: PosterLayout = .classic
-    private var sceneIDs: [String] = PosterScene.filled([], count: PosterLayout.classic.panelCount)
+    private var layout: PosterLayout = .hero
+    private var sceneIDs: [String] = PosterScene.filled([], count: PosterLayout.hero.panelCount)
     private var style: PosterTitleStyle = .sunset
     private var pickingSlot = 0
     private var previewTicket = 0
@@ -56,7 +56,7 @@ final class PosterStudioViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = String(localized: "Heist Poster")
+        title = String(localized: "Movie Poster")
         view.backgroundColor = Theme.Color.canvas
         navigationItem.leftBarButtonItem = UIBarButtonItem(systemItem: .close, primaryAction: UIAction { [weak self] _ in
             self?.dismiss(animated: true)
@@ -197,7 +197,7 @@ final class PosterStudioViewController: UIViewController {
         art.accessibilityLabel = String(localized: "An example poster")
         NSLayoutConstraint.activate([art.widthAnchor.constraint(equalToConstant: 132), art.heightAnchor.constraint(equalToConstant: 165)])
         let heading = UILabel()
-        heading.setStyledText(String(localized: "Star in your own crime caper"), .title)
+        heading.setStyledText(String(localized: "Star in your own movie"), .title)
         heading.accessibilityTraits = .header
         let body = UILabel()
         body.setStyledText(String(localized: "Turn your photo into hand-painted poster art: a getaway at sunset, a neon club, the vault. Every panel keeps your face."), .callout)

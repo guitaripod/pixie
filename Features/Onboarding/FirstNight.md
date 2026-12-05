@@ -14,7 +14,7 @@ One real generation per person. Everything else in the level happens on that pic
 4. **The finish.** A darkroom on the device: three frames, a caption set in the app's own type (the lettering the poster already draws), three graded moods. Instant, free, no model. Copy: "Dress it. This part's on the house." A seam under it: "Want the model to repaint it? That's what credits are." It opens the store and charges nothing.
 5. **The nights.** The framed picture drops into the gallery as Night 1 and the strip shows six unlit beads. Copy: "Six more nights, one picture each." This is the real Pixie Week, not a metaphor for it.
 6. **The send.** The share sheet with the framed picture. On return the level stamps itself complete. Copy: "Send it somewhere."
-7. **The commission.** The client wants a set: the Heist Poster board with every panel sealed over a blur of their own Night 1, one price and one honest alternative — "Finish the set — ten pictures for $2.99", or "or one panel a night, free, all week". The last bead becomes a coin. The same proof sheet the store opens (`TierProofViewController`) can be handed in here with the starter pack already in hand, so the level ends on the picture the money buys rather than on a price tag.
+7. **The commission.** The client wants a set: the Movie Poster board with every panel sealed over a blur of their own Night 1, one price and one honest alternative — "Finish the set — ten pictures for $2.99", or "or one panel a night, free, all week". The last bead becomes a coin. The same proof sheet the store opens (`TierProofViewController`) can be handed in here with the starter pack already in hand, so the level ends on the picture the money buys rather than on a price tag.
 
 ## Real and staged
 

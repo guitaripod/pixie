@@ -133,7 +133,7 @@ final class PosterCastSlot: UIControl {
 
 /// A small drawing of a layout's panels and title band.
 final class PosterLayoutDiagram: UIView {
-    var layout: PosterLayout = .classic {
+    var layout: PosterLayout = .hero {
         didSet { setNeedsDisplay() }
     }
     var tint: UIColor = Theme.Color.accent {

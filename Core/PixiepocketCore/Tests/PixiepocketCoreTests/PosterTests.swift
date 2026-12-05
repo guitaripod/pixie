@@ -51,7 +51,9 @@ struct PosterTests {
 
     @Test func aPromptCarriesTheStyleTheCastTheSceneAndTheGuardrails() {
         let solo = PosterPrompt.compose(scene: "on a yacht", cast: .solo, shape: .landscape)
-        #expect(solo.contains("loading-screen art"))
+        #expect(solo.contains("cinematic still from a big-budget feature film"))
+        #expect(solo.contains("never in the look of an existing film, game or franchise"))
+        #expect(!solo.lowercased().contains("video game"))
         #expect(solo.contains("The person from the reference photo"))
         #expect(solo.contains("Scene: on a yacht"))
         #expect(solo.contains("Wide cinematic composition"))

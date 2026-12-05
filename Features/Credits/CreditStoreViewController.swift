@@ -63,7 +63,7 @@ final class CreditStoreViewController: UIViewController {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError() }
 
-    /// Opens the store; `shortfall` is how many edits the request in hand is short of, and `poster` the Heist Poster
+    /// Opens the store; `shortfall` is how many edits the request in hand is short of, and `poster` the Movie Poster
     /// it would finish.
     static func present(from presenter: UIViewController, shortfall: Int? = nil, poster: PosterOffer? = nil) {
         guard ModelFeatures.isAvailable else {

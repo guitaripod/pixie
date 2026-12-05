@@ -1,6 +1,6 @@
 import Foundation
 
-/// `pixie://poster` opens Heist Poster; the in-app event and custom product pages link there. A link can arrive
+/// `pixie://poster` opens Movie Poster; the in-app event and custom product pages link there. A link can arrive
 /// before the main screen exists, so it is held until that screen takes it.
 enum PosterLink {
     static let didArrive = Notification.Name("PosterLinkDidArrive")
