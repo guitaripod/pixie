@@ -1,0 +1,17 @@
+What changed in 1.12.0, in answer to the Guideline 4.1(a) review of 1.11.2 (submission dc7ba9a3): the poster feature, and every image that shows it, was redesigned so that nothing in the app or its metadata resembles a game or any other third-party work.
+
+• Heist Poster is now Movie Poster. Its scenes are painted as photographic film stills in film genres (spy thriller, neon rain, western, deep space, love story, premiere night and more), replacing the illustrated style and the coastal scenes the review pointed to. Titles are set in film-poster lettering with a billing block, and the instruction sent to the image model now forbids the look of any existing film, game or franchise.
+• Every screenshot that shows the poster (iPhone, iPad, iPhone Duo), the product page header and search results images and the in-app event were made again from this build. The earlier in-app event that carried the old art ended on 5 December 2026.
+• The listing names the feature Movie Poster in every language.
+• The two fixes from 1.11.2 are included: "Try a sample photo" no longer fails with "Too many requests", and the generating haptic stops when an edit fails at once.
+
+How to test (iPhone or iPad):
+1. Finish the welcome pages and agree to send photos to the AI providers (Guideline 5.1.2(i)), as in earlier versions.
+2. On the main screen, tap the Movie Poster banner. Pick one photo, or two for a poster of two people, keep the suggested scenes and tap "Paint My Opening Scene". During the free week the first scene is painted free; the board then shows the other scenes locked with Finish My Poster, which opens the store.
+3. On the main screen, tap "Try a sample photo". The old photo is restored and colorized in about 15 seconds, with no error.
+
+Pixie Week: the first successful edit starts it; 1 Standard edit a day is free for 7 days, decided by our server. After the free edit of the day, the next edit opens the store.
+
+Prices (US), unchanged: Plus is a weekly auto-renewing subscription at $6.99 a week, 60 edits a week, no free trial. Packs: 10 edits $2.99, 40 edits $9.99, 120 edits $24.99. An image costs 1 edit on Standard, 5 on Max; each poster scene is one Standard edit.
+
+No account or sign-in is required; the app starts anonymously. Images are private to each user; there is no public gallery. Every request passes provider moderation.
