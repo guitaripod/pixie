@@ -136,15 +136,45 @@ private enum SidebarBadge {
 
 nonisolated private enum SidebarItem: Hashable {
     case room(SidebarSection)
+    case action(SidebarAction)
     case preset(EditPreset)
+}
+
+nonisolated enum SidebarAction: Hashable {
+    case newChat
+    case poster
+
+    var title: String {
+        switch self {
+        case .newChat: return String(localized: "New Chat")
+        case .poster: return String(localized: "Movie Poster")
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .newChat: return "square.and.pencil"
+        case .poster: return "theatermasks.fill"
+        }
+    }
+
+    @MainActor
+    var tint: UIColor {
+        switch self {
+        case .newChat: return Theme.Color.accent
+        case .poster: return UIColor(hex: 0xF26B4F)
+        }
+    }
 }
 
 protocol SidebarViewControllerDelegate: AnyObject {
     func sidebarViewController(_ controller: SidebarViewController, didSelectSection section: SidebarSection)
+    func sidebarViewController(_ controller: SidebarViewController, didSelectAction action: SidebarAction)
     func sidebarViewController(_ controller: SidebarViewController, didSelectPreset preset: EditPreset)
 }
 
 extension SidebarViewControllerDelegate {
+    func sidebarViewController(_ controller: SidebarViewController, didSelectAction action: SidebarAction) {}
     func sidebarViewController(_ controller: SidebarViewController, didSelectPreset preset: EditPreset) {}
 }
 
@@ -154,7 +184,8 @@ class SidebarViewController: UIViewController {
     var initialSection: SidebarSection = .chat
 
     private static let roomsSection = 0
-    private static let presetsSection = 1
+    private static let createSection = 1
+    private static let presetsSection = 2
 
     private var collectionView: UICollectionView!
     private var dataSource: UICollectionViewDiffableDataSource<Int, SidebarItem>!
@@ -228,6 +259,21 @@ class SidebarViewController: UIViewController {
             }
         }
 
+        let actionRegistration = UICollectionView.CellRegistration<UICollectionViewListCell, SidebarAction> { cell, indexPath, action in
+            var content = UIListContentConfiguration.sidebarCell()
+            content.text = action.title
+            content.textProperties.font = Theme.TextStyle.headline.font
+            content.textProperties.color = Theme.Color.ink
+            content.image = SidebarBadge.image(symbol: action.symbolName, tint: action.tint, traits: cell.traitCollection)
+            content.imageProperties.reservedLayoutSize = SidebarBadge.size
+            content.imageProperties.maximumSize = SidebarBadge.size
+            content.imageToTextPadding = Theme.Space.md
+            cell.contentConfiguration = content
+            cell.backgroundConfiguration = UIBackgroundConfiguration.clear()
+            cell.accessibilityLabel = action.title
+            cell.accessibilityTraits = .button
+        }
+
         let presetRegistration = UICollectionView.CellRegistration<UICollectionViewListCell, EditPreset> { cell, indexPath, preset in
             var content = UIListContentConfiguration.subtitleCell()
             content.text = preset.title
@@ -261,6 +307,8 @@ class SidebarViewController: UIViewController {
             switch item {
             case .room(let section):
                 return collectionView.dequeueConfiguredReusableCell(using: roomRegistration, for: indexPath, item: section)
+            case .action(let action):
+                return collectionView.dequeueConfiguredReusableCell(using: actionRegistration, for: indexPath, item: action)
             case .preset(let preset):
                 return collectionView.dequeueConfiguredReusableCell(using: presetRegistration, for: indexPath, item: preset)
             }
@@ -273,8 +321,9 @@ class SidebarViewController: UIViewController {
 
     private func applySnapshot() {
         var snapshot = NSDiffableDataSourceSnapshot<Int, SidebarItem>()
-        snapshot.appendSections([Self.roomsSection, Self.presetsSection])
+        snapshot.appendSections([Self.roomsSection, Self.createSection, Self.presetsSection])
         snapshot.appendItems(sections.map(SidebarItem.room), toSection: Self.roomsSection)
+        snapshot.appendItems([.action(.newChat), .action(.poster)], toSection: Self.createSection)
         snapshot.appendItems(presets.map(SidebarItem.preset), toSection: Self.presetsSection)
         dataSource.apply(snapshot, animatingDifferences: false)
     }
@@ -309,6 +358,9 @@ extension SidebarViewController: UICollectionViewDelegate {
         switch item {
         case .room(let section):
             delegate?.sidebarViewController(self, didSelectSection: section)
+        case .action(let action):
+            collectionView.deselectItem(at: indexPath, animated: false)
+            delegate?.sidebarViewController(self, didSelectAction: action)
         case .preset(let preset):
             collectionView.deselectItem(at: indexPath, animated: false)
             delegate?.sidebarViewController(self, didSelectPreset: preset)
