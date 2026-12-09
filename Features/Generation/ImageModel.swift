@@ -39,6 +39,7 @@ nonisolated enum ImageModel: String, CaseIterable {
     static func displayName(forRecorded model: String) -> String {
         switch model {
         case "standard", "max": return ImageModel(storedValue: model).displayName
+        case "gemini-nano-banana-3": return "Nano Banana 3"
         case "gemini-nano-banana-2.1": return "Nano Banana 2.1"
         case "gemini-2.5-flash", "gemini-2.5-flash-image", "gemini-3.1-flash-image": return "Nano Banana 2"
         case "gemini-3-pro-image", "nano-banana-pro": return "Nano Banana Pro"
