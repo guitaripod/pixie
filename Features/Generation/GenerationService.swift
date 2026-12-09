@@ -139,7 +139,7 @@ class GenerationService {
                     self.stateSubject.send(.failed(error: .networkError))
                     completion(.failure(.networkError))
                 } else {
-                    let images = [DemoMode.image("art01")]
+                    let images = [DemoMode.image(fake.nextImage())]
                     self.stateSubject.send(.completed(images: images))
                     completion(.success(images))
                 }
@@ -217,6 +217,24 @@ class GenerationService {
         
         let taskId = UUID().uuidString
         
+        #if DEBUG
+        if let fake = FakeGeneration.current {
+            currentTask = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(fake.seconds))
+                guard let self, !Task.isCancelled else { return }
+                if fake.fails {
+                    self.stateSubject.send(.failed(error: .networkError))
+                    completion(.failure(.networkError))
+                } else {
+                    let images = [DemoMode.image(fake.nextImage())]
+                    self.stateSubject.send(.completed(images: images))
+                    completion(.success(images))
+                }
+            }
+            return taskId
+        }
+        #endif
+
         currentTask = Task { [weak self] in
             guard let self = self else { return }
             
@@ -374,17 +392,35 @@ class GenerationService {
 }
 
 #if DEBUG
-/// `PX_FAKE_GENERATION=<seconds>` answers a text generation with a demo image after that long,
-/// and `<seconds>,fail` with a network error, so the result path can be run without a server.
+/// `PX_FAKE_GENERATION=<seconds>[,fail][,<art>...]` answers a text generation or an edit with a demo image after
+/// that long, cycling the named demo art in order (`art01` by default), or with a network error after
+/// `<seconds>,fail`, so the result path can be run without a server.
 struct FakeGeneration {
     let seconds: Double
     let fails: Bool
+    let art: [String]
+    private let served = Served()
 
     static var current: FakeGeneration? {
         guard let raw = ProcessInfo.processInfo.environment["PX_FAKE_GENERATION"] else { return nil }
-        let parts = raw.split(separator: ",")
+        let parts = raw.split(separator: ",").map(String.init)
         guard let seconds = parts.first.flatMap({ Double($0) }) else { return nil }
-        return FakeGeneration(seconds: seconds, fails: parts.dropFirst().contains("fail"))
+        let rest = parts.dropFirst()
+        let art = rest.filter { $0 != "fail" }
+        return FakeGeneration(seconds: seconds, fails: rest.contains("fail"), art: art.isEmpty ? ["art01"] : art)
+    }
+
+    func nextImage() -> String {
+        served.next(from: art)
+    }
+
+    private final class Served {
+        private var index = 0
+
+        func next(from names: [String]) -> String {
+            defer { index += 1 }
+            return names[index % names.count]
+        }
     }
 }
 #endif
