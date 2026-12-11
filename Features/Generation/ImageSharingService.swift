@@ -131,7 +131,10 @@ class ImageSharingService {
             }
         }
         
-        activityViewController.completionWithItemsHandler = { activityType, completed, _, _ in
+        activityViewController.completionWithItemsHandler = { [weak viewController] activityType, completed, _, _ in
+            if completed, let viewController {
+                ReviewPrompt.noteShared(through: activityType, from: viewController)
+            }
             completion?(completed, activityType)
         }
         

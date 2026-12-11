@@ -45,10 +45,12 @@ final class PosterShoot {
                     Task { await CreditBalanceStore.shared.refresh() }
                 case .failure(.modelDeclined):
                     declined.append(slot)
+                    Self.reportFailure(.modelDeclined, of: slot)
                     self.onEvent?(.declined(slot: slot))
                 case .failure(let error):
                     guard !Task.isCancelled else { return }
                     self.finish()
+                    Self.reportFailure(error, of: slot)
                     self.onEvent?(.failed(error))
                     Task { await CreditBalanceStore.shared.refresh() }
                     return
@@ -69,6 +71,13 @@ final class PosterShoot {
     private func finish() {
         isRunning = false
         endBackgroundTime()
+    }
+
+    /// Writes a panel that could not be painted to the log as friction, which also holds the rating prompt back for an
+    /// hour. A shortfall of edits opens the store instead and is left out.
+    private static func reportFailure(_ error: GenerationError, of slot: Int) {
+        guard let fault = error.fault else { return }
+        MidgarLog.failure(.ai, fault, "poster panel \(slot) failed: \(error.localizedDescription)", category: .poster)
     }
 
     private struct Landed {

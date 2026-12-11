@@ -27,7 +27,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
         PixieMidgar.shared.start()
         CreditStoreStage.prepare()
-        ReviewPrompt.beginSession()
+        ReviewPrompt.start()
         _ = GenerationActivity.shared
 
         return true

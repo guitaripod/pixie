@@ -1,22 +1,21 @@
 import MidgarCommerce
-import MidgarCore
-import StoreKit
+import MidgarCommerceUI
 import UIKit
 
-/// Asks for an App Store rating after the user has gotten value from the app. A generation that returned images is
-/// this app's core success. `MidgarReviewPolicy` decides whether the ask is due; this type only reports the success
-/// and, when the policy says yes, shows Apple's prompt if nothing else is on screen.
+/// PixiePocket's rating ask, made by the shared ``MidgarReviewPrompter`` at the end of a good moment
+/// (`docs/review-moments.md` in the monorepo).
 ///
-/// The prompt never fires on a launch, a tap or a preview, never before the second image, and never while a sheet is
-/// already presented.
+/// People come for their own photo turned into something they want to keep, so the moments follow that: a generation
+/// that returns images is a good creation, and the second in a sitting may ask; saving a result to Photos is a good
+/// moment too, since keeping it is the act of liking it. A finished movie poster is the peak of the app's longest
+/// project, and an image sent to someone through the share sheet is the peak of all: the person has just shown it off.
+/// A copy only adds to the momentum. Each moment is reported from the screen it ended on, after any confirmation that
+/// covers it has gone.
 @MainActor
 enum ReviewPrompt {
     private nonisolated static let successCountKey = "pixie.review.successfulGenerations"
-    private static let askDelay: Duration = .milliseconds(1500)
 
-    /// The success count at which the rating prompt may first fire.
-    nonisolated static let firstAskThreshold = 2
-
+    /// Results the person has had: generations that returned images and finished posters.
     nonisolated static var successfulGenerationCount: Int {
         UserDefaults.standard.integer(forKey: successCountKey)
     }
@@ -27,9 +26,21 @@ enum ReviewPrompt {
         return MidgarReviewPolicy(storage: storage)
     }()
 
-    /// Counts one session. Call it once per launch.
-    static func beginSession() {
-        policy.beginSession()
+    private static let prompter = MidgarReviewPrompter(policy: policy)
+
+    /// The share sheet's ways out that keep the image on this side instead of sending it to anyone.
+    private static let keeps: Set<UIActivity.ActivityType> = [
+        .saveToCameraRoll, .print, UIActivity.ActivityType("com.apple.DocumentManagerUICore.SaveToFiles"),
+    ]
+
+    /// The share sheet's ways out that neither send nor keep the image anywhere it can be found again.
+    private static let passesThrough: Set<UIActivity.ActivityType> = [
+        .copyToPasteboard, .markupAsPDF, .assignToContact, .addToReadingList, .openInIBooks,
+    ]
+
+    /// Counts this launch and every return to the app as visits. Call it once at launch.
+    static func start() {
+        prompter.start()
     }
 
     /// Reports a purchase that failed, which holds the prompt back for a week.
@@ -37,47 +48,37 @@ enum ReviewPrompt {
         policy.notePurchaseFailure()
     }
 
-    /// Call when a generation returns at least one image.
-    static func recordSuccess() {
-        let successCount = successfulGenerationCount + 1
-        UserDefaults.standard.set(successCount, forKey: successCountKey)
-
-        let due = policy.noteSuccess()
-        guard due, successCount >= firstAskThreshold else {
-            MidgarLog.info("Review prompt skipped | due: \(due), successCount: \(successCount)", category: .review)
-            return
-        }
-        guard canPresentNow else {
-            MidgarLog.info("Review prompt skipped | reason: no eligible scene, successCount: \(successCount)", category: .review)
-            return
-        }
-        Task {
-            try? await Task.sleep(for: askDelay)
-            requestReviewIfStillSafe(successCount: successCount)
-        }
+    /// A generation that returned images, reported from the chat they appeared in.
+    static func noteGeneration(from anchor: UIViewController) {
+        countResult()
+        prompter.note(.good(.creation), from: anchor)
     }
 
-    private static func requestReviewIfStillSafe(successCount: Int) {
-        guard canPresentNow, let scene = activeForegroundScene else {
-            MidgarLog.info("Review prompt dropped | reason: scene no longer eligible, successCount: \(successCount)", category: .review)
-            return
-        }
-        policy.notePrompted()
-        MidgarLog.info("Review prompt asked | successCount: \(successCount)", category: .review)
-        AppStore.requestReview(in: scene)
+    /// A movie poster with every panel painted, reported from the board it was painted on.
+    static func notePosterFinished(from anchor: UIViewController) {
+        countResult()
+        prompter.note(.peak(.creation), from: anchor)
     }
 
-    private static var canPresentNow: Bool {
-        guard let scene = activeForegroundScene,
-              let window = scene.windows.first(where: \.isKeyWindow)
-        else { return false }
-        return window.rootViewController?.presentedViewController == nil
+    /// Images saved to Photos, reported from the screen the save was made on once its confirmation is out of the way.
+    static func noteSaved(from anchor: UIViewController) {
+        prompter.note(.good(.keep), from: anchor)
     }
 
-    private static var activeForegroundScene: UIWindowScene? {
-        UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }
-            .first { $0.activationState == .foregroundActive }
+    /// A share sheet that finished, reported from the screen that opened it.
+    static func noteShared(through activity: UIActivity.ActivityType?, from anchor: UIViewController) {
+        prompter.note(shareMoment(activity), from: anchor)
+    }
+
+    /// What a finished share leaves for the prompt: the peak when the image went to someone, a good moment when it was
+    /// kept, and momentum only for a copy or another way out that leaves nothing behind.
+    static func shareMoment(_ activity: UIActivity.ActivityType?) -> MidgarReviewMoment {
+        guard let activity, !passesThrough.contains(activity) else { return .minor(.keep) }
+        return keeps.contains(activity) ? .good(.keep) : .peak(.advocacy)
+    }
+
+    private static func countResult() {
+        UserDefaults.standard.set(successfulGenerationCount + 1, forKey: successCountKey)
     }
 }
 

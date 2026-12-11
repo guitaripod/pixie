@@ -562,10 +562,14 @@ class ChatGenerationViewController: UIViewController {
             .store(in: &cancellables)
         viewModel.generationSucceededPublisher
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] in
-                self?.continueEditingLatestResult()
+            .sink { [weak self] imageCount in
+                guard let self else { return }
+                continueEditingLatestResult()
                 Announce.say(String(localized: "Your image is ready"))
-                self?.chatView.focusLatestResult()
+                chatView.focusLatestResult()
+                if imageCount > 0 {
+                    ReviewPrompt.noteGeneration(from: self)
+                }
             }
             .store(in: &cancellables)
     }

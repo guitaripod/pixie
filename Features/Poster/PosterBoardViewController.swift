@@ -497,7 +497,7 @@ final class PosterBoardViewController: UIViewController {
             if declined.isEmpty, isComplete {
                 setStatus(String(localized: "Your poster is ready. Tap a panel to reshoot it."))
                 HapticManager.shared.impact(.success)
-                ReviewPrompt.recordSuccess()
+                ReviewPrompt.notePosterFinished(from: self)
             } else if declined.isEmpty, !sealedSlots.isEmpty {
                 setStatus(String(localized: "Your opening scene is in! Finish the poster with Plus or a pack of edits."))
                 HapticManager.shared.impact(.success)
@@ -752,6 +752,7 @@ final class PosterBoardViewController: UIViewController {
             case .success:
                 HapticManager.shared.impact(.success)
                 setStatus(String(localized: "Saved to Photos."))
+                ReviewPrompt.noteSaved(from: self)
             case .failure(let error):
                 HapticManager.shared.impact(.error)
                 setStatus(error.localizedDescription)
@@ -768,6 +769,10 @@ final class PosterBoardViewController: UIViewController {
         let activity = UIActivityViewController(activityItems: items, applicationActivities: nil)
         activity.popoverPresentationController?.sourceView = source
         activity.popoverPresentationController?.sourceRect = source.bounds
+        activity.completionWithItemsHandler = { [weak self] type, completed, _, _ in
+            guard completed, let self else { return }
+            ReviewPrompt.noteShared(through: type, from: self)
+        }
         present(activity, animated: true)
     }
 

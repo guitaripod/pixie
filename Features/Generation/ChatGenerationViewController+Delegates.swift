@@ -64,8 +64,10 @@ extension ChatGenerationViewController: ChatTableViewDelegate {
             PhotoSavingService.shared.saveToLibrary(targets) { [weak self] result in
                 switch result {
                 case .success:
-                    self?.showBatchSaveSuccess(count: targets.count)
-                    self?.chatView.showActionSucceeded(.save, for: message)
+                    guard let self else { return }
+                    showBatchSaveSuccess(count: targets.count)
+                    chatView.showActionSucceeded(.save, for: message)
+                    ReviewPrompt.noteSaved(from: self)
                 case .failure(let error):
                     self?.showBatchSaveError(error)
                 }

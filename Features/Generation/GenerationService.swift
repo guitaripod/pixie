@@ -31,6 +31,21 @@ enum GenerationError: LocalizedError {
         return false
     }
 
+    /// What the failure reports as friction, or nil when it blames no one: a shortfall of edits opens the store
+    /// instead, and a country without the hosted models never had a generation to lose.
+    var fault: MidgarSignal.FaultCode? {
+        switch self {
+        case .insufficientCredits, .unavailableInRegion: nil
+        case .unauthorized: .denied
+        case .rateLimitExceeded: .quota
+        case .contentPolicyViolation, .modelDeclined: .refused
+        case .networkError: .offline
+        case .serverError: .server
+        case .invalidImage, .fileTooLarge: .unsupported
+        case .unknown: .unknown
+        }
+    }
+
     var errorDescription: String? {
         switch self {
         case .unavailableInRegion:
@@ -193,6 +208,7 @@ class GenerationService {
                 print("🚀 GenerationService: Error occurred: \(error)")
                 let generationError = Self.mapError(error)
                 print("🚀 GenerationService: Mapped error: \(generationError)")
+                Self.reportFailure(generationError)
                 stateSubject.send(.failed(error: generationError))
                 delegate?.generationService(self, didFailWithError: generationError)
                 hapticManager.impact(.error)
@@ -293,6 +309,7 @@ class GenerationService {
                 
             } catch {
                 let generationError = Self.mapError(error)
+                Self.reportFailure(generationError)
                 stateSubject.send(.failed(error: generationError))
                 delegate?.generationService(self, didFailWithError: generationError)
                 hapticManager.impact(.error)
@@ -354,6 +371,13 @@ class GenerationService {
         progressSubject.send(0)
     }
     
+    /// Writes a failed generation or edit to the log as friction, which also holds the rating prompt back for an hour.
+    /// A request the person cancelled and a failure that blames no one are left out.
+    private static func reportFailure(_ error: GenerationError) {
+        guard !Task.isCancelled, let fault = error.fault else { return }
+        MidgarLog.failure(.ai, fault, "generation failed: \(error.localizedDescription)", category: .generation)
+    }
+
     static func mapError(_ error: Error) -> GenerationError {
         if let networkError = error as? NetworkError {
             switch networkError {

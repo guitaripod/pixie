@@ -64,8 +64,10 @@ extension ChatGenerationViewController {
         PhotoSavingService.shared.saveToLibrary([firstImage]) { [weak self] result in
             switch result {
             case .success:
-                self?.haptics.notification(.success)
+                guard let self else { return }
+                haptics.notification(.success)
                 Announce.say(String(localized: "Saved to Photos"))
+                ReviewPrompt.noteSaved(from: self)
             case .failure:
                 self?.haptics.notification(.error)
                 Announce.say(String(localized: "Save Failed"))

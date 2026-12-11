@@ -27,10 +27,11 @@ class GenerationViewModel: ObservableObject {
     private var activeBackgroundTaskId: String?
     private var generationStartTime: Date?
     private var liveRun: UUID?
-    private let generationSucceededSubject = PassthroughSubject<Void, Never>()
+    private let generationSucceededSubject = PassthroughSubject<Int, Never>()
     private var pendingSourceImage: UIImage?
 
-    var generationSucceededPublisher: AnyPublisher<Void, Never> {
+    /// Each generation that succeeded, with the number of images it returned.
+    var generationSucceededPublisher: AnyPublisher<Int, Never> {
         generationSucceededSubject.eraseToAnyPublisher()
     }
 
@@ -295,10 +296,7 @@ class GenerationViewModel: ObservableObject {
             pendingSourceImage = nil
             messages.append(assistantMessage)
             hapticManager.impact(.success)
-            generationSucceededSubject.send(())
-            if !images.isEmpty {
-                Task { @MainActor in ReviewPrompt.recordSuccess() }
-            }
+            generationSucceededSubject.send(images.count)
 
             GenerationActivity.shared.succeed(liveRun, images: images)
             liveRun = nil

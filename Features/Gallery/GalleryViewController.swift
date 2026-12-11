@@ -507,6 +507,7 @@ private extension GalleryViewController {
             showToast(images.count == 1
                 ? String(localized: "Image saved to Photos")
                 : String(localized: "Saved \(images.count) images to Photos"), kind: .success)
+            ReviewPrompt.noteSaved(from: self)
             return
         }
 
