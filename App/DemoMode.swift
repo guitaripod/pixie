@@ -46,6 +46,23 @@ nonisolated enum DemoMode: String {
 
     static var isActive: Bool { current != nil }
 
+    /// `PX_WINDOW=1194x834` lays the window out at that size, turned a quarter when it is wider than
+    /// the scene, because a windowed simulator refuses a programmatic rotation and no simctl command
+    /// resizes a window. A window narrower than 680 points gets the compact width an iPad gives a split.
+    @MainActor
+    static func sizeWindow(_ window: UIWindow) {
+        guard let spec = ProcessInfo.processInfo.environment["PX_WINDOW"] else { return }
+        let sides = spec.lowercased().split(separator: "x").compactMap { Double($0) }
+        guard sides.count == 2 else { return }
+        let scene = window.windowScene?.coordinateSpace.bounds ?? window.bounds
+        window.bounds = CGRect(x: 0, y: 0, width: sides[0], height: sides[1])
+        window.center = CGPoint(x: scene.midX, y: scene.midY)
+        if sides[0] > scene.width { window.transform = CGAffineTransform(rotationAngle: .pi / 2) }
+        if sides[0] < 680, #available(iOS 17.0, *) {
+            window.rootViewController?.traitOverrides.horizontalSizeClass = .compact
+        }
+    }
+
     /// The day the preset list is laid out for, from `PX_DATE` (yyyy-MM-dd), so a capture can
     /// show another season's preset first.
     static var date: Date? {

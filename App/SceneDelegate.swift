@@ -20,6 +20,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         #if DEBUG
         if let demoMode = DemoMode.current {
             window?.rootViewController = DemoRootBuilder.makeRootViewController(for: demoMode)
+            if let window { DemoMode.sizeWindow(window) }
             return
         }
         #endif
