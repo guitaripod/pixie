@@ -174,7 +174,6 @@ protocol SidebarViewControllerDelegate: AnyObject {
 }
 
 extension SidebarViewControllerDelegate {
-    func sidebarViewController(_ controller: SidebarViewController, didSelectAction action: SidebarAction) {}
     func sidebarViewController(_ controller: SidebarViewController, didSelectPreset preset: EditPreset) {}
 }
 
@@ -319,11 +318,17 @@ class SidebarViewController: UIViewController {
         }
     }
 
+    /// The create rows: the poster studio needs the hosted models, so a region without them is
+    /// offered only a new chat, as the home banner and the edit tiles already do.
+    private static var createActions: [SidebarAction] {
+        ModelFeatures.isAvailable ? [.newChat, .poster] : [.newChat]
+    }
+
     private func applySnapshot() {
         var snapshot = NSDiffableDataSourceSnapshot<Int, SidebarItem>()
         snapshot.appendSections([Self.roomsSection, Self.createSection, Self.presetsSection])
         snapshot.appendItems(sections.map(SidebarItem.room), toSection: Self.roomsSection)
-        snapshot.appendItems([.action(.newChat), .action(.poster)], toSection: Self.createSection)
+        snapshot.appendItems(Self.createActions.map(SidebarItem.action), toSection: Self.createSection)
         snapshot.appendItems(presets.map(SidebarItem.preset), toSection: Self.presetsSection)
         dataSource.apply(snapshot, animatingDifferences: false)
     }

@@ -230,6 +230,18 @@ extension MainSplitViewController: SidebarViewControllerDelegate {
         navigateToSection(section)
     }
 
+    /// The sidebar's two create paths: a fresh conversation in the chat, and the poster studio,
+    /// which otherwise lives only on the home banner.
+    func sidebarViewController(_ controller: SidebarViewController, didSelectAction action: SidebarAction) {
+        switch action {
+        case .newChat:
+            navigateToSection(.chat)
+            chatViewController.newChatTapped()
+        case .poster:
+            PosterStudioViewController.present(from: self)
+        }
+    }
+
     /// A one-tap edit picked from the sidebar's shelf runs in the chat, which is where every
     /// edit starts, so the room changes first and the chat asks for the photo once it is up.
     func sidebarViewController(_ controller: SidebarViewController, didSelectPreset preset: EditPreset) {
