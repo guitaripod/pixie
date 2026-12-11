@@ -14,11 +14,20 @@ import UIKit
 /// `Products.storekit` (the file the scheme runs with), so the pack table, the StoreKit products and mako's validate
 /// request are checked together on a real StoreKit. The gateway is a `URLProtocol` stub, so nothing reaches mako. StoreKit
 /// is process-wide, so the suite runs serially. A test session signs its transactions with Xcode's local certificate, so
-/// the store never reports them to the ledger. The first purchase on a fresh simulator can stall: rerun once. The
+/// the store never reports them to the ledger. The first test process on a freshly erased simulator gets every purchase
+/// back as cancelled, however long it waits, and the next process buys normally: run the suite with relaunched retries
+/// (`-retry-tests-on-failure -test-iterations 2 -test-repetition-relaunch-enabled YES`). The
 /// account deletion tests live here too, because they share the process-wide gateway stub and a suite that resets it
 /// must not run beside another.
 @MainActor
-@Suite(.serialized, .timeLimit(.minutes(3)))
+@Suite(
+    .serialized,
+    .timeLimit(.minutes(3)),
+    .enabled(
+        if: StoreKitTestRuntime.takesStoreKitOver,
+        "iOS 26.5 ignores an SKTestSession started by xcodebuild (FB22237318) and answers from the App Store sandbox: run on iOS 27"
+    )
+)
 struct CreditsPurchaseStoreKitTests {
     private nonisolated static let legacyKey = "legacy-aicredits-key"
     private static let starterProductID = "com.guitaripod.pixie.credits.starter"
@@ -405,6 +414,17 @@ struct CreditsPurchaseStoreKitTests {
             try? await Task.sleep(for: .milliseconds(100))
         }
         return await condition()
+    }
+}
+
+/// Whether the simulator's StoreKit lets this suite's test session take it over.
+private enum StoreKitTestRuntime {
+    /// iOS 26.5's StoreKit refuses an `SKTestSession` that `xcodebuild test` starts (FB22237318): every session call
+    /// fails with SKInternalErrorDomain 3 and products and purchases come from the App Store sandbox instead of
+    /// `Products.storekit`, so nothing this suite checks could be told apart from Apple's fault there.
+    nonisolated static var takesStoreKitOver: Bool {
+        let version = ProcessInfo.processInfo.operatingSystemVersion
+        return !(version.majorVersion == 26 && version.minorVersion >= 5)
     }
 }
 
