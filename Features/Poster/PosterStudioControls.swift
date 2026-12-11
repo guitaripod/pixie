@@ -176,6 +176,8 @@ final class PosterLayoutCard: UIControl {
     private let costLabel = UILabel()
     private let background = UIView()
 
+    private var diagramHeight: NSLayoutConstraint!
+
     init(layout: PosterLayout) {
         self.layout = layout
         super.init(frame: .zero)
@@ -205,7 +207,8 @@ final class PosterLayoutCard: UIControl {
         stack.isUserInteractionEnabled = false
         addSubview(stack)
         stack.pinEdges(to: self, insets: UIEdgeInsets(top: Theme.Space.md, left: Theme.Space.sm, bottom: Theme.Space.md, right: Theme.Space.sm))
-        diagram.heightAnchor.constraint(equalToConstant: 78).isActive = true
+        diagramHeight = diagram.heightAnchor.constraint(equalToConstant: 78)
+        diagramHeight.isActive = true
         isAccessibilityElement = true
         accessibilityTraits = .button
         accessibilityLabel = layout.displayName
@@ -226,6 +229,61 @@ final class PosterLayoutCard: UIControl {
     override var isHighlighted: Bool {
         didSet { alpha = isHighlighted ? 0.7 : 1 }
     }
+
+    /// Draws the layout taller in a wider card, so two big cells on a phone or the cover show the poster
+    /// rather than a stamp floating in the middle of them.
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let wanted = min(132, max(78, (bounds.width - Theme.Space.sm * 2) * 0.62))
+        guard abs(diagramHeight.constant - wanted) > 0.5 else { return }
+        diagramHeight.constant = wanted
+    }
+}
+
+/// The four layout choices in one row when the window gives every card its width, and two by two when it
+/// does not, so a name is never squeezed into a card narrower than its words.
+final class PosterLayoutGrid: UIStackView {
+    private let cards: [PosterLayoutCard]
+    private var columns = 0
+
+    init(cards: [PosterLayoutCard]) {
+        self.cards = cards
+        super.init(frame: .zero)
+        axis = .vertical
+        spacing = Theme.Space.sm
+        arrange(columns: cards.count)
+    }
+
+    @available(*, unavailable)
+    required init(coder: NSCoder) { fatalError() }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.width > 0, !cards.isEmpty else { return }
+        let fitted = Int((bounds.width + Theme.Space.sm) / (Self.minimumCardWidth + Theme.Space.sm))
+        let fourAcross = fitted >= cards.count && !traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        let wanted = min(cards.count, fourAcross ? cards.count : 2)
+        guard wanted != columns else { return }
+        arrange(columns: wanted)
+    }
+
+    private func arrange(columns: Int) {
+        let columns = max(1, columns)
+        self.columns = columns
+        arrangedSubviews.forEach { $0.removeFromSuperview() }
+        stride(from: 0, to: cards.count, by: columns).forEach { start in
+            let row = UIStackView(arrangedSubviews: Array(cards[start..<min(start + columns, cards.count)]))
+            row.axis = .horizontal
+            row.distribution = .fillEqually
+            row.spacing = Theme.Space.sm
+            if row.arrangedSubviews.count < columns {
+                row.addArrangedSubview(UIView())
+            }
+            addArrangedSubview(row)
+        }
+    }
+
+    private static let minimumCardWidth: CGFloat = 120
 }
 
 /// A scene choice; once chosen it shows which slot it fills.
@@ -295,7 +353,8 @@ final class PosterSceneChip: UIControl {
 }
 
 /// Equal capsule choices, used for the cast, the title lettering and the layout on the poster screen. They sit in one
-/// row when every title fits and wrap into rows of two when a translation is too long for that.
+/// row when every title fits, wrap into rows of two when a translation is too long for that, and take a row each when
+/// even two would clip at the person's text size.
 final class PosterChoiceRow: UIStackView {
     var onChoose: ((Int) -> Void)?
     private var buttons: [UIButton] = []
@@ -335,7 +394,8 @@ final class PosterChoiceRow: UIStackView {
         guard bounds.width > 0 else { return }
         let widest = buttons.map { $0.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize).width }.max() ?? 0
         let fitsInOne = widest * CGFloat(buttons.count) + Theme.Space.sm * CGFloat(buttons.count - 1) <= bounds.width
-        let wanted = fitsInOne || buttons.count <= 2 ? buttons.count : 2
+        let fitsInTwo = widest * 2 + Theme.Space.sm <= bounds.width
+        let wanted = fitsInOne ? buttons.count : (fitsInTwo ? min(2, buttons.count) : 1)
         if wanted != columns {
             arrange(columns: wanted)
         }

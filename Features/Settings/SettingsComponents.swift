@@ -4,6 +4,43 @@ enum SettingsTint {
     static func solid(_ color: UIColor) -> [UIColor] { [color, color] }
 }
 
+/// The part of a window a floating panel can use: inside the safe area, which already leaves the
+/// bar column out, and on one page of an open fold so the hinge never cuts through it.
+enum FoldLayout {
+    /// The largest fold-free rect inside `view`'s safe area. A vertical fold leaves the wider of
+    /// its two pages, a horizontal fold the lower one, and no fold leaves the whole safe area.
+    static func clearRegion(in view: UIView, gap: CGFloat = 12) -> CGRect {
+        let safe = view.bounds.inset(by: view.safeAreaInsets)
+        guard let fold = FoldGeometry.activeFold(in: view) else { return safe }
+        switch fold.orientation {
+        case .vertical:
+            let left = CGRect(
+                x: safe.minX,
+                y: safe.minY,
+                width: fold.frame.minX - gap - safe.minX,
+                height: safe.height
+            )
+            let right = CGRect(
+                x: fold.frame.maxX + gap,
+                y: safe.minY,
+                width: safe.maxX - fold.frame.maxX - gap,
+                height: safe.height
+            )
+            if left.width >= right.width, left.width > 0 { return left }
+            if right.width > 0 { return right }
+        case .horizontal:
+            let below = CGRect(
+                x: safe.minX,
+                y: fold.frame.maxY + gap,
+                width: safe.width,
+                height: safe.maxY - fold.frame.maxY - gap
+            )
+            if below.height > 0 { return below }
+        }
+        return safe
+    }
+}
+
 /// A vertical column of content that scrolls, is centred at a readable maximum width and keeps the screen margin on every size class.
 final class SettingsColumnView: UIScrollView {
     let stack = UIStackView()
@@ -42,8 +79,8 @@ final class SettingsColumnView: UIScrollView {
         trailingConstraint = trailing
         NSLayoutConstraint.activate([
             topAnchor.constraint(equalTo: host.topAnchor),
-            leadingAnchor.constraint(equalTo: host.leadingAnchor),
-            trailingAnchor.constraint(equalTo: host.trailingAnchor),
+            leadingAnchor.constraint(equalTo: guide.leadingAnchor),
+            trailingAnchor.constraint(equalTo: guide.trailingAnchor),
             bottomAnchor.constraint(equalTo: host.bottomAnchor),
             contentLayoutGuide.widthAnchor.constraint(equalTo: frameLayoutGuide.widthAnchor),
             stack.topAnchor.constraint(equalTo: contentLayoutGuide.topAnchor, constant: top),
@@ -499,13 +536,16 @@ final class SettingsAppearanceTile: UIControl {
         column.isUserInteractionEnabled = false
         column.translatesAutoresizingMaskIntoConstraints = false
         addSubview(column)
+        let fillWidth = previewFrame.widthAnchor.constraint(equalTo: column.widthAnchor)
+        fillWidth.priority = .defaultHigh
         NSLayoutConstraint.activate([
             column.topAnchor.constraint(equalTo: topAnchor),
             column.bottomAnchor.constraint(equalTo: bottomAnchor),
             column.leadingAnchor.constraint(equalTo: leadingAnchor),
             column.trailingAnchor.constraint(equalTo: trailingAnchor),
             previewFrame.heightAnchor.constraint(equalToConstant: 88),
-            previewFrame.widthAnchor.constraint(equalTo: column.widthAnchor),
+            previewFrame.widthAnchor.constraint(lessThanOrEqualToConstant: 240),
+            fillWidth,
         ])
 
         addAction(UIAction { [weak self] _ in

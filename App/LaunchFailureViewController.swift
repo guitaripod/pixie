@@ -7,7 +7,10 @@ final class LaunchFailureViewController: UIViewController {
     private var isRetrying = false
     private var failedAttempts = 0
     private var lastShownOffline: Bool?
+    private var usesWideHeader = false
     private static let attemptsBeforeExplaining = 3
+    private static let wideHeaderWidth: CGFloat = 620
+    private static let contentWidth: CGFloat = 560
 
     init(onRetry: @escaping () async -> Bool, onSignIn: @escaping () -> Void) {
         self.onRetry = onRetry
@@ -23,6 +26,7 @@ final class LaunchFailureViewController: UIViewController {
     }
 
     private lazy var iconBadge = IconBadge(symbol: "icloud.slash", size: 88, symbolScale: 0.42)
+    private var headerStack: UIStackView?
 
     private lazy var titleLabel: UILabel = {
         let label = UILabel()
@@ -75,24 +79,43 @@ final class LaunchFailureViewController: UIViewController {
         view.addSubview(backdrop)
         backdrop.pinEdges(to: view)
 
-        let stack = UIStackView(arrangedSubviews: [iconBadge, titleLabel, bodyLabel, stillFailingLabel, retryButton, signInButton])
+        let header = UIStackView(arrangedSubviews: [iconBadge, titleLabel])
+        header.axis = .vertical
+        header.alignment = .center
+        header.spacing = Theme.Space.xxl
+        headerStack = header
+
+        let stack = UIStackView(arrangedSubviews: [header, bodyLabel, stillFailingLabel, retryButton, signInButton])
         stack.axis = .vertical
         stack.spacing = Theme.Space.md
         stack.alignment = .center
-        stack.setCustomSpacing(Theme.Space.xxl, after: iconBadge)
         stack.setCustomSpacing(Theme.Space.xxxl, after: bodyLabel)
         stack.setCustomSpacing(Theme.Space.xxxl, after: stillFailingLabel)
         stack.setCustomSpacing(Theme.Space.sm, after: retryButton)
         stack.translatesAutoresizingMaskIntoConstraints = false
 
-        CenteredScrollContent.make(containing: stack, in: view, horizontalInset: Theme.Space.xxxl, maxContentWidth: Theme.Width.button + 2 * Theme.Space.xxxl)
-        retryButton.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
+        CenteredScrollContent.make(containing: stack, in: view, horizontalInset: Theme.Space.xxxl, maxContentWidth: Self.contentWidth)
+        let buttonFill = retryButton.widthAnchor.constraint(equalTo: stack.widthAnchor)
+        buttonFill.priority = UILayoutPriority(999)
+        NSLayoutConstraint.activate([
+            buttonFill,
+            retryButton.widthAnchor.constraint(lessThanOrEqualToConstant: Theme.Width.button),
+        ])
         bodyLabel.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
         stillFailingLabel.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
 
         NotificationCenter.default.addObserver(
             self, selector: #selector(networkStatusChanged), name: .networkStatusChanged, object: nil)
         applyConnectionState(announcingChange: false)
+    }
+
+    override func viewWillLayoutSubviews() {
+        super.viewWillLayoutSubviews()
+        let wide = view.bounds.width >= Self.wideHeaderWidth && !traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        guard wide != usesWideHeader else { return }
+        usesWideHeader = wide
+        headerStack?.axis = wide ? .horizontal : .vertical
+        headerStack?.spacing = wide ? Theme.Space.xl : Theme.Space.xxl
     }
 
     /// Picks the offline wording while the device has no route out and the generic one

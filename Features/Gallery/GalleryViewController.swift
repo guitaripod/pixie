@@ -188,7 +188,7 @@ final class GalleryViewController: UIViewController {
         let width = selectionBar.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor, constant: -2 * Theme.Space.lg)
         width.priority = .defaultHigh
         NSLayoutConstraint.activate([
-            selectionBar.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            selectionBar.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
             selectionBar.leadingAnchor.constraint(greaterThanOrEqualTo: view.safeAreaLayoutGuide.leadingAnchor, constant: Theme.Space.lg),
             selectionBar.trailingAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -Theme.Space.lg),
             selectionBar.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Theme.Space.md),
@@ -594,7 +594,7 @@ private extension GalleryViewController {
             ? newToast.bottomAnchor.constraint(equalTo: selectionBar.topAnchor, constant: -Theme.Space.md)
             : newToast.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Theme.Space.xxl)
         NSLayoutConstraint.activate([
-            newToast.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            newToast.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
             newToast.leadingAnchor.constraint(greaterThanOrEqualTo: view.safeAreaLayoutGuide.leadingAnchor, constant: Theme.Space.lg),
             newToast.trailingAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -Theme.Space.lg),
             bottom,

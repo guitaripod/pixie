@@ -78,13 +78,19 @@ extension ChatGenerationViewController {
     }
     
     @objc private func toggleSidebarShortcut() {
-        if let splitVC = self.splitViewController as? MainSplitViewController {
-            if splitVC.displayMode == .oneBesideSecondary {
-                splitVC.preferredDisplayMode = .secondaryOnly
-            } else {
-                splitVC.preferredDisplayMode = .oneBesideSecondary
-            }
-        }
+        guard let splitVC = splitViewController as? MainSplitViewController else { return }
+        splitVC.setSidebarHidden(!splitVC.isSidebarHidden)
+    }
+
+    /// The split view keeps the sidebar's own collapse button in the sidebar, so once it is put
+    /// away the detail has to offer the way back: the system draws it in the navigation bar, and
+    /// the chat, which draws its own top bar instead, asks for it here.
+    func setShowsSidebarReveal(_ shows: Bool) {
+        topBar.setShowsSidebarReveal(shows)
+    }
+
+    func revealSidebar() {
+        (splitViewController as? MainSplitViewController)?.setSidebarHidden(false)
     }
     
     func setupDragAndDrop() {

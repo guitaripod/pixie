@@ -151,7 +151,7 @@ private final class WhySignInViewController: UIViewController {
         stack.setCustomSpacing(Theme.Space.xxxl, after: titleLabel)
         stack.setCustomSpacing(Theme.Space.xxl, after: footnote)
         stack.translatesAutoresizingMaskIntoConstraints = false
-        CenteredScrollContent.make(containing: stack, in: view, horizontalInset: Theme.Space.xxl)
+        CenteredScrollContent.make(containing: stack, in: view, horizontalInset: Theme.Space.xxl, maxContentWidth: Theme.Width.form)
     }
 
     private func makeBenefitRow(symbol: String, text: String) -> UIView {
@@ -175,6 +175,10 @@ class AuthenticationViewController: UIViewController {
     private static let columnsMinAspect: CGFloat = 1.2
     private static let columnsMaxWidth: CGFloat = 880
     private static let shortColumnsHeight: CGFloat = 560
+    private static let compactHeight: CGFloat = 760
+    private static let fanShare: CGFloat = 0.42
+    private static let fanMinimumHeight: CGFloat = 96
+    private static let fanMaximumHeight: CGFloat = 440
 
     private let scrollView = UIScrollView()
     private let contentView = UIView()
@@ -184,7 +188,10 @@ class AuthenticationViewController: UIViewController {
     private let heroColumn = UIStackView()
     private let actionColumn = UIStackView()
     private var stackMaxWidth: NSLayoutConstraint!
+    private var stackWidth: NSLayoutConstraint!
+    private var fanHeightConstraints: [NSLayoutConstraint] = []
     private var usesColumns = false
+    private var usesCompactRhythm = false
     private let headerStackView = UIStackView()
     private let titleLabel = UILabel()
     private let subtitleLabel = UILabel()
@@ -194,6 +201,7 @@ class AuthenticationViewController: UIViewController {
     private let googleButton = GoogleSignInButtonWrapper()
     private let githubButton = OAuthButton()
     private var debugButton: PixieButton?
+    private let footerStack = UIStackView()
 
     private lazy var whySignInButton = BackdropTextButton(title: String(localized: "Why do I need to sign in?")) { [weak self] in
         self?.showWhySignInModal()
@@ -241,10 +249,13 @@ class AuthenticationViewController: UIViewController {
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
         let wide = prefersColumns
-        guard wide != usesColumns else { return }
-        usesColumns = wide
-        applyColumnLayout()
+        let changedColumns = wide != usesColumns
+        if changedColumns {
+            usesColumns = wide
+            applyColumnLayout()
+        }
         applyHeroVisibility()
+        applyRhythm(forcing: changedColumns)
     }
 
     /// A wide window puts the words on one side and the sign-in buttons on the other, so the
@@ -258,7 +269,6 @@ class AuthenticationViewController: UIViewController {
         contentStackView.axis = usesColumns ? .horizontal : .vertical
         contentStackView.distribution = usesColumns ? .fillEqually : .fill
         contentStackView.alignment = usesColumns ? .center : .fill
-        contentStackView.spacing = usesColumns ? Theme.Space.xxxl : Theme.Space.xxl
         stackMaxWidth.constant = usesColumns ? Self.columnsMaxWidth : Theme.Width.button
     }
 
@@ -266,12 +276,28 @@ class AuthenticationViewController: UIViewController {
     private func applyHeroVisibility() {
         let size = view.bounds.size
         let isShort = usesColumns && size.height < Self.shortColumnsHeight
-        fanView.isHidden = traitCollection.preferredContentSizeCategory.isAccessibilityCategory || isShort
+        let hidden = traitCollection.preferredContentSizeCategory.isAccessibilityCategory || isShort
+        guard fanView.isHidden != hidden else { return }
+        fanHeightConstraints.forEach { $0.isActive = !hidden }
+        fanView.isHidden = hidden
+    }
+
+    /// A window shorter than a tall phone tightens the gaps, so the three providers and the way
+    /// out without an account stay on the first screen of the 678 pt cover.
+    private func applyRhythm(forcing: Bool) {
+        let compact = view.bounds.height < Self.compactHeight
+        guard forcing || compact != usesCompactRhythm else { return }
+        usesCompactRhythm = compact
+        contentStackView.spacing = usesColumns ? Theme.Space.xxxl : (compact ? Theme.Space.md : Theme.Space.xxl)
+        heroColumn.spacing = compact ? Theme.Space.sm : Theme.Space.xl
+        headerStackView.spacing = compact ? Theme.Space.sm : Theme.Space.md
+        buttonStackView.spacing = compact ? Theme.Space.sm : Theme.Space.md
     }
 
     private func applyMargins() {
         let margin = Theme.screenMargin(for: traitCollection)
         view.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: margin, bottom: 0, trailing: margin)
+        stackWidth?.constant = -2 * margin
     }
 
     private func setupUI() {
@@ -370,11 +396,9 @@ class AuthenticationViewController: UIViewController {
         buttonStackView.addArrangedSubview(githubButton)
 
         if DebugUtils.isRunningInSimulator {
-            let debugButton = PixieButton(style: .onBackdropFill, size: .small, title: "Debug Login (Simulator Only)") { [weak self] in
+            debugButton = PixieButton(style: .onBackdropFill, size: .small, title: "Debug Login (Simulator Only)") { [weak self] in
                 self?.handleDebugSignIn()
             }
-            buttonStackView.addArrangedSubview(debugButton)
-            self.debugButton = debugButton
         }
 
         actionColumn.addArrangedSubview(buttonStackView)
@@ -388,13 +412,19 @@ class AuthenticationViewController: UIViewController {
             alignment: .center
         )
 
-        let footer = UIStackView(arrangedSubviews: [whySignInButton, notNowButton, termsLabel])
-        footer.axis = .vertical
-        footer.alignment = .fill
-        footer.spacing = 0
-        footer.setCustomSpacing(Theme.Space.xs, after: notNowButton)
+        footerStack.addArrangedSubview(whySignInButton)
+        footerStack.addArrangedSubview(notNowButton)
+        footerStack.addArrangedSubview(termsLabel)
+        footerStack.axis = .vertical
+        footerStack.alignment = .fill
+        footerStack.spacing = 0
+        footerStack.setCustomSpacing(Theme.Space.xs, after: notNowButton)
         notNowButton.isHidden = true
-        actionColumn.addArrangedSubview(footer)
+        actionColumn.addArrangedSubview(footerStack)
+
+        guard let debugButton else { return }
+        actionColumn.addArrangedSubview(debugButton)
+        actionColumn.setCustomSpacing(Theme.Space.md, after: footerStack)
     }
 
     private func setupErrorBanner() {
@@ -428,13 +458,20 @@ class AuthenticationViewController: UIViewController {
     }
 
     private func setupConstraints() {
-        let stackWidth = contentStackView.widthAnchor.constraint(equalTo: contentView.widthAnchor, constant: -2 * Theme.screenMargin(for: traitCollection))
+        stackWidth = contentStackView.widthAnchor.constraint(equalTo: contentView.widthAnchor, constant: -2 * Theme.screenMargin(for: traitCollection))
         stackWidth.priority = UILayoutPriority(999)
         let bannerWidth = errorCard.widthAnchor.constraint(equalTo: view.layoutMarginsGuide.widthAnchor)
         bannerWidth.priority = .defaultHigh
         stackMaxWidth = contentStackView.widthAnchor.constraint(lessThanOrEqualToConstant: Theme.Width.button)
-        let fanHeight = fanView.heightAnchor.constraint(equalTo: scrollView.frameLayoutGuide.heightAnchor, multiplier: 0.42)
-        fanHeight.priority = UILayoutPriority(900)
+        let fanHeight = fanView.heightAnchor.constraint(equalTo: scrollView.frameLayoutGuide.heightAnchor, multiplier: Self.fanShare)
+        fanHeight.priority = UILayoutPriority(700)
+        fanHeightConstraints = [
+            fanHeight,
+            fanView.heightAnchor.constraint(greaterThanOrEqualToConstant: Self.fanMinimumHeight),
+            fanView.heightAnchor.constraint(lessThanOrEqualToConstant: Self.fanMaximumHeight),
+        ]
+        let contentFits = contentStackView.heightAnchor.constraint(lessThanOrEqualTo: scrollView.frameLayoutGuide.heightAnchor, constant: -2 * Theme.Space.lg)
+        contentFits.priority = UILayoutPriority(740)
 
         NSLayoutConstraint.activate([
             scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
@@ -455,10 +492,7 @@ class AuthenticationViewController: UIViewController {
             contentStackView.bottomAnchor.constraint(lessThanOrEqualTo: contentView.bottomAnchor, constant: -Theme.Space.lg),
             stackMaxWidth,
             stackWidth,
-
-            fanHeight,
-            fanView.heightAnchor.constraint(greaterThanOrEqualToConstant: 220),
-            fanView.heightAnchor.constraint(lessThanOrEqualToConstant: 440),
+            contentFits,
 
             appleButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 56),
             googleButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 56),
@@ -474,6 +508,7 @@ class AuthenticationViewController: UIViewController {
             loadingOverlay.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             loadingOverlay.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
+        NSLayoutConstraint.activate(fanHeightConstraints)
     }
 
     private func setupAuthenticationObservers() {

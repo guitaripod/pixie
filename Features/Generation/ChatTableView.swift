@@ -19,6 +19,8 @@ class ChatTableView: UIView {
     }()
     private var dataSource: UITableViewDiffableDataSource<Section, ChatMessage>!
     private let emptyStateView = ChatEmptyStateView()
+    private var emptyStateTop: NSLayoutConstraint!
+    private var emptyStateBottom: NSLayoutConstraint!
     private var pendingRevealID: String?
     weak var delegate: ChatTableViewDelegate?
     var onStarterPromptSelected: ((String) -> Void)?
@@ -45,11 +47,13 @@ class ChatTableView: UIView {
             self?.onStarterPromptSelected?(prompt)
         }
         addSubview(emptyStateView)
+        emptyStateTop = emptyStateView.topAnchor.constraint(equalTo: topAnchor)
+        emptyStateBottom = emptyStateView.bottomAnchor.constraint(equalTo: bottomAnchor)
         NSLayoutConstraint.activate([
-            emptyStateView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor),
+            emptyStateTop,
             emptyStateView.leadingAnchor.constraint(equalTo: leadingAnchor),
             emptyStateView.trailingAnchor.constraint(equalTo: trailingAnchor),
-            emptyStateView.bottomAnchor.constraint(equalTo: bottomAnchor)
+            emptyStateBottom
         ])
         registerCells()
     }
@@ -175,6 +179,15 @@ class ChatTableView: UIView {
     var composerClearance: CGFloat? {
         didSet { applyInsets() }
     }
+    /// How much of this view's bottom the floating composer covers, so the empty state ends above
+    /// it instead of letting the starter prompts run under the capsule. Floating bars do not grow
+    /// the safe area, so the frame is reserved rather than an inset.
+    var composerReserve: CGFloat = 0 {
+        didSet {
+            guard abs(composerReserve - oldValue) > 0.5 else { return }
+            applyEmptyStateBand()
+        }
+    }
     /// Where the floating top bar ends, in this view's coordinates; the first turn starts
     /// below it and the fade that follows.
     var topBarBottom: CGFloat? {
@@ -184,7 +197,7 @@ class ChatTableView: UIView {
         (topBarBottom ?? safeAreaInsets.top + Self.defaultTopBarHeight) + Self.topFadeLength
     }
     /// How far below the top bar the transcript fades out; the controller draws the fade.
-    static let topFadeLength: CGFloat = Theme.Space.xxl
+    static let topFadeLength: CGFloat = Theme.Space.xxxl
     private static let regularBottomInset: CGFloat = 120
     private static let defaultTopBarHeight: CGFloat = 60
 
@@ -224,6 +237,7 @@ class ChatTableView: UIView {
         let top = topInset
         let bottom = bottomInset
         let old = tableView.contentInset
+        applyEmptyStateBand()
         guard abs(old.top - top) > 0.5 || abs(old.bottom - bottom) > 0.5 else { return }
         let wasAtTop = tableView.contentOffset.y <= -old.top + 1
         tableView.contentInset.top = top
@@ -233,6 +247,18 @@ class ChatTableView: UIView {
             tableView.contentOffset.y = -top
         }
         refitResultsToBand()
+    }
+
+    /// The empty state stands in the same band as the transcript, under the top bar and above the
+    /// composer, laid out from this view's own size on every pass.
+    private func applyEmptyStateBand() {
+        guard emptyStateTop != nil, emptyStateBottom != nil else { return }
+        if abs(emptyStateTop.constant - topInset) > 0.5 {
+            emptyStateTop.constant = topInset
+        }
+        if abs(emptyStateBottom.constant + composerReserve) > 0.5 {
+            emptyStateBottom.constant = -composerReserve
+        }
     }
 
     /// Results are sized to the band between the insets, so when the band changes after the

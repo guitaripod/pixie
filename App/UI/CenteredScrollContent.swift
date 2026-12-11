@@ -23,7 +23,7 @@ enum CenteredScrollContent {
             scrollView.topAnchor.constraint(equalTo: host.safeAreaLayoutGuide.topAnchor),
             scrollView.leadingAnchor.constraint(equalTo: host.safeAreaLayoutGuide.leadingAnchor),
             scrollView.trailingAnchor.constraint(equalTo: host.safeAreaLayoutGuide.trailingAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: host.bottomAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: host.safeAreaLayoutGuide.bottomAnchor),
 
             container.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
             container.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),

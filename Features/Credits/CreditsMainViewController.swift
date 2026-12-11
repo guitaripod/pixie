@@ -9,9 +9,20 @@ class CreditsMainViewController: UIViewController {
 
     private static let freshnessRefreshInterval: TimeInterval = 30
     private static let recentTransactionCount = 5
+    private static let sideBySideMinWidth: CGFloat = 600
+    private static let tallPageHeight: CGFloat = 760
+    private static let compactHeroMinWidth: CGFloat = 440
+    private static let pageMaxWidth: CGFloat = Theme.Width.grid
+    private static let heroMinWidth: CGFloat = 300
+    private static let heroMaxWidth: CGFloat = 440
+    private static let heroWidthShare: CGFloat = 0.48
 
-    private let scrollView = ColumnScrollView()
+    private let scrollView = ColumnScrollView(maxWidth: CreditsMainViewController.pageMaxWidth, margin: Theme.Space.xl)
     private let hero = BalanceHeroView()
+    private let pageRow = UIStackView()
+    private let heroColumn = UIStackView()
+    private var heroColumnConstraints: [NSLayoutConstraint] = []
+    private var pageIsSideBySide = false
 
     private let errorBanner = SurfaceView(style: .tinted(Theme.Color.danger.withAlphaComponent(0.12)), cornerRadius: Theme.Radius.lg)
     private let errorStack = UIStackView()
@@ -64,20 +75,17 @@ class CreditsMainViewController: UIViewController {
         freshnessTimer = nil
     }
 
-    /// The foot of the bar: the other rooms, the history of what the edits paid for, and the
-    /// store, which is what this screen exists to open.
+    /// The foot of the bar: the other rooms and the history of what the edits paid for. The store is
+    /// the balance card's own button, the one the bar cannot take away, so the bar does not carry a
+    /// second copy of it.
     private func barItems() -> [UIBarButtonItem] {
         let history = PixieBarItems.action(String(localized: "History"), "clock.arrow.circlepath") { [weak self] in
             self?.navigateToHistory()
         }
-        let buy = PixieBarItems.action(String(localized: "Get edits"), "plus.circle.fill") { [weak self] in
-            self?.navigateToCreditPacks()
-        }
         VerticalBar.rank(history, .standard)
-        VerticalBar.rank(buy, .keep)
         return PixieBarItems.rooms(without: .credits) { [weak self] section in
             self?.openRoom(section)
-        } + [history, buy]
+        } + [history]
     }
 
     private func openRoom(_ section: SidebarSection) {
@@ -90,6 +98,7 @@ class CreditsMainViewController: UIViewController {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        applyPageLayout()
         applyContentSizeLayout()
     }
 
@@ -108,15 +117,62 @@ class CreditsMainViewController: UIViewController {
 
         hero.buyButton.addAction(UIAction { [weak self] _ in self?.navigateToCreditPacks() }, for: .touchUpInside)
         setupErrorBanner()
-
-        let top = UIStackView(arrangedSubviews: [hero, errorBanner])
-        top.axis = .vertical
-        top.spacing = Theme.Space.md
-
         setupRecentTransactions()
+        setupPage()
+    }
 
-        scrollView.column.addArrangedSubview(top)
-        scrollView.column.addArrangedSubview(recentStack)
+    /// The balance and the activity share one row on a wide pane, and stack on a narrow one, so the
+    /// inner display's detail column is never one stranded phone-wide strip.
+    private func setupPage() {
+        heroColumn.axis = .vertical
+        heroColumn.spacing = Theme.Space.md
+        heroColumn.addArrangedSubview(hero)
+        heroColumn.addArrangedSubview(errorBanner)
+
+        pageRow.axis = .vertical
+        pageRow.alignment = .fill
+        pageRow.spacing = Theme.Space.xxl
+        pageRow.addArrangedSubview(heroColumn)
+        pageRow.addArrangedSubview(recentStack)
+
+        scrollView.column.addArrangedSubview(pageRow)
+    }
+
+    /// The width the page's cards get after the margins, capped the way the scroll view caps its column.
+    private var pageWidth: CGFloat {
+        let safeWidth = view.safeAreaLayoutGuide.layoutFrame.width
+        let width = safeWidth - 2 * Theme.Space.xl
+        return min(max(0, width), Self.pageMaxWidth)
+    }
+
+    /// Side by side where a short pane can hold two readable columns, the balance card's own button
+    /// beside its number where it cannot, and one stacked column on the cover and on a tall page,
+    /// every pass and every fold.
+    private func applyPageLayout() {
+        let width = pageWidth
+        guard width > 0 else { return }
+        let isAccessibilitySize = traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        let isTall = view.bounds.height > Self.tallPageHeight
+        let sideBySide = !isAccessibilitySize && !isTall && width >= Self.sideBySideMinWidth && !recentStack.isHidden
+        let compact = !isAccessibilitySize && !sideBySide && width >= Self.compactHeroMinWidth
+
+        if sideBySide != pageIsSideBySide {
+            pageIsSideBySide = sideBySide
+            pageRow.axis = sideBySide ? .horizontal : .vertical
+            pageRow.alignment = sideBySide ? .top : .fill
+            pageRow.spacing = sideBySide ? Theme.Space.xl : Theme.Space.xxl
+            NSLayoutConstraint.deactivate(heroColumnConstraints)
+            let share = heroColumn.widthAnchor.constraint(equalTo: pageRow.widthAnchor, multiplier: Self.heroWidthShare)
+            share.priority = UILayoutPriority(999)
+            heroColumnConstraints = sideBySide ? [
+                share,
+                heroColumn.widthAnchor.constraint(greaterThanOrEqualToConstant: Self.heroMinWidth),
+                heroColumn.widthAnchor.constraint(lessThanOrEqualToConstant: Self.heroMaxWidth),
+            ] : []
+            NSLayoutConstraint.activate(heroColumnConstraints)
+        }
+
+        hero.setCompact(compact)
     }
 
     private func setupErrorBanner() {
@@ -348,7 +404,9 @@ class CreditsMainViewController: UIViewController {
     }
 
     private func updateRecentTransactions(_ transactions: [CreditTransaction]) {
+        let wasHidden = recentStack.isHidden
         recentStack.isHidden = transactions.isEmpty
+        if wasHidden != recentStack.isHidden { view.setNeedsLayout() }
         recentRowsHost.subviews.forEach { $0.removeFromSuperview() }
         guard !transactions.isEmpty else { return }
 
@@ -416,6 +474,9 @@ private final class BalanceHeroView: UIView {
     private let freshnessLabel = UILabel()
     private let summaryStack = UIStackView()
     private let skeleton = UIStackView()
+    private let content = UIStackView()
+    private let contentSpacer = UIView()
+    private var isCompact = false
 
     func setAmount(_ amount: Int?, animated: Bool) {
         amountLabel.setValue(amount, placeholder: "–", format: BalanceHeroView.format, animated: animated)
@@ -496,6 +557,17 @@ private final class BalanceHeroView: UIView {
         amountRow.axis = axis
         amountRow.alignment = isAccessibilitySize ? .leading : .lastBaseline
         amountSpacer.isHidden = isAccessibilitySize
+    }
+
+    /// On a wide, short pane the store button sits beside the balance, so the card gives the height it
+    /// saves back to the activity below it; on a narrow pane the button stays under the number, full
+    /// width, where its words never run out of room.
+    func setCompact(_ compact: Bool) {
+        guard compact != isCompact else { return }
+        isCompact = compact
+        content.axis = compact ? .horizontal : .vertical
+        content.alignment = compact ? .center : .fill
+        buyButton.setContentHuggingPriority(compact ? .required : .defaultLow, for: .horizontal)
     }
 
     func setLoading(_ loading: Bool) {
@@ -591,9 +663,20 @@ private final class BalanceHeroView: UIView {
         summaryStack.setCustomSpacing(Theme.Space.md, after: pills)
         summaryStack.setCustomSpacing(Theme.Space.sm, after: captionLabel)
 
-        let content = UIStackView(arrangedSubviews: [summaryStack, buyButton])
+        contentSpacer.setContentHuggingPriority(.defaultLow, for: .vertical)
+        contentSpacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        contentSpacer.isUserInteractionEnabled = false
+        contentSpacer.hideFromAccessibility()
+        buyButton.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        buyButton.setContentCompressionResistancePriority(.required, for: .horizontal)
+
+        content.addArrangedSubview(summaryStack)
+        content.addArrangedSubview(contentSpacer)
+        content.addArrangedSubview(buyButton)
         content.axis = .vertical
+        content.alignment = .fill
         content.spacing = Theme.Space.xl
+        content.setCustomSpacing(0, after: contentSpacer)
         content.translatesAutoresizingMaskIntoConstraints = false
         clip.addSubview(content)
         content.pinEdges(to: clip, insets: UIEdgeInsets(top: Theme.Space.xl, left: Theme.Space.xxl, bottom: Theme.Space.xxl, right: Theme.Space.xxl))

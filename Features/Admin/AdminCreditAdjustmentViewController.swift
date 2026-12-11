@@ -7,6 +7,7 @@ class AdminCreditAdjustmentViewController: UIViewController {
     
     private let searchBar = UISearchBar()
     private let tableView = UITableView()
+    private let visibleArea = UILayoutGuide()
     private let loadingView = UIActivityIndicatorView(style: .large)
     private let promptStateView = StateView(
         symbol: "magnifyingglass",
@@ -82,31 +83,37 @@ class AdminCreditAdjustmentViewController: UIViewController {
     }
     
     private func setupConstraints() {
+        view.addLayoutGuide(visibleArea)
         NSLayoutConstraint.activate([
             searchBar.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            searchBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            searchBar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            searchBar.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            searchBar.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             
             tableView.topAnchor.constraint(equalTo: searchBar.bottomAnchor),
-            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            tableView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            tableView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            tableView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
             
-            loadingView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            loadingView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            visibleArea.topAnchor.constraint(equalTo: searchBar.bottomAnchor),
+            visibleArea.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
+            visibleArea.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            visibleArea.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             
-            promptStateView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            promptStateView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            loadingView.centerXAnchor.constraint(equalTo: visibleArea.centerXAnchor),
+            loadingView.centerYAnchor.constraint(equalTo: visibleArea.centerYAnchor),
+            
+            promptStateView.centerXAnchor.constraint(equalTo: visibleArea.centerXAnchor),
+            promptStateView.centerYAnchor.constraint(equalTo: visibleArea.centerYAnchor),
             promptStateView.leadingAnchor.constraint(greaterThanOrEqualTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 32),
             promptStateView.trailingAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -32),
 
-            noResultsStateView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            noResultsStateView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            noResultsStateView.centerXAnchor.constraint(equalTo: visibleArea.centerXAnchor),
+            noResultsStateView.centerYAnchor.constraint(equalTo: visibleArea.centerYAnchor),
             noResultsStateView.leadingAnchor.constraint(greaterThanOrEqualTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 32),
             noResultsStateView.trailingAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -32),
             
-            errorView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            errorView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            errorView.centerXAnchor.constraint(equalTo: visibleArea.centerXAnchor),
+            errorView.centerYAnchor.constraint(equalTo: visibleArea.centerYAnchor),
             errorView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 32),
             errorView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -32)
         ])
@@ -373,14 +380,20 @@ final class AdminAdjustmentFormViewController: UIViewController {
     private let repository: AdminRepositoryProtocol
     private let haptics = HapticManager.shared
 
+    private static let contentMaximumWidth: CGFloat = 560
+
     private let summaryLabel = UILabel()
     private let directionControl = UISegmentedControl(items: [String(localized: "Add"), String(localized: "Remove")])
     private let amountField = UITextField()
     private let reasonField = UITextField()
     private let errorLabel = UILabel()
     private let spinner = UIActivityIndicatorView(style: .medium)
+    private let scrollView = UIScrollView()
+    private let contentStack = UIStackView()
+    private let fieldStack = UIStackView()
     private var adjustButton: UIBarButtonItem!
     private var isSubmitting = false
+    private var fieldsAreSideBySide = false
 
     init(user: UserSearchResult, repository: AdminRepositoryProtocol) {
         self.user = user
@@ -403,9 +416,10 @@ final class AdminAdjustmentFormViewController: UIViewController {
     }
 
     private func setupNavigation() {
-        navigationItem.leftBarButtonItem = UIBarButtonItem(systemItem: .cancel, primaryAction: UIAction { [weak self] _ in
+        let cancelButton = UIBarButtonItem(systemItem: .cancel, primaryAction: UIAction { [weak self] _ in
             self?.dismiss(animated: true)
         })
+        navigationItem.leftBarButtonItem = cancelButton
         adjustButton = UIBarButtonItem(title: String(localized: "Adjust"), primaryAction: UIAction { [weak self] _ in
             self?.submit()
         })
@@ -413,6 +427,8 @@ final class AdminAdjustmentFormViewController: UIViewController {
             adjustButton.style = .prominent
         }
         navigationItem.rightBarButtonItem = adjustButton
+        VerticalBar.rank(adjustButton, .keep)
+        VerticalBar.rank(cancelButton, .keep)
     }
 
     private func setupFields() {
@@ -452,28 +468,66 @@ final class AdminAdjustmentFormViewController: UIViewController {
     }
 
     private func setupLayout() {
-        let scrollView = UIScrollView()
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         scrollView.keyboardDismissMode = .interactive
-        let stack = UIStackView(arrangedSubviews: [summaryLabel, directionControl, amountField, reasonField, errorLabel])
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        stack.axis = .vertical
-        stack.spacing = Theme.Space.lg
-        stack.layoutMargins = UIEdgeInsets(top: Theme.Space.lg, left: Theme.Space.xl, bottom: Theme.Space.lg, right: Theme.Space.xl)
-        stack.isLayoutMarginsRelativeArrangement = true
+
+        contentStack.translatesAutoresizingMaskIntoConstraints = false
+        contentStack.axis = .vertical
+        contentStack.spacing = Theme.Space.lg
+        contentStack.isLayoutMarginsRelativeArrangement = true
+        contentStack.layoutMargins = UIEdgeInsets(top: Theme.Space.lg, left: 0, bottom: Theme.Space.xxl, right: 0)
+
+        fieldStack.translatesAutoresizingMaskIntoConstraints = false
+        fieldStack.axis = .vertical
+        fieldStack.spacing = Theme.Space.lg
+        fieldStack.addArrangedSubview(amountField)
+        fieldStack.addArrangedSubview(reasonField)
+        [summaryLabel, directionControl, fieldStack, errorLabel].forEach {
+            contentStack.addArrangedSubview($0)
+        }
+
         view.addSubview(scrollView)
-        scrollView.addSubview(stack)
+        scrollView.addSubview(contentStack)
+        let width = contentStack.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor, constant: -2 * Theme.Space.xl)
+        width.priority = .defaultHigh
         NSLayoutConstraint.activate([
             scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
             scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
-            stack.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
-            stack.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
-            stack.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
-            stack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
-            stack.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor)
+            scrollView.contentLayoutGuide.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor),
+            contentStack.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
+            contentStack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
+            contentStack.centerXAnchor.constraint(equalTo: scrollView.frameLayoutGuide.centerXAnchor),
+            contentStack.widthAnchor.constraint(lessThanOrEqualToConstant: Self.contentMaximumWidth),
+            contentStack.leadingAnchor.constraint(greaterThanOrEqualTo: scrollView.contentLayoutGuide.leadingAnchor),
+            contentStack.trailingAnchor.constraint(lessThanOrEqualTo: scrollView.contentLayoutGuide.trailingAnchor),
+            width
         ])
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        applyFieldLayout()
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        applyFieldLayout()
+    }
+
+    /// Puts the amount and the reason on one line once the form has a wide pane, and keeps them
+    /// stacked on the cover so each field and the error line stay above the keyboard.
+    private func applyFieldLayout() {
+        let width = contentStack.bounds.width
+        guard width > 0 else { return }
+        let sideBySide = width >= AdminLayout.sideBySideMinimumWidth
+            && !traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        guard sideBySide != fieldsAreSideBySide else { return }
+        fieldsAreSideBySide = sideBySide
+        fieldStack.axis = sideBySide ? .horizontal : .vertical
+        fieldStack.distribution = sideBySide ? .fillEqually : .fill
+        fieldStack.alignment = .fill
     }
 
     private var signedAmount: Int? {

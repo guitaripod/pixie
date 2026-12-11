@@ -108,7 +108,10 @@ final class ChatTopBar: UIView {
     var onCredits: (() -> Void)?
     var onGallery: (() -> Void)?
     var onSettings: (() -> Void)?
+    var onShowSidebar: (() -> Void)?
 
+    private let sidebarButton = GlassButton(symbol: "sidebar.left", accessibilityLabel: String(localized: "Show Sidebar"))
+    private let leadingStack = UIStackView()
     private let wordmarkLabel = UILabel()
     private let newChatButton = GlassButton(symbol: "sparkles", title: String(localized: " New").trimmingCharacters(in: .whitespaces), accessibilityLabel: String(localized: "New Chat"))
     private let newChatIconButton = GlassButton(symbol: "sparkles", accessibilityLabel: String(localized: "New Chat"))
@@ -184,6 +187,14 @@ final class ChatTopBar: UIView {
         settingsButton.accessibilityValue = isAdmin ? String(localized: "Admin") : nil
     }
 
+    /// Offers the way back to the sidebar while the split view has put it away. The system draws
+    /// that button in the detail's navigation bar, which the chat hides to draw this bar instead.
+    func setShowsSidebarReveal(_ shows: Bool) {
+        guard sidebarButton.isHidden != !shows else { return }
+        sidebarButton.isHidden = !shows
+        applyAccessibilityElements()
+    }
+
     private var usesCompactLeading: Bool {
         traitCollection.preferredContentSizeCategory.isAccessibilityCategory
     }
@@ -196,16 +207,18 @@ final class ChatTopBar: UIView {
         wordmarkLabel.textColor = Theme.Color.ink
         wordmarkLabel.numberOfLines = 1
         wordmarkLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-        addSubview(wordmarkLabel)
-        addSubview(newChatButton)
-        addSubview(newChatIconButton)
+        wordmarkLabel.setContentHuggingPriority(.defaultLow, for: .horizontal)
+
+        leadingStack.axis = .horizontal
+        leadingStack.alignment = .center
+        leadingStack.spacing = Theme.Space.sm
+        leadingStack.translatesAutoresizingMaskIntoConstraints = false
+        [sidebarButton, wordmarkLabel, newChatButton, newChatIconButton].forEach(leadingStack.addArrangedSubview)
+        sidebarButton.isHidden = true
+        addSubview(leadingStack)
         NSLayoutConstraint.activate([
-            wordmarkLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Theme.Space.sm),
-            wordmarkLabel.centerYAnchor.constraint(equalTo: centerYAnchor),
-            newChatButton.leadingAnchor.constraint(equalTo: leadingAnchor),
-            newChatButton.centerYAnchor.constraint(equalTo: centerYAnchor),
-            newChatIconButton.leadingAnchor.constraint(equalTo: leadingAnchor),
-            newChatIconButton.centerYAnchor.constraint(equalTo: centerYAnchor),
+            leadingStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Theme.Space.sm),
+            leadingStack.centerYAnchor.constraint(equalTo: centerYAnchor),
         ])
     }
 
@@ -222,14 +235,14 @@ final class ChatTopBar: UIView {
             trailingStack.trailingAnchor.constraint(equalTo: trailingAnchor),
             trailingStack.topAnchor.constraint(equalTo: topAnchor),
             trailingStack.bottomAnchor.constraint(equalTo: bottomAnchor),
-            wordmarkLabel.trailingAnchor.constraint(lessThanOrEqualTo: trailingStack.leadingAnchor, constant: -Theme.Space.sm),
-            newChatButton.trailingAnchor.constraint(lessThanOrEqualTo: trailingStack.leadingAnchor, constant: -Theme.Space.sm),
+            leadingStack.trailingAnchor.constraint(lessThanOrEqualTo: trailingStack.leadingAnchor, constant: -Theme.Space.sm),
         ])
     }
 
     private func setupActions() {
         newChatButton.addAction(UIAction { [weak self] _ in self?.onNewChat?() }, for: .touchUpInside)
         newChatIconButton.addAction(UIAction { [weak self] _ in self?.onNewChat?() }, for: .touchUpInside)
+        sidebarButton.addAction(UIAction { [weak self] _ in self?.onShowSidebar?() }, for: .touchUpInside)
         creditPill.onTap = { [weak self] in self?.onCredits?() }
         galleryButton.addAction(UIAction { [weak self] _ in self?.onGallery?() }, for: .touchUpInside)
         settingsButton.addAction(UIAction { [weak self] _ in self?.onSettings?() }, for: .touchUpInside)
@@ -238,7 +251,12 @@ final class ChatTopBar: UIView {
     private func setupAccessibility() {
         wordmarkLabel.isAccessibilityElement = true
         wordmarkLabel.accessibilityTraits = .header
-        accessibilityElements = [wordmarkLabel, newChatButton, newChatIconButton, creditPill, galleryButton, settingsButton]
+        applyAccessibilityElements()
+    }
+
+    private func applyAccessibilityElements() {
+        accessibilityElements = [sidebarButton, wordmarkLabel, newChatButton, newChatIconButton, creditPill, galleryButton, settingsButton]
+            .filter { !$0.isHidden }
     }
 
     private func applyLeadingStyle() {
@@ -248,12 +266,50 @@ final class ChatTopBar: UIView {
         newChatIconButton.isHidden = leadingStyle != .newChat || !compact
         applyLeadingAlpha()
         wordmarkLabel.isAccessibilityElement = !wordmarkLabel.isHidden
-        accessibilityElements = [wordmarkLabel, newChatButton, newChatIconButton, creditPill, galleryButton, settingsButton].filter { !$0.isHidden }
+        applyAccessibilityElements()
     }
 
     private func applyLeadingAlpha() {
         wordmarkLabel.alpha = 1
         newChatButton.alpha = 1
         newChatIconButton.alpha = 1
+    }
+}
+
+/// The canvas wash the transcript dissolves into under the top bar: solid where the bar stands and
+/// for a moment below it, then a short soft edge. The rows scrolling up — a result's Save and Share
+/// capsules — are gone before they reach the bar instead of ghosting through a half-transparent gap.
+final class TranscriptTopFade: UIView {
+    override class var layerClass: AnyClass { CAGradientLayer.self }
+
+    private var gradientLayer: CAGradientLayer { layer as! CAGradientLayer }
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        translatesAutoresizingMaskIntoConstraints = false
+        isUserInteractionEnabled = false
+        isAccessibilityElement = false
+        gradientLayer.startPoint = CGPoint(x: 0.5, y: 0)
+        gradientLayer.endPoint = CGPoint(x: 0.5, y: 1)
+        gradientLayer.locations = [0, 0.5, 0.78, 1]
+        applyColors()
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        applyColors()
+    }
+
+    private func applyColors() {
+        let canvas = Theme.Color.canvas.resolvedColor(with: traitCollection)
+        gradientLayer.colors = [
+            canvas.cgColor,
+            canvas.cgColor,
+            canvas.withAlphaComponent(0.92).cgColor,
+            canvas.withAlphaComponent(0).cgColor
+        ]
     }
 }

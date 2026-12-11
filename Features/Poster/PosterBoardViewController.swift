@@ -139,7 +139,12 @@ final class PosterBoardViewController: UIViewController {
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         scrollView.alwaysBounceVertical = true
         view.addSubview(scrollView)
-        scrollView.pinEdges(to: view)
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(equalTo: view.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+        ])
 
         posterView.contentMode = .scaleAspectFit
         posterView.backgroundColor = UIColor(hex: 0x07050C)
@@ -233,15 +238,22 @@ final class PosterBoardViewController: UIViewController {
         }
     }
 
-    /// A wide window (an iPad in landscape, a large split) puts the poster beside its controls, filling the height,
-    /// instead of shrinking it above them; a phone or a narrow window keeps one column.
+    /// A window wider than it is tall puts the poster beside its controls, filling the height, instead of
+    /// shrinking it above them; the controls column takes the narrowest share that keeps its buttons whole,
+    /// so the poster stays as large as the remaining width allows. A phone, a narrow window or an
+    /// accessibility text size keeps one column.
     private func applyArrangement() {
         let size = view.bounds.size
-        let wide = traitCollection.horizontalSizeClass == .regular && size.width > size.height && size.width >= 900
+        let safeWidth = view.safeAreaLayoutGuide.layoutFrame.width
+        let wide = size.width > size.height && safeWidth >= 560 && !traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        if wide {
+            let columnWidth = max(0, safeWidth - Theme.Space.xl * 2)
+            controlsWidth?.constant = min(Theme.Width.button, max(280, columnWidth * 0.4))
+        }
         guard wide != sideBySide || outer.axis == (wide ? .vertical : .horizontal) else { return }
         sideBySide = wide
         outer.axis = wide ? .horizontal : .vertical
-        outer.alignment = wide ? .center : .fill
+        outer.alignment = wide ? .top : .fill
         outer.spacing = wide ? Theme.Space.xxxl : Theme.Space.lg
         widthLimit?.constant = wide ? Theme.Width.grid : Theme.Width.form
         tallInColumn?.isActive = !wide

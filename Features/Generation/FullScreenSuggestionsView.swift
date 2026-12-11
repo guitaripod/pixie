@@ -283,10 +283,19 @@ class FullScreenSuggestionsView: UIView {
         let hasSample = editSectionItems.contains { $0.marker == Self.sampleTileItem }
         return isCompactHeight && hasSample && min(width, Theme.Width.form) >= Self.compactSideBySideWidth
     }
+
+    /// A pane wide enough for the drop zone to stand as a banner instead of a 16:9 letterbox, so
+    /// the sample card and the poster stay above the composer.
+    private var usesWideDropZone: Bool {
+        guard !isCompactHeight else { return false }
+        let metrics = Metrics(width: collectionView.bounds.width, traits: collectionView.traitCollection, maxWidth: Theme.Width.form)
+        return metrics.contentWidth >= PhotoDropZoneCell.wideMinimumWidth
+    }
     private func createEditImageSection(environment: NSCollectionLayoutEnvironment) -> NSCollectionLayoutSection {
         let metrics = Metrics(environment, maxWidth: Theme.Width.form)
         let compact = isCompactHeight
         let sideBySide = sharesRowWithSample
+        let wideHero = !compact && metrics.contentWidth >= PhotoDropZoneCell.wideMinimumWidth
         let group: NSCollectionLayoutGroup
         if sideBySide {
             let gap = Theme.Space.md
@@ -302,11 +311,14 @@ class FullScreenSuggestionsView: UIView {
                     height = SampleTileCell.height(forWidth: metrics.contentWidth)
                 } else if item.marker == Self.selectedPhotoItem {
                     height = SelectedPhotoCell.height(forWidth: metrics.contentWidth, compact: compact)
+                } else if wideHero {
+                    height = PhotoDropZoneCell.wideHeight
                 } else {
                     height = compact ? PhotoDropZoneCell.compactRowHeight : metrics.contentWidth * 9 / 16
                 }
                 let isDropZone = item.marker == Self.addImageItem
-                return NSCollectionLayoutItem(layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: isDropZone && !compact ? .estimated(height) : .absolute(height)))
+                let dimension: NSCollectionLayoutDimension = isDropZone && !compact && !wideHero ? .estimated(height) : .absolute(height)
+                return NSCollectionLayoutItem(layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: dimension))
             }
             let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .estimated(240))
             group = NSCollectionLayoutGroup.vertical(layoutSize: groupSize, subitems: items) // duo-audit:ignore vertical group: the hero card and the sample card stack on top of each other
@@ -497,7 +509,11 @@ class FullScreenSuggestionsView: UIView {
                     return cell
                 }
                 let dropZone = collectionView.dequeueReusableCell(withReuseIdentifier: PhotoDropZoneCell.reuseIdentifier, for: indexPath) as! PhotoDropZoneCell
-                dropZone.configure(compact: self.isCompactHeight, stacksVertically: self.sharesRowWithSample && !self.isVeryShort)
+                dropZone.configure(
+                    compact: self.isCompactHeight,
+                    stacksVertically: self.sharesRowWithSample && !self.isVeryShort,
+                    wide: self.usesWideDropZone
+                )
                 return dropZone
             case .feature:
                 return collectionView.dequeueReusableCell(withReuseIdentifier: PosterBannerCell.reuseIdentifier, for: indexPath)

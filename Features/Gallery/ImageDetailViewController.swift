@@ -45,6 +45,12 @@ final class ImageDetailViewController: UIViewController {
     private var isSideBySide = false
     private var stageTrailingConstraint: NSLayoutConstraint!
     private var sheetLeadingConstraint: NSLayoutConstraint!
+    private var sheetFullWidthConstraint: NSLayoutConstraint!
+    private var sheetSafeTrailingConstraint: NSLayoutConstraint!
+    private var contentLeadingConstraint: NSLayoutConstraint!
+    private var contentTrailingConstraint: NSLayoutConstraint!
+    private var contentSafeCentreConstraint: NSLayoutConstraint!
+    private var contentCardCentreConstraint: NSLayoutConstraint!
     private var closeTrailingConstraint: NSLayoutConstraint!
     private var closeLeadingConstraint: NSLayoutConstraint!
     private let topGrabber = UIView()
@@ -163,9 +169,11 @@ final class ImageDetailViewController: UIViewController {
         sheetScrollView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(sheetScrollView)
         sheetLeadingConstraint = sheetScrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor)
+        sheetFullWidthConstraint = sheetScrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+        sheetSafeTrailingConstraint = sheetScrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)
+        sheetSafeTrailingConstraint.isActive = true
         NSLayoutConstraint.activate([
             sheetScrollView.topAnchor.constraint(equalTo: view.topAnchor),
-            sheetScrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             sheetScrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             sheetLeadingConstraint,
         ])
@@ -215,6 +223,11 @@ final class ImageDetailViewController: UIViewController {
         let trailing = contentStack.trailingAnchor.constraint(equalTo: sheetCard.trailingAnchor, constant: -margin)
         leading.priority = .defaultHigh
         trailing.priority = .defaultHigh
+        contentLeadingConstraint = leading
+        contentTrailingConstraint = trailing
+        contentSafeCentreConstraint = contentStack.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor)
+        contentCardCentreConstraint = contentStack.centerXAnchor.constraint(equalTo: sheetCard.centerXAnchor)
+        contentSafeCentreConstraint.isActive = true
         NSLayoutConstraint.activate([
             sheetSpacer.topAnchor.constraint(equalTo: sheetScrollView.contentLayoutGuide.topAnchor),
             sheetSpacer.leadingAnchor.constraint(equalTo: sheetScrollView.contentLayoutGuide.leadingAnchor),
@@ -240,7 +253,6 @@ final class ImageDetailViewController: UIViewController {
 
             contentStack.topAnchor.constraint(equalTo: sheetCard.topAnchor, constant: Theme.Space.xxl),
             contentStack.bottomAnchor.constraint(equalTo: sheetCard.bottomAnchor, constant: -Theme.Space.xxxl),
-            contentStack.centerXAnchor.constraint(equalTo: sheetCard.centerXAnchor),
             contentStack.widthAnchor.constraint(lessThanOrEqualToConstant: Theme.Width.form),
             contentStack.leadingAnchor.constraint(greaterThanOrEqualTo: sheetCard.leadingAnchor, constant: margin),
             contentStack.trailingAnchor.constraint(lessThanOrEqualTo: sheetCard.trailingAnchor, constant: -margin),
@@ -720,10 +732,28 @@ final class ImageDetailViewController: UIViewController {
             : [.layerMinXMinYCorner, .layerMaxXMinYCorner]
         closeTrailingConstraint.isActive = !isSideBySide
         closeLeadingConstraint.isActive = isSideBySide
+        sheetFullWidthConstraint.isActive = !isSideBySide
+        sheetSafeTrailingConstraint.isActive = isSideBySide
+        contentCardCentreConstraint.isActive = isSideBySide
+        contentSafeCentreConstraint.isActive = !isSideBySide
+        updateSheetContentInsets()
+    }
+
+    /// The sheet fills the window on the cover, but its words stop at the safe area so nothing
+    /// sits under the status column. Side by side the card already ends at that edge, so only
+    /// the card's own margin applies.
+    private func updateSheetContentInsets() {
+        guard contentLeadingConstraint != nil else { return }
+        let safeArea = view.safeAreaInsets
+        let leading = isSideBySide ? 0 : safeArea.left
+        let trailing = isSideBySide ? 0 : safeArea.right
+        contentLeadingConstraint.constant = margin + leading
+        contentTrailingConstraint.constant = -(margin + trailing)
     }
 
     override func viewSafeAreaInsetsDidChange() {
         super.viewSafeAreaInsetsDidChange()
+        updateSheetContentInsets()
         layoutStage()
     }
     

@@ -91,8 +91,9 @@ private final class ResultActionButton: UIButton {
     }
 }
 
-/// Three equal capsules that keep their titles while every title fits in its share of the
-/// row and fall back to icons alone, still spoken in full, when one would be cut short.
+/// Three capsules that keep their titles while every title fits in its share of the row, then let
+/// the row share itself out by each title's own width when only the natural sizes fit, and fall back
+/// to icons alone, still spoken in full, when even those would be cut short.
 private final class ResultActionRow: UIStackView {
     override func layoutSubviews() {
         super.layoutSubviews()
@@ -102,12 +103,22 @@ private final class ResultActionRow: UIStackView {
     private func fitTitles() {
         let buttons = arrangedSubviews.compactMap { $0 as? ResultActionButton }
         guard axis == .horizontal, bounds.width > 0, !buttons.isEmpty else {
+            setDistribution(.fillEqually)
             buttons.forEach { $0.showsTitle = true }
             return
         }
-        let share = (bounds.width - spacing * CGFloat(buttons.count - 1)) / CGFloat(buttons.count)
-        let fits = buttons.allSatisfy { $0.titledWidth <= share }
-        buttons.forEach { $0.showsTitle = fits }
+        let spacingTotal = spacing * CGFloat(buttons.count - 1)
+        let equalShare = (bounds.width - spacingTotal) / CGFloat(buttons.count)
+        let equalFits = buttons.allSatisfy { $0.titledWidth <= equalShare }
+        let naturalTotal = buttons.reduce(0) { $0 + $1.titledWidth } + spacingTotal
+        let naturalFits = naturalTotal <= bounds.width + 0.5
+        setDistribution(equalFits || !naturalFits ? .fillEqually : .fillProportionally)
+        buttons.forEach { $0.showsTitle = equalFits || naturalFits }
+    }
+
+    private func setDistribution(_ wanted: Distribution) {
+        guard distribution != wanted else { return }
+        distribution = wanted
     }
 }
 

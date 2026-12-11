@@ -46,6 +46,36 @@ class MainSplitViewController: UISplitViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         alignColumnsToFold()
+        alignTitleToContent()
+        chatViewController.setShowsSidebarReveal(isSidebarHidden)
+    }
+
+    /// Whether the sidebar is away on a window wide enough to hold it, which is when the detail
+    /// has to offer its own way back: the system's display mode button only appears in a
+    /// navigation bar, and the chat hides that bar to draw its own top one.
+    var isSidebarHidden: Bool {
+        !isCollapsed && (displayMode == .secondaryOnly || displayMode == .primaryHidden)
+    }
+
+    /// Puts the sidebar away or brings it back, the same two states the system's display mode
+    /// button walks between.
+    func setSidebarHidden(_ hidden: Bool) {
+        guard !isCollapsed else { return }
+        preferredDisplayMode = hidden ? .secondaryOnly : .oneBesideSecondary
+    }
+
+    /// The detail pane's large title sits on the same margin as the cards below it: the screen
+    /// margin, or where a screen's centred column starts once the pane is wider than that column.
+    private func alignTitleToContent(for viewController: UIViewController? = nil) {
+        guard let bar = detailNavigationController?.navigationBar else { return }
+        let shown = viewController ?? detailNavigationController.topViewController
+        let width = bar.bounds.inset(by: bar.safeAreaInsets).width
+        let margin = (shown as? TitleColumnAligned)?.titleInset(forWidth: width) ?? Theme.screenMargin(for: traitCollection)
+        var margins = bar.directionalLayoutMargins
+        guard abs(margins.leading - margin) > 0.5 || abs(margins.trailing - margin) > 0.5 else { return }
+        margins.leading = margin
+        margins.trailing = margin
+        bar.directionalLayoutMargins = margins
     }
 
     /// With the device folded like a book the sidebar fills the page left of the fold and the
@@ -79,6 +109,7 @@ class MainSplitViewController: UISplitViewController {
         chatViewController.demoMode = demoLaunch?.scenario
         #endif
         detailNavigationController = UINavigationController(rootViewController: chatViewController)
+        detailNavigationController.delegate = self
         
         setViewController(sidebarViewController, for: .primary)
         setViewController(detailNavigationController, for: .secondary)
@@ -263,3 +294,14 @@ extension MainSplitViewController {
     }
 }
 #endif
+
+extension MainSplitViewController: UINavigationControllerDelegate {
+    func navigationController(_ navigationController: UINavigationController, willShow viewController: UIViewController, animated: Bool) {
+        alignTitleToContent(for: viewController)
+    }
+}
+
+/// A detail screen laid out as a centred column, whose large title starts where that column does.
+protocol TitleColumnAligned: AnyObject {
+    func titleInset(forWidth width: CGFloat) -> CGFloat
+}

@@ -38,6 +38,7 @@ final class BackdropTextButton: UIButton {
     private func refresh() {
         var config = UIButton.Configuration.plain()
         config.title = title
+        config.titleLineBreakMode = .byWordWrapping
         config.baseForegroundColor = tint
         config.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16)
         config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in

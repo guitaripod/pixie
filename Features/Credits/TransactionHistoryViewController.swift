@@ -21,6 +21,11 @@ class TransactionHistoryViewController: UIViewController {
     private lazy var sideBar = SideBarHost(self) { [weak self] in self?.barItems() ?? [] }
 
     private static let pageSize = 50
+    private static let shortWindowHeight: CGFloat = 520
+
+    /// The margin of the day headers and the cards, narrower than the regular screen margin; the
+    /// large title takes the same inset through `TitleColumnAligned`.
+    static let rowMargin: CGFloat = Theme.Space.xl
 
     private enum ListState: Equatable {
         case loading
@@ -52,6 +57,7 @@ class TransactionHistoryViewController: UIViewController {
         guard let bar = navigationController?.navigationBar else { return }
         previousPrefersLargeTitles = bar.prefersLargeTitles
         bar.prefersLargeTitles = true
+        applyTitleDensity()
     }
 
     override func viewWillDisappear(_ animated: Bool) {
@@ -60,6 +66,19 @@ class TransactionHistoryViewController: UIViewController {
         if let previous = previousPrefersLargeTitles {
             navigationController?.navigationBar.prefersLargeTitles = previous
         }
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        applyTitleDensity()
+    }
+
+    /// Takes the large title down to the inline one on a short window, where its block would eat a
+    /// fifth of the screen the activity needs, and puts it back when the window is tall again.
+    private func applyTitleDensity() {
+        let mode: UINavigationItem.LargeTitleDisplayMode = view.bounds.height < Self.shortWindowHeight ? .never : .always
+        guard navigationItem.largeTitleDisplayMode != mode else { return }
+        navigationItem.largeTitleDisplayMode = mode
     }
 
     /// The foot of the bar: the other rooms and the store, which is where a history of edits
@@ -126,7 +145,7 @@ class TransactionHistoryViewController: UIViewController {
             skeletonHost.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
 
-        let column = ColumnContainer(in: skeletonHost, top: Theme.Space.xxl, bottom: 0)
+        let column = ColumnContainer(in: skeletonHost, top: Theme.Space.xxl, bottom: 0, margin: TransactionHistoryViewController.rowMargin)
         let stack = UIStackView()
         stack.axis = .vertical
         stack.spacing = 0
@@ -393,7 +412,7 @@ private final class DayHeaderView: UITableViewHeaderFooterView {
         contentView.backgroundColor = Theme.Color.canvas
         backgroundView = UIView()
         backgroundView?.backgroundColor = Theme.Color.canvas
-        let column = ColumnContainer(in: contentView, top: Theme.Space.lg, bottom: Theme.Space.sm)
+        let column = ColumnContainer(in: contentView, top: Theme.Space.lg, bottom: Theme.Space.sm, margin: TransactionHistoryViewController.rowMargin)
         label.translatesAutoresizingMaskIntoConstraints = false
         label.accessibilityTraits = .header
         column.addSubview(label)
@@ -549,7 +568,7 @@ class TransactionCell: UITableViewCell {
         selectionStyle = .none
         backgroundColor = .clear
         contentView.backgroundColor = .clear
-        slice = ColumnContainer(in: contentView)
+        slice = ColumnContainer(in: contentView, margin: TransactionHistoryViewController.rowMargin)
         slice.backgroundColor = Theme.Color.surface
         slice.layer.cornerRadius = Theme.Radius.lg
         slice.layer.cornerCurve = .continuous
@@ -583,5 +602,11 @@ class TransactionCell: UITableViewCell {
         isAccessibilityElement = true
         accessibilityLabel = newRow.accessibilityLabel
         accessibilityValue = newRow.accessibilityValue
+    }
+}
+
+extension TransactionHistoryViewController: TitleColumnAligned {
+    func titleInset(forWidth width: CGFloat) -> CGFloat {
+        max(Self.rowMargin, (width - Theme.Width.form) / 2)
     }
 }

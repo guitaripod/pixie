@@ -4,9 +4,14 @@ import UIKit
 final class ColumnScrollView: UIScrollView {
     let column = UIStackView()
     private var fillWidth: NSLayoutConstraint!
-    private var appliedMargin = Theme.Space.xl
+    private var appliedMargin: CGFloat
+    private let fixedMargin: CGFloat?
 
-    init(maxWidth: CGFloat = Theme.Width.form, spacing: CGFloat = Theme.Space.xxl, topInset: CGFloat = Theme.Space.lg, bottomInset: CGFloat = Theme.Space.xxxl) {
+    /// A scrolling column centred in the view: `maxWidth` at most and inset by the screen margin, or by
+    /// `margin` where the cards line up with a title the system insets itself.
+    init(maxWidth: CGFloat = Theme.Width.form, spacing: CGFloat = Theme.Space.xxl, topInset: CGFloat = Theme.Space.lg, bottomInset: CGFloat = Theme.Space.xxxl, margin: CGFloat? = nil) {
+        fixedMargin = margin
+        appliedMargin = margin ?? Theme.Space.xl
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
         alwaysBounceVertical = true
@@ -32,6 +37,7 @@ final class ColumnScrollView: UIScrollView {
 
     override func layoutSubviews() {
         super.layoutSubviews()
+        guard fixedMargin == nil else { return }
         let margin = Theme.screenMargin(for: traitCollection)
         guard margin != appliedMargin else { return }
         appliedMargin = margin
@@ -41,10 +47,14 @@ final class ColumnScrollView: UIScrollView {
 
 final class ColumnContainer: UIView {
     private var fillWidth: NSLayoutConstraint!
-    private var appliedMargin = Theme.Space.xl
+    private var appliedMargin: CGFloat
+    private let fixedMargin: CGFloat?
 
-    /// A view centred in `host`, at most `maxWidth` wide and inset by the screen margin, so list rows share the credits column.
-    init(in host: UIView, maxWidth: CGFloat = Theme.Width.form, top: CGFloat = 0, bottom: CGFloat = 0) {
+    /// A view centred in `host`, at most `maxWidth` wide and inset by the screen margin, so list rows share the
+    /// credits column, or by `margin` where the rows line up with a title the system insets itself.
+    init(in host: UIView, maxWidth: CGFloat = Theme.Width.form, top: CGFloat = 0, bottom: CGFloat = 0, margin: CGFloat? = nil) {
+        fixedMargin = margin
+        appliedMargin = margin ?? Theme.Space.xl
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
         host.addSubview(self)
@@ -64,6 +74,7 @@ final class ColumnContainer: UIView {
 
     override func layoutSubviews() {
         super.layoutSubviews()
+        guard fixedMargin == nil else { return }
         let margin = Theme.screenMargin(for: traitCollection)
         guard margin != appliedMargin else { return }
         appliedMargin = margin

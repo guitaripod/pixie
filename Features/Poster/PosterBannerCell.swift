@@ -20,7 +20,7 @@ final class PosterBannerCell: UICollectionViewCell {
 
     /// Tall enough for the text at the person's size, and for the tilted poster.
     static func height(forWidth width: CGFloat, traits: UITraitCollection) -> CGFloat {
-        let base = min(208, max(164, width * 0.46))
+        let base = min(208, max(190, width * 0.46))
         let enlarged = traits.preferredContentSizeCategory > .large
         return enlarged ? UIFontMetrics(forTextStyle: .body).scaledValue(for: base, compatibleWith: traits).rounded() : base
     }
@@ -131,6 +131,7 @@ final class PosterBannerCell: UICollectionViewCell {
         cta.setStyledText((isWaiting ? String(localized: "Finish it") : String(localized: "Make yours")) + "  →", .headline, color: UIColor(hex: 0xFFD166))
         titleLabel.numberOfLines = 1
         subtitleLabel.numberOfLines = 3
+        subtitleLabel.lineBreakMode = .byTruncatingTail
         badgeWidth?.constant = ceil(badge.intrinsicContentSize.width) + 16
         art.image = poster ?? Self.preparedArt
         accessibilityLabel = isWaiting ? String(localized: "Finish Your Poster") : String(localized: "Movie Poster, new")

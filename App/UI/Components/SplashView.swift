@@ -114,14 +114,14 @@ class SplashView: UIView {
 
         let margin = Theme.Space.xxl
         NSLayoutConstraint.activate([
-            orb.centerXAnchor.constraint(equalTo: centerXAnchor),
+            orb.centerXAnchor.constraint(equalTo: safeAreaLayoutGuide.centerXAnchor),
             orb.centerYAnchor.constraint(equalTo: centerYAnchor, constant: -Theme.Space.xxxl),
             titleLabel.topAnchor.constraint(equalTo: orb.bottomAnchor, constant: Theme.Space.xxl),
-            titleLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
+            titleLabel.centerXAnchor.constraint(equalTo: safeAreaLayoutGuide.centerXAnchor),
             titleLabel.leadingAnchor.constraint(greaterThanOrEqualTo: safeAreaLayoutGuide.leadingAnchor, constant: margin),
             titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: safeAreaLayoutGuide.trailingAnchor, constant: -margin),
             statusLabel.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: Theme.Space.md),
-            statusLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
+            statusLabel.centerXAnchor.constraint(equalTo: safeAreaLayoutGuide.centerXAnchor),
             statusLabel.leadingAnchor.constraint(greaterThanOrEqualTo: safeAreaLayoutGuide.leadingAnchor, constant: margin),
             statusLabel.trailingAnchor.constraint(lessThanOrEqualTo: safeAreaLayoutGuide.trailingAnchor, constant: -margin),
         ])

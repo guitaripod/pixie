@@ -27,6 +27,8 @@ final class GalleryPageViewController: UIViewController {
     private var skeletonSize = CGSize.zero
     
     private var dataSource: UICollectionViewDiffableDataSource<Int, ImageMetadata>!
+    private var lastLayoutSize = CGSize.zero
+    private var isCompactHeader: Bool?
     
     /// What the grid shows: everything loaded except the images waiting out their undo window,
     /// each id once even if two pages overlap after the gallery changed between requests.
@@ -67,8 +69,24 @@ final class GalleryPageViewController: UIViewController {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        let size = collectionView.bounds.size
+        if size != lastLayoutSize {
+            lastLayoutSize = size
+            updateCompactHeader()
+        }
         guard showsSkeleton, view.bounds.size != skeletonSize else { return }
         updateSnapshot()
+    }
+
+    /// The grid keeps its count and the header keeps its height when the person changes the
+    /// text size without resizing the window.
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        guard let previousTraitCollection else { return }
+        let textChanged = previousTraitCollection.preferredContentSizeCategory != traitCollection.preferredContentSizeCategory
+        let heightClassChanged = previousTraitCollection.verticalSizeClass != traitCollection.verticalSizeClass
+        guard textChanged || heightClassChanged else { return }
+        refreshHeader()
     }
 
 
@@ -79,7 +97,9 @@ final class GalleryPageViewController: UIViewController {
     
     private static func createLayout() -> UICollectionViewLayout {
         UICollectionViewCompositionalLayout { _, environment in
-            let metrics = GalleryGrid.metrics(containerWidth: environment.container.effectiveContentSize.width, traits: environment.traitCollection)
+            let container = environment.container
+            let width = container.effectiveContentSize.width
+            let metrics = GalleryGrid.metrics(containerWidth: width, traits: environment.traitCollection)
             let fraction = 1.0 / CGFloat(metrics.columns)
 
             let item = NSCollectionLayoutItem(layoutSize: NSCollectionLayoutSize(
@@ -94,7 +114,10 @@ final class GalleryPageViewController: UIViewController {
             group.interItemSpacing = .fixed(metrics.spacing)
 
             let header = NSCollectionLayoutBoundarySupplementaryItem(
-                layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .estimated(96)),
+                layoutSize: NSCollectionLayoutSize(
+                    widthDimension: .fractionalWidth(1.0),
+                    heightDimension: headerHeight(containerHeight: container.contentSize.height, traits: environment.traitCollection)
+                ),
                 elementKind: GalleryHeaderView.kind,
                 alignment: .top
             )
@@ -110,6 +133,17 @@ final class GalleryPageViewController: UIViewController {
             )
             return section
         }
+    }
+
+    /// A short window gets a header exactly as tall as its title, which keeps a whole row of
+    /// thumbnails that a generous estimate would push below the fold. Accessibility text sizes
+    /// keep the measured height, since the count line can grow past the title's.
+    private static func headerHeight(containerHeight: CGFloat, traits: UITraitCollection) -> NSCollectionLayoutDimension {
+        let isShort = GalleryGrid.showsCompactHeader(containerHeight: containerHeight, traits: traits)
+        guard isShort, !traits.preferredContentSizeCategory.isAccessibilityCategory else {
+            return .estimated(isShort ? 120 : 96)
+        }
+        return .absolute(GalleryHeaderView.compactHeight)
     }
     
     private func setupUI() {
@@ -160,8 +194,8 @@ final class GalleryPageViewController: UIViewController {
         
         NSLayoutConstraint.activate([
             emptyScrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            emptyScrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            emptyScrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            emptyScrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            emptyScrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             emptyScrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             
             holder.topAnchor.constraint(equalTo: emptyScrollView.contentLayoutGuide.topAnchor),
@@ -225,9 +259,8 @@ final class GalleryPageViewController: UIViewController {
     }
     
     private func configure(header: GalleryHeaderView) {
-        let metrics = GalleryGrid.metrics(containerWidth: collectionView.bounds.width, traits: traitCollection)
-        let padding = metrics.insets.left == 0 ? Theme.screenMargin(for: traitCollection) : 0
-        header.configure(count: showsSkeleton ? nil : headerCount, horizontalPadding: padding, isShort: traitCollection.verticalSizeClass == .compact)
+        let isShort = GalleryGrid.showsCompactHeader(containerHeight: collectionView.bounds.height, traits: traitCollection)
+        header.configure(count: showsSkeleton ? nil : headerCount, isShort: isShort)
     }
     
     /// The number in the "N images" line: the server's total when it is known, less the images
@@ -238,10 +271,25 @@ final class GalleryPageViewController: UIViewController {
         return max(shown, serverTotal - hiddenIDs.count)
     }
     
-    private func refreshHeader() {
+    /// Re-reads the count and the short-window shape on the header the grid is showing.
+    private func configureVisibleHeader() {
         let header = collectionView.supplementaryView(forElementKind: GalleryHeaderView.kind, at: IndexPath(item: 0, section: 0))
         guard let header = header as? GalleryHeaderView else { return }
         configure(header: header)
+    }
+
+    /// Crossing into a window short enough for the compact header changes the height the layout
+    /// gives the header, so the grid has to be measured again before the header is told about it.
+    private func updateCompactHeader() {
+        let compact = GalleryGrid.showsCompactHeader(containerHeight: collectionView.bounds.height, traits: traitCollection)
+        guard compact != isCompactHeader else { return }
+        isCompactHeader = compact
+        configureVisibleHeader()
+        collectionView.collectionViewLayout.invalidateLayout()
+    }
+
+    private func refreshHeader() {
+        configureVisibleHeader()
         collectionView.collectionViewLayout.invalidateLayout()
     }
     
@@ -729,18 +777,43 @@ enum GalleryGrid {
         let insets: UIEdgeInsets
     }
 
-    /// Side gutters only come once the grid is wider than a phone-class pane; narrower panes,
-    /// such as the inner display of a foldable beside a sidebar, give the thumbnails the whole width.
-    static let gutterMinimumWidth: CGFloat = 690
     static let bottomInset: CGFloat = 96
     static let titleScrollThreshold: CGFloat = 40
 
+    /// The margin the grid and its header share on each side, so the first thumbnail starts on
+    /// the title's leading edge and the last one stops short of the window instead of running
+    /// into its edge. It comes from the screen's own margin, which follows the width class.
     static func metrics(containerWidth: CGFloat, traits: UITraitCollection) -> Metrics {
-        let layout = AdaptiveLayout(traitCollection: traits)
-        let insets = containerWidth < gutterMinimumWidth ? UIEdgeInsets.zero : layout.contentInsets
-        let columns = layout.galleryColumns(containerWidth: containerWidth - insets.left - insets.right)
-        return Metrics(columns: columns, spacing: 1, insets: insets)
+        let margin = Theme.screenMargin(for: traits)
+        let columns = columnCount(forContentWidth: max(0, containerWidth - 2 * margin), traits: traits)
+        return Metrics(
+            columns: columns,
+            spacing: 1,
+            insets: UIEdgeInsets(top: 0, left: margin, bottom: bottomInset, right: margin)
+        )
     }
+
+    /// Thumbnails stay near the width a finger covers: a short, wide window packs more of them
+    /// into the same width, while a narrow one keeps three. A regular pane rounds up to an even
+    /// count so the book pose's fold falls between two columns rather than through one, and a
+    /// page that is only a few columns wide keeps its two.
+    static func columnCount(forContentWidth width: CGFloat, traits: UITraitCollection) -> Int {
+        if traits.horizontalSizeClass == .compact {
+            return max(3, Int((width / compactCellWidth).rounded()))
+        }
+        let fitted = max(2, Int((width / regularCellWidth).rounded()))
+        return fitted % 2 == 0 ? fitted : fitted + 1
+    }
+
+    /// Whether the window is too short to spend a full-size header on the grid. The navigation
+    /// bar already carries the title once the header has scrolled away.
+    static func showsCompactHeader(containerHeight: CGFloat, traits: UITraitCollection) -> Bool {
+        traits.verticalSizeClass == .compact || containerHeight < compactHeaderWindowHeight
+    }
+
+    private static let compactCellWidth: CGFloat = 128
+    private static let regularCellWidth: CGFloat = 150
+    private static let compactHeaderWindowHeight: CGFloat = 480
 }
 
 private extension ImageMetadata {

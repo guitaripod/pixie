@@ -422,7 +422,7 @@ private final class ConsentDetailsViewController: UIViewController {
         stack.setCustomSpacing(Theme.Space.xxl, after: bodyLabel)
         stack.translatesAutoresizingMaskIntoConstraints = false
 
-        CenteredScrollContent.make(containing: stack, in: view, horizontalInset: Theme.Space.xxl)
+        CenteredScrollContent.make(containing: stack, in: view, horizontalInset: Theme.Space.xxl, maxContentWidth: Theme.Width.form)
         for wide in [titleLabel, bodyLabel, doneButton] {
             wide.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
         }
@@ -683,9 +683,10 @@ private final class OnboardingPageContentViewController: UIViewController {
         bodyLabel.setStyledText(page.body, .callout, color: Theme.Color.onBackdropSecondary, alignment: alignment)
     }
 
-    /// Short windows put the picture beside the words, so nothing has to scroll or overlap.
+    /// Short windows put the picture beside the words, so nothing has to scroll or overlap, and a
+    /// wide window does the same rather than leaving a phone column in the middle of the display.
     private func applyLayoutMode() {
-        let sideBySide = OnboardingViewController.isShort(containerSize) && !traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        let sideBySide = wantsSideBySide
         guard sideBySide != isSideBySide else { return }
         isSideBySide = sideBySide
         stack.axis = sideBySide ? .horizontal : .vertical
@@ -696,6 +697,11 @@ private final class OnboardingPageContentViewController: UIViewController {
         cardPreferredWidth?.priority = sideBySide ? UILayoutPriority(900) : .defaultHigh
         stackMaxWidth.constant = sideBySide ? Self.sideBySideContentWidth : Self.portraitContentWidth
         applyTextAlignment()
+    }
+
+    private var wantsSideBySide: Bool {
+        guard !traitCollection.preferredContentSizeCategory.isAccessibilityCategory else { return false }
+        return OnboardingViewController.isShort(containerSize) || containerSize.width >= Self.sideBySideMinWidth
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -741,14 +747,21 @@ private final class OnboardingPageContentViewController: UIViewController {
     }
 
     /// The card takes a share of the window's height, so it shrinks on short phones and
-    /// windows instead of pushing the title and the body off the screen.
+    /// windows instead of pushing the title and the body off the screen, and grows beside the
+    /// words on the inner display where the page has the room for it.
     private func scaleCardToWindow() {
         let share = page.showsConsent ? Self.consentCardHeightShare : Self.cardHeightShare
         let height = isSideBySide
-            ? min(Self.maxSideBySideCardHeight, max(Self.minCardHeight, view.bounds.height - 2 * Theme.Space.md))
+            ? min(sideBySideCardCap, max(Self.minCardHeight, view.bounds.height - 2 * Theme.Space.xl))
             : min(Self.maxCardHeight, max(Self.minCardHeight, windowHeight * share))
         guard abs((cardHeightCap?.constant ?? 0) - height) > 0.5 else { return }
         cardHeightCap?.constant = height
+    }
+
+    /// A phone turned on its side has only the page's own height to fill, while the inner
+    /// display has most of a tablet window.
+    private var sideBySideCardCap: CGFloat {
+        OnboardingViewController.isShort(containerSize) ? Self.maxShortSideBySideCardHeight : Self.maxWideSideBySideCardHeight
     }
 
     /// The consent page needs the room its summary takes, so its picture gives way whenever
@@ -759,9 +772,11 @@ private final class OnboardingPageContentViewController: UIViewController {
     }
 
     static let shortWindowHeight: CGFloat = 560
+    private static let sideBySideMinWidth: CGFloat = 700
     private static let portraitContentWidth: CGFloat = 520
     private static let sideBySideContentWidth: CGFloat = 880
-    private static let maxSideBySideCardHeight: CGFloat = 250
+    private static let maxShortSideBySideCardHeight: CGFloat = 250
+    private static let maxWideSideBySideCardHeight: CGFloat = 400
     private static let minimumHeightForConsentCard: CGFloat = 700
     private static let maxCardWidth: CGFloat = 400
     private static let cardAspect: CGFloat = 0.8

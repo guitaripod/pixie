@@ -35,6 +35,9 @@ nonisolated enum DemoMode: String {
     case posterpaint
     case postertaste
     case posterunlock
+    case about
+    case preview
+    case admin
 
     static var current: DemoMode? {
         guard let raw = ProcessInfo.processInfo.environment["PX_DEMO"] else { return nil }
@@ -426,6 +429,18 @@ enum DemoRootBuilder {
             return split(DemoLaunch(scenario: .fresh) { split, _ in DemoPoster.presentBoard(from: split, painting: false, taste: true) })
         case .posterunlock:
             return split(DemoLaunch(scenario: .fresh) { split, _ in DemoPoster.presentBoard(from: split, painting: false, taste: true, store: true) })
+        case .about:
+            return split(DemoLaunch(section: .settings) { _, navigation in
+                navigation.pushViewController(AboutSettings.makeViewController(), animated: false)
+            })
+        case .preview:
+            return split(DemoLaunch(section: .gallery) { split, _ in
+                let preview = ImagePreviewViewController(image: DemoMode.image("demo_figurine"))
+                preview.modalPresentationStyle = .fullScreen
+                split.present(preview, animated: false)
+            })
+        case .admin:
+            return split(DemoLaunch(section: .admin))
         }
     }
 

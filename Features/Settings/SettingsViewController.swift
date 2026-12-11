@@ -7,6 +7,8 @@ import UIKit
 class SettingsViewController: UIViewController {
     private static let selectableModels: [ImageModel] = [.standard, .max]
     private static let cacheSizeTimeout: UInt64 = 10_000_000_000
+    private static let stackedAppearanceWidth: CGFloat = 312
+    private static let pairedModelWidth: CGFloat = 440
 
     private let column = SettingsColumnView()
     private let authenticationManager = AuthenticationManager.shared
@@ -24,7 +26,10 @@ class SettingsViewController: UIViewController {
     private var builtSignature = ""
 
     private var appearanceStack: UIStackView?
+    private var appearanceIsStacked = false
     private var appearanceTiles: [AppTheme: SettingsAppearanceTile] = [:]
+    private var modelStack: UIStackView?
+    private var modelsArePaired = false
     private var modelCards: [ImageModel: SettingsOptionCard] = [:]
     private var consentSwitch: UISwitch?
     private var consentRow: SettingsRowView?
@@ -146,16 +151,35 @@ class SettingsViewController: UIViewController {
         ].joined(separator: "|")
     }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        updateAdaptiveAxes()
+    }
+
+    /// Stacks the theme previews when the column is too narrow to draw three side by side, and
+    /// pairs the two model cards once the column has room to show them as one row.
     private func updateAdaptiveAxes() {
-        let stacked = traitCollection.preferredContentSizeCategory.isAccessibilityCategory
-        appearanceStack?.axis = stacked ? .vertical : .horizontal
-        appearanceStack?.alignment = stacked ? .fill : .top
+        let accessible = traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        let width = column.stack.bounds.width
+        let stacked = accessible || (width > 0 && width < Self.stackedAppearanceWidth)
+        if stacked != appearanceIsStacked {
+            appearanceIsStacked = stacked
+            appearanceStack?.axis = stacked ? .vertical : .horizontal
+            appearanceStack?.alignment = stacked ? .fill : .top
+        }
+        let paired = !accessible && width >= Self.pairedModelWidth
+        guard paired != modelsArePaired else { return }
+        modelsArePaired = paired
+        modelStack?.axis = paired ? .horizontal : .vertical
+        modelStack?.distribution = paired ? .fillEqually : .fill
     }
 
     private func buildContent() {
         builtSignature = accountSignature
         column.removeAllContent()
         signInButton = nil
+        appearanceIsStacked = false
+        modelsArePaired = false
 
         column.stack.addArrangedSubview(makeMidgarEntry())
         column.stack.addArrangedSubview(makeAccountSection())
@@ -304,6 +328,7 @@ class SettingsViewController: UIViewController {
         cardStack.spacing = Theme.Space.sm
         cardStack.accessibilityContainerType = .semanticGroup
         cardStack.accessibilityLabel = String(localized: "Model")
+        modelStack = cardStack
 
         let hint = SettingsLayout.footnote(String(localized: "Standard costs one edit, Max costs five. You can switch for any single edit in the composer."))
 
@@ -777,5 +802,11 @@ class SettingsViewController: UIViewController {
                 window.overrideUserInterfaceStyle = style
             }
         }
+    }
+}
+
+extension SettingsViewController: TitleColumnAligned {
+    func titleInset(forWidth width: CGFloat) -> CGFloat {
+        max(Theme.screenMargin(for: traitCollection), (width - Theme.Width.form) / 2)
     }
 }

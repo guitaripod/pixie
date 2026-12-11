@@ -101,6 +101,7 @@ final class PixieButton: UIButton {
         config.titleAlignment = .center
         config.contentInsets = NSDirectionalEdgeInsets(top: 12, leading: size.horizontalInset, bottom: 12, trailing: size.horizontalInset)
         config.title = title
+        config.titleLineBreakMode = .byWordWrapping
         config.image = symbol.flatMap { UIImage(systemName: $0, withConfiguration: UIImage.SymbolConfiguration(weight: .semibold)) }
         config.showsActivityIndicator = isLoading
         let textStyle = size.textStyle

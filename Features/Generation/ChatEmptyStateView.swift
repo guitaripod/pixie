@@ -94,14 +94,16 @@ final class StarterChipView: UIVisualEffectView {
         layer.borderColor = Theme.Color.line.resolvedColor(with: traitCollection).cgColor
     }
 
-    func measure(maxWidth: CGFloat) -> CGSize {
+    /// The size the pill asks for at `maxWidth`, wrapping its words when they do not fit on one
+    /// line; `fillsWidth` gives every pill of a grid the same cell width instead of its own.
+    func measure(maxWidth: CGFloat, fillsWidth: Bool = false) -> CGSize {
         let font = label.font ?? .preferredFont(forTextStyle: .subheadline)
         let iconSize = icon.intrinsicContentSize
         let chrome = Self.horizontalPadding * 2 + iconSize.width + Self.iconSpacing
         let available = max(1, maxWidth - chrome)
         let attributes: [NSAttributedString.Key: Any] = [.font: font]
         let singleLine = (text as NSString).size(withAttributes: attributes)
-        if ceil(singleLine.width) <= available {
+        if !fillsWidth, ceil(singleLine.width) <= available {
             setPreferredMaxLayoutWidth(ceil(singleLine.width))
             return CGSize(
                 width: ceil(chrome + singleLine.width),
@@ -130,6 +132,14 @@ final class StarterChipView: UIVisualEffectView {
 final class WrappingChipsView: UIView {
     var horizontalSpacing: CGFloat = 8
     var verticalSpacing: CGFloat = 8
+    /// How many equal columns the chips stand in. One column wraps them by their own widths, the
+    /// way a phone does; more columns give a wide pane a grid that fills it.
+    var columns = 1 {
+        didSet {
+            guard columns != oldValue else { return }
+            setNeedsLayout()
+        }
+    }
 
     private var chips: [StarterChipView] = []
     private lazy var heightConstraint: NSLayoutConstraint = {
@@ -158,16 +168,57 @@ final class WrappingChipsView: UIView {
         CGSize(width: size.width, height: layout(for: size.width, applying: false))
     }
 
-    private func chipSize(_ chip: StarterChipView, maxWidth: CGFloat) -> CGSize {
-        chip.measure(maxWidth: maxWidth)
+    private func chipSize(_ chip: StarterChipView, maxWidth: CGFloat, fillsWidth: Bool) -> CGSize {
+        chip.measure(maxWidth: maxWidth, fillsWidth: fillsWidth)
     }
 
     private func layout(for width: CGFloat, applying: Bool) -> CGFloat {
         guard width > 0, !chips.isEmpty else { return 0 }
+        guard columns > 1 else { return layoutFlow(for: width, applying: applying) }
+        return layoutColumns(for: width, applying: applying)
+    }
+
+    /// Equal cells across the row, each pill taking its cell's width so the grid lines up; the row
+    /// is as tall as its tallest pill and every cell is as tall as the pill in it.
+    private func layoutColumns(for width: CGFloat, applying: Bool) -> CGFloat {
+        let count = min(columns, chips.count)
+        let cellWidth = ((width - horizontalSpacing * CGFloat(count - 1)) / CGFloat(count)).rounded(.down)
+        guard cellWidth > 0 else { return 0 }
+        let rowCount = (chips.count + count - 1) / count
+        var sizes: [CGSize] = []
+        sizes.reserveCapacity(chips.count)
+        var rowHeights = [CGFloat](repeating: 0, count: rowCount)
+        for (index, chip) in chips.enumerated() {
+            let size = chipSize(chip, maxWidth: cellWidth, fillsWidth: true)
+            sizes.append(size)
+            rowHeights[index / count] = max(rowHeights[index / count], size.height)
+        }
+        var offsets = [CGFloat](repeating: 0, count: rowCount)
+        var y: CGFloat = 0
+        for row in 0..<rowCount {
+            offsets[row] = y
+            y += rowHeights[row] + (row == rowCount - 1 ? 0 : verticalSpacing)
+        }
+        if applying {
+            let isRTL = effectiveUserInterfaceLayoutDirection == .rightToLeft
+            for (index, chip) in chips.enumerated() {
+                let x = CGFloat(index % count) * (cellWidth + horizontalSpacing)
+                chip.frame = CGRect(
+                    x: isRTL ? width - x - cellWidth : x,
+                    y: offsets[index / count],
+                    width: cellWidth,
+                    height: sizes[index].height
+                )
+            }
+        }
+        return y
+    }
+
+    private func layoutFlow(for width: CGFloat, applying: Bool) -> CGFloat {
         var rows: [[StarterChipView]] = [[]]
         var rowWidths: [CGFloat] = [0]
         for chip in chips {
-            let chipWidth = chipSize(chip, maxWidth: width).width
+            let chipWidth = chipSize(chip, maxWidth: width, fillsWidth: false).width
             let isFirstInRow = rows[rows.count - 1].isEmpty
             let needed = isFirstInRow ? chipWidth : rowWidths[rowWidths.count - 1] + horizontalSpacing + chipWidth
             if needed > width && !isFirstInRow {
@@ -184,7 +235,7 @@ final class WrappingChipsView: UIView {
             var rowHeight: CGFloat = 0
             var x = ((width - rowWidths[index]) / 2).rounded()
             for chip in row {
-                let size = chipSize(chip, maxWidth: width)
+                let size = chipSize(chip, maxWidth: width, fillsWidth: false)
                 if applying {
                     chip.frame = CGRect(
                         x: isRTL ? width - x - size.width : x,
@@ -207,8 +258,14 @@ final class ChatEmptyStateView: UIView {
 
     private let scrollView = UIScrollView()
     private let contentStack = UIStackView()
+    private let glyphContainer = UIView()
     private let chipsContainer = WrappingChipsView()
+    private let bottomFade = EdgeFadeView(edge: .bottom)
     private let haptics = HapticManager.shared
+    private static let horizontalInset: CGFloat = 24
+    private static let minimumChipWidth: CGFloat = 230
+    private static let shortHeight: CGFloat = 380
+    private static let maximumColumns = 3
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -219,6 +276,31 @@ final class ChatEmptyStateView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
 
+    /// A wide pane gets several chip columns and a short one gives up the decorative badge, so the
+    /// six starter prompts spread over a Duo window instead of stacking in one narrow phone column.
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        updateResponsiveLayout()
+    }
+
+    private func updateResponsiveLayout() {
+        let height = scrollView.frame.height
+        let width = min(scrollView.frame.width - Self.horizontalInset * 2, Theme.Width.form)
+        guard width > 0 else { return }
+        let columns = max(1, min(Self.maximumColumns, Int(((width + chipsContainer.horizontalSpacing) / Self.minimumChipWidth).rounded(.down))))
+        if chipsContainer.columns != columns {
+            chipsContainer.columns = columns
+        }
+        let hidesGlyph = height < Self.shortHeight
+        if glyphContainer.isHidden != hidesGlyph {
+            glyphContainer.isHidden = hidesGlyph
+        }
+        let overflows = contentStack.frame.height + Self.horizontalInset * 2 > height
+        if bottomFade.isHidden != !overflows {
+            bottomFade.isHidden = !overflows
+        }
+    }
+
     private func setupUI() {
         backgroundColor = .clear
 
@@ -227,8 +309,10 @@ final class ChatEmptyStateView: UIView {
         scrollView.showsVerticalScrollIndicator = false
         scrollView.keyboardDismissMode = .interactive
         addSubview(scrollView)
+        bottomFade.alpha = 1
+        bottomFade.isHidden = true
+        addSubview(bottomFade)
 
-        let glyphContainer = UIView()
         glyphContainer.translatesAutoresizingMaskIntoConstraints = false
         let glyph = IconBadge(symbol: "sparkles", size: 64)
         glyph.hideFromAccessibility()
@@ -267,7 +351,7 @@ final class ChatEmptyStateView: UIView {
         let centering = contentStack.centerYAnchor.constraint(equalTo: scrollView.frameLayoutGuide.centerYAnchor)
         centering.priority = .defaultHigh
 
-        let columnWidth = contentStack.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor, constant: -48)
+        let columnWidth = contentStack.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor, constant: -Self.horizontalInset * 2)
         columnWidth.priority = .defaultHigh
 
         NSLayoutConstraint.activate([
@@ -275,12 +359,16 @@ final class ChatEmptyStateView: UIView {
             scrollView.leadingAnchor.constraint(equalTo: leadingAnchor),
             scrollView.trailingAnchor.constraint(equalTo: trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: bottomAnchor),
+            bottomFade.leadingAnchor.constraint(equalTo: leadingAnchor),
+            bottomFade.trailingAnchor.constraint(equalTo: trailingAnchor),
+            bottomFade.bottomAnchor.constraint(equalTo: bottomAnchor),
+            bottomFade.heightAnchor.constraint(equalToConstant: Theme.Space.xl),
             contentStack.topAnchor.constraint(greaterThanOrEqualTo: scrollView.contentLayoutGuide.topAnchor, constant: 24),
             contentStack.bottomAnchor.constraint(lessThanOrEqualTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -24),
             contentStack.centerXAnchor.constraint(equalTo: scrollView.frameLayoutGuide.centerXAnchor),
-            contentStack.leadingAnchor.constraint(greaterThanOrEqualTo: scrollView.contentLayoutGuide.leadingAnchor, constant: 24),
-            contentStack.trailingAnchor.constraint(lessThanOrEqualTo: scrollView.contentLayoutGuide.trailingAnchor, constant: -24),
-            contentStack.widthAnchor.constraint(lessThanOrEqualToConstant: 520),
+            contentStack.leadingAnchor.constraint(greaterThanOrEqualTo: scrollView.contentLayoutGuide.leadingAnchor, constant: Self.horizontalInset),
+            contentStack.trailingAnchor.constraint(lessThanOrEqualTo: scrollView.contentLayoutGuide.trailingAnchor, constant: -Self.horizontalInset),
+            contentStack.widthAnchor.constraint(lessThanOrEqualToConstant: Theme.Width.form),
             columnWidth,
             centering,
             scrollView.contentLayoutGuide.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor),

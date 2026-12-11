@@ -556,6 +556,10 @@ final class PhotoDropZoneCell: UICollectionViewCell {
     private static let cornerRadius = Theme.Radius.xl - 4
     static let compactHeight: CGFloat = 136
     static let compactRowHeight: CGFloat = 96
+    /// Above this row width the hero stands as a banner with its words beside the badge instead of
+    /// a screen-tall letterbox, so a Duo pane keeps the rows below it above the composer.
+    static let wideMinimumWidth: CGFloat = 420
+    static let wideHeight: CGFloat = 220
     private let stack = UIStackView()
     private var ratioConstraint: NSLayoutConstraint!
     private var compactHeightConstraint: NSLayoutConstraint!
@@ -618,9 +622,10 @@ final class PhotoDropZoneCell: UICollectionViewCell {
     }
     /// A compact card keeps a fixed minimum height instead of the 16:9 ratio, so a short window still
     /// shows what comes after it; unless `stacksVertically` it lays the glyph and the title side by side to stay shorter.
-    func configure(compact: Bool, stacksVertically: Bool = true) {
-        let horizontal = compact && !stacksVertically
-        ratioConstraint.isActive = !compact
+    /// `wide` turns it into a banner whose height the grid states, for a pane too wide for a letterbox.
+    func configure(compact: Bool, stacksVertically: Bool = true, wide: Bool = false) {
+        let horizontal = wide || (compact && !stacksVertically)
+        ratioConstraint.isActive = !compact && !wide
         compactHeightConstraint.constant = horizontal ? Self.compactRowHeight : Self.compactHeight
         compactHeightConstraint.isActive = compact
         stack.axis = horizontal ? .horizontal : .vertical

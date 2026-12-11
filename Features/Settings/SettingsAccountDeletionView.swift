@@ -11,13 +11,29 @@ extension AppTheme {
 }
 
 final class AccountDeletionProgressView: UIView {
+    private static let maximumCardWidth: CGFloat = 320
+
     private let card = SurfaceView(style: .raised, cornerRadius: Theme.Radius.xl)
     private let spinner = UIActivityIndicatorView(style: .large)
     private let messageLabel = UILabel()
+    private var cardWidth: NSLayoutConstraint?
+    private var cardOffsetX: NSLayoutConstraint?
+    private var cardOffsetY: NSLayoutConstraint?
+    private var placedRegion: CGRect = .null
 
     override init(frame: CGRect) {
         super.init(frame: frame)
         configureViews()
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        placeCard()
+    }
+
+    override func safeAreaInsetsDidChange() {
+        super.safeAreaInsetsDidChange()
+        placeCard()
     }
 
     required init?(coder: NSCoder) {
@@ -67,17 +83,39 @@ final class AccountDeletionProgressView: UIView {
         card.contentView.addSubview(stack)
         addSubview(card)
 
+        let width = card.widthAnchor.constraint(equalToConstant: Self.maximumCardWidth)
+        let offsetX = card.centerXAnchor.constraint(equalTo: centerXAnchor)
+        let offsetY = card.centerYAnchor.constraint(equalTo: centerYAnchor)
+        let topGuard = card.topAnchor.constraint(greaterThanOrEqualTo: topAnchor, constant: Theme.Space.xxl)
+        let bottomGuard = card.bottomAnchor.constraint(lessThanOrEqualTo: bottomAnchor, constant: -Theme.Space.xxl)
+        topGuard.priority = .defaultHigh
+        bottomGuard.priority = .defaultHigh
+        cardWidth = width
+        cardOffsetX = offsetX
+        cardOffsetY = offsetY
+
         NSLayoutConstraint.activate([
-            card.centerXAnchor.constraint(equalTo: centerXAnchor),
-            card.centerYAnchor.constraint(equalTo: centerYAnchor),
-            card.widthAnchor.constraint(lessThanOrEqualToConstant: 320),
-            card.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: Theme.Space.xxl),
-            card.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -Theme.Space.xxl),
+            offsetX,
+            offsetY,
+            width,
+            topGuard,
+            bottomGuard,
 
             stack.topAnchor.constraint(equalTo: card.contentView.topAnchor, constant: Theme.Space.xxl),
             stack.leadingAnchor.constraint(equalTo: card.contentView.leadingAnchor, constant: Theme.Space.xxl),
             stack.trailingAnchor.constraint(equalTo: card.contentView.trailingAnchor, constant: -Theme.Space.xxl),
             stack.bottomAnchor.constraint(equalTo: card.contentView.bottomAnchor, constant: -Theme.Space.xxl)
         ])
+    }
+
+    /// Keeps the card within the safe area and on one page of an open fold, so the bar column
+    /// never draws over the message and the hinge never cuts through it.
+    private func placeCard() {
+        let region = FoldLayout.clearRegion(in: self)
+        guard region.width > 0, region.height > 0, region != placedRegion else { return }
+        placedRegion = region
+        cardWidth?.constant = min(Self.maximumCardWidth, max(0, region.width - 2 * Theme.Space.xxl))
+        cardOffsetX?.constant = region.midX - bounds.midX
+        cardOffsetY?.constant = region.midY - bounds.midY
     }
 }

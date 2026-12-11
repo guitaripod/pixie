@@ -31,7 +31,7 @@ class ChatGenerationViewController: UIViewController {
     private let keyboardTracker = KeyboardOverlapView()
     private let creditsViewModel = CreditsViewModel()
     let topBar = ChatTopBar()
-    private let topFade = EdgeFadeView(edge: .top)
+    private let topFade = TranscriptTopFade(frame: .zero)
     private let topBand: UIView = {
         let band = UIView()
         band.translatesAutoresizingMaskIntoConstraints = false
@@ -326,6 +326,7 @@ class ChatGenerationViewController: UIViewController {
         let covered = view.bounds.height - capsuleTop
         let fade = FullScreenSuggestionsView.composerFadeClearance
         let chatGap = traitCollection.verticalSizeClass == .compact ? ChatTableView.shortWindowComposerGap : fade
+        chatView.composerReserve = covered + Theme.Space.md
         chatView.composerClearance = max(covered - view.safeAreaInsets.bottom, 0) + chatGap
         var inset = suggestionsView.contentInset
         let top = max(inset.top, Self.suggestionsTopClearance)
@@ -345,6 +346,7 @@ class ChatGenerationViewController: UIViewController {
         }
         topBar.onGallery = { [weak self] in self?.galleryTapped() }
         topBar.onSettings = { [weak self] in self?.settingsTapped() }
+        topBar.onShowSidebar = { [weak self] in self?.revealSidebar() }
         topBar.setShowsAdminBadge(AuthenticationManager.shared.currentUser?.isAdmin ?? false)
         updateBalanceChip(creditsViewModel.balance)
     }

@@ -1,8 +1,15 @@
 import UIKit
 
+/// The pane widths at which an admin screen stops being a phone column and starts using two
+/// columns, shared so the dashboard, the statistics and the adjustment form widen together.
+enum AdminLayout {
+    static let twoColumnMinimumWidth: CGFloat = 460
+    static let sideBySideMinimumWidth: CGFloat = 520
+}
+
 class AdminDashboardViewController: UIViewController {
     
-    private let scrollView = SettingsColumnView(spacing: Theme.Space.lg)
+    private let scrollView = SettingsColumnView(maxWidth: Theme.Width.grid, spacing: Theme.Space.lg)
     private let haptics = HapticManager.shared
     
     private let titleLabel = UILabel()
@@ -12,11 +19,25 @@ class AdminDashboardViewController: UIViewController {
     private let creditAdjustmentCard = AdminFeatureCardView()
     private let adjustmentHistoryCard = AdminFeatureCardView()
     
+    private let featureGrid = UIStackView()
+    private let featurePairRow = UIStackView()
+    private var usesFeatureColumns = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
         setupUI()
         setupNavigationBar()
+    }
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        applyFeatureLayout()
+    }
+    
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        applyFeatureLayout()
     }
     
     private func setupUI() {
@@ -58,14 +79,54 @@ class AdminDashboardViewController: UIViewController {
         
         scrollView.install(in: view, top: Theme.Space.lg)
         
+        featureGrid.axis = .vertical
+        featureGrid.spacing = Theme.Space.lg
+        featurePairRow.axis = .horizontal
+        featurePairRow.spacing = Theme.Space.lg
+        featurePairRow.distribution = .fillEqually
+        featurePairRow.alignment = .fill
+        
         let header = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
         header.axis = .vertical
         header.spacing = Theme.Space.xs
         scrollView.stack.addArrangedSubview(header)
         scrollView.stack.setCustomSpacing(Theme.Space.xxl, after: header)
-        scrollView.stack.addArrangedSubview(systemStatsCard)
-        scrollView.stack.addArrangedSubview(creditAdjustmentCard)
-        scrollView.stack.addArrangedSubview(adjustmentHistoryCard)
+        scrollView.stack.addArrangedSubview(featureGrid)
+        arrangeFeatureCards(usingColumns: false)
+    }
+    
+    /// Two cards beside each other with the third across the row below them once the pane is
+    /// wider than a phone, so the dashboard fills the Duo's wide window instead of one column.
+    private func applyFeatureLayout() {
+        let width = scrollView.stack.bounds.width
+        guard width > 0 else { return }
+        let usesColumns = width >= AdminLayout.twoColumnMinimumWidth
+            && !traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        guard usesColumns != usesFeatureColumns || featureGrid.arrangedSubviews.isEmpty else { return }
+        arrangeFeatureCards(usingColumns: usesColumns)
+    }
+    
+    private func arrangeFeatureCards(usingColumns: Bool) {
+        usesFeatureColumns = usingColumns
+        removeArrangedSubviews(from: featureGrid)
+        removeArrangedSubviews(from: featurePairRow)
+        if usingColumns {
+            featurePairRow.addArrangedSubview(systemStatsCard)
+            featurePairRow.addArrangedSubview(creditAdjustmentCard)
+            featureGrid.addArrangedSubview(featurePairRow)
+            featureGrid.addArrangedSubview(adjustmentHistoryCard)
+        } else {
+            [systemStatsCard, creditAdjustmentCard, adjustmentHistoryCard].forEach {
+                featureGrid.addArrangedSubview($0)
+            }
+        }
+    }
+    
+    private func removeArrangedSubviews(from stack: UIStackView) {
+        stack.arrangedSubviews.forEach {
+            stack.removeArrangedSubview($0)
+            $0.removeFromSuperview()
+        }
     }
     
     private func setupNavigationBar() {

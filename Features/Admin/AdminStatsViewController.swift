@@ -3,7 +3,7 @@ import UIKit
 
 class AdminStatsViewController: UIViewController {
     
-    private let scrollView = SettingsColumnView(spacing: Theme.Space.lg)
+    private let scrollView = SettingsColumnView(maxWidth: Theme.Width.grid, spacing: Theme.Space.lg)
     private let refreshControl = UIRefreshControl()
     private let haptics = HapticManager.shared
     
@@ -11,6 +11,11 @@ class AdminStatsViewController: UIViewController {
     private let creditStatsCard = StatsCardView()
     private let revenueStatsCard = StatsCardView()
     private let imageStatsCard = StatsCardView()
+    
+    private let cardsRow = UIStackView()
+    private let leadingColumn = UIStackView()
+    private let trailingColumn = UIStackView()
+    private var usesCardColumns = false
     
     private let adminRepository: AdminRepositoryProtocol
     private var systemStats: SystemStatsResponse?
@@ -35,6 +40,16 @@ class AdminStatsViewController: UIViewController {
         setupUI()
         setupConstraints()
         loadStats()
+    }
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        applyCardLayout()
+    }
+    
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        applyCardLayout()
     }
     
     private func setupUI() {
@@ -78,19 +93,63 @@ class AdminStatsViewController: UIViewController {
         view.addSubview(loadingView)
         view.addSubview(errorView)
         
-        contentStackView.addArrangedSubview(userStatsCard)
-        contentStackView.addArrangedSubview(creditStatsCard)
-        contentStackView.addArrangedSubview(revenueStatsCard)
-        contentStackView.addArrangedSubview(imageStatsCard)
+        cardsRow.axis = .horizontal
+        cardsRow.spacing = Theme.Space.lg
+        cardsRow.distribution = .fillEqually
+        cardsRow.alignment = .top
+        [leadingColumn, trailingColumn].forEach {
+            $0.axis = .vertical
+            $0.spacing = Theme.Space.lg
+        }
+        arrangeCards(usingColumns: false)
+    }
+    
+    /// Keeps the four cards whole and stacked on the cover's narrow pane, and pairs them in two
+    /// balanced columns once the pane has room, so the statistics use the wide window.
+    private func applyCardLayout() {
+        let width = scrollView.stack.bounds.width
+        guard width > 0 else { return }
+        let usesColumns = width >= AdminLayout.twoColumnMinimumWidth
+            && !traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        guard usesColumns != usesCardColumns || contentStackView.arrangedSubviews.isEmpty else { return }
+        arrangeCards(usingColumns: usesColumns)
+    }
+    
+    private func arrangeCards(usingColumns: Bool) {
+        usesCardColumns = usingColumns
+        removeArrangedSubviews(from: contentStackView)
+        removeArrangedSubviews(from: cardsRow)
+        removeArrangedSubviews(from: leadingColumn)
+        removeArrangedSubviews(from: trailingColumn)
+        if usingColumns {
+            leadingColumn.addArrangedSubview(userStatsCard)
+            leadingColumn.addArrangedSubview(creditStatsCard)
+            trailingColumn.addArrangedSubview(revenueStatsCard)
+            trailingColumn.addArrangedSubview(imageStatsCard)
+            cardsRow.addArrangedSubview(leadingColumn)
+            cardsRow.addArrangedSubview(trailingColumn)
+            contentStackView.addArrangedSubview(cardsRow)
+        } else {
+            [userStatsCard, creditStatsCard, revenueStatsCard, imageStatsCard].forEach {
+                contentStackView.addArrangedSubview($0)
+            }
+        }
+    }
+    
+    private func removeArrangedSubviews(from stack: UIStackView) {
+        stack.arrangedSubviews.forEach {
+            stack.removeArrangedSubview($0)
+            $0.removeFromSuperview()
+        }
     }
     
     private func setupConstraints() {
         NSLayoutConstraint.activate([
-            loadingView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            loadingView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            loadingView.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
+            loadingView.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
             
-            errorView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            errorView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            errorView.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
+            errorView.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
             errorView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 32),
             errorView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -32)
         ])

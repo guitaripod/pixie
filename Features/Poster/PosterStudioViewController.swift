@@ -10,6 +10,11 @@ import UIKit
 final class PosterStudioViewController: UIViewController {
     private let scrollView = UIScrollView()
     private let content = UIStackView()
+    private let bodyRow = UIStackView()
+    private let leftColumn = UIStackView()
+    private let rightColumn = UIStackView()
+    private var formLimit: NSLayoutConstraint?
+    private var isSplitForm = false
     private let castRow = PosterChoiceRow(titles: [String(localized: "Just me"), String(localized: "Me + partner")], symbols: ["person.fill", "person.2.fill"])
     private let castSlots = [PosterCastSlot(role: String(localized: "You")), PosterCastSlot(role: String(localized: "Partner"))]
     private let castStack = UIStackView()
@@ -27,6 +32,16 @@ final class PosterStudioViewController: UIViewController {
         self?.makeTapped()
     }
     private let bottomBar = UIVisualEffectView(effect: UIBlurEffect(style: .systemChromeMaterial))
+
+    private lazy var heroSection = makeHero()
+    private lazy var castSection = section(String(localized: "Who's starring"), subtitle: String(localized: "A clear, front-facing photo of one person works best."), body: makeCastBody())
+    private lazy var layoutSection = section(String(localized: "Layout"), subtitle: String(localized: "Each panel is one edit. You can switch layouts later."), body: makeLayoutBody())
+    private lazy var scenesSection = section(String(localized: "Scenes"), subtitle: nil, body: makeScenesBody(), header: scenesHeader, accessory: makeShuffleButton())
+    private lazy var titleSection = section(String(localized: "Title"), subtitle: String(localized: "Set in real lettering, spelled exactly as you type it."), body: makeTitleBody())
+    private var formSections: [UIView] {
+        [heroSection, castSection, layoutSection, scenesSection, titleSection, recentSection]
+    }
+    private static let splitFormWidth: CGFloat = 740
 
     private var cast: PosterCast = .solo
     private var photos: [UIImage?] = [nil, nil]
@@ -118,6 +133,8 @@ final class PosterStudioViewController: UIViewController {
         let readable = content.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor, constant: -Theme.Space.xl * 2)
         readable.priority = .required - 1
         let inside = content.widthAnchor.constraint(lessThanOrEqualTo: scrollView.frameLayoutGuide.widthAnchor, constant: -Theme.Space.xl * 2)
+        let limit = content.widthAnchor.constraint(lessThanOrEqualToConstant: Theme.Width.form)
+        formLimit = limit
         NSLayoutConstraint.activate([
             scrollView.topAnchor.constraint(equalTo: view.topAnchor),
             scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
@@ -126,7 +143,7 @@ final class PosterStudioViewController: UIViewController {
             content.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: Theme.Space.lg),
             content.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -Theme.Space.xxl),
             content.centerXAnchor.constraint(equalTo: scrollView.frameLayoutGuide.centerXAnchor),
-            content.widthAnchor.constraint(lessThanOrEqualToConstant: Theme.Width.form),
+            limit,
             readable,
             inside,
             bottomBar.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
@@ -144,13 +161,51 @@ final class PosterStudioViewController: UIViewController {
             }()
         ])
 
-        content.addArrangedSubview(makeHero())
-        content.addArrangedSubview(section(String(localized: "Who's starring"), subtitle: String(localized: "A clear, front-facing photo of one person works best."), body: makeCastBody()))
-        content.addArrangedSubview(section(String(localized: "Layout"), subtitle: String(localized: "Each panel is one edit. You can switch layouts later."), body: makeLayoutBody()))
-        content.addArrangedSubview(section(String(localized: "Scenes"), subtitle: nil, body: makeScenesBody(), header: scenesHeader, accessory: makeShuffleButton()))
-        content.addArrangedSubview(section(String(localized: "Title"), subtitle: String(localized: "Set in real lettering, spelled exactly as you type it."), body: makeTitleBody()))
         recentSection.axis = .vertical
         recentSection.spacing = Theme.Space.md
+        configureFormColumns()
+        formSections.forEach { content.addArrangedSubview($0) }
+    }
+
+    override func viewWillLayoutSubviews() {
+        super.viewWillLayoutSubviews()
+        applyFormArrangement()
+    }
+
+    private func configureFormColumns() {
+        bodyRow.axis = .horizontal
+        bodyRow.alignment = .top
+        bodyRow.distribution = .fillEqually
+        bodyRow.spacing = Theme.Space.xxxl
+        for column in [leftColumn, rightColumn] {
+            column.axis = .vertical
+            column.spacing = Theme.Space.xxl
+            bodyRow.addArrangedSubview(column)
+        }
+    }
+
+    /// A window wide enough for two readable columns puts the poster pickers beside the form: the hero across
+    /// the top, the cast and layout on one side of the scene grid and the title preview full width beneath.
+    /// Anything narrower keeps the single column, so a phone, a Split View half or the inner display held
+    /// tall never squeezes a control.
+    private func applyFormArrangement() {
+        let safeWidth = view.safeAreaLayoutGuide.layoutFrame.width
+        let split = safeWidth >= Self.splitFormWidth
+        guard split != isSplitForm else { return }
+        formSections.forEach { $0.removeFromSuperview() }
+        bodyRow.removeFromSuperview()
+        isSplitForm = split
+        formLimit?.constant = split ? Theme.Width.grid : Theme.Width.form
+        guard split else {
+            formSections.forEach { content.addArrangedSubview($0) }
+            return
+        }
+        leftColumn.addArrangedSubview(castSection)
+        leftColumn.addArrangedSubview(layoutSection)
+        rightColumn.addArrangedSubview(scenesSection)
+        content.addArrangedSubview(heroSection)
+        content.addArrangedSubview(bodyRow)
+        content.addArrangedSubview(titleSection)
         content.addArrangedSubview(recentSection)
     }
 
@@ -266,11 +321,7 @@ final class PosterStudioViewController: UIViewController {
             }, for: .touchUpInside)
             return card
         }
-        let row = UIStackView(arrangedSubviews: layoutCards)
-        row.axis = .horizontal
-        row.distribution = .fillEqually
-        row.spacing = Theme.Space.sm
-        return row
+        return PosterLayoutGrid(cards: layoutCards)
     }
 
     private func makeScenesBody() -> UIView {
