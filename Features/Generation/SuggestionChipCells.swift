@@ -1,3 +1,4 @@
+import MidgarUI
 import UIKit
 
 class ModifierChipCell: UICollectionViewCell {
@@ -9,6 +10,10 @@ class ModifierChipCell: UICollectionViewCell {
     }
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    override var isHighlighted: Bool {
+        didSet { contentView.midgarShowsPress(isHighlighted) }
     }
     override func prepareForReuse() {
         super.prepareForReuse()
@@ -50,6 +55,10 @@ class CategoryChipCell: UICollectionViewCell {
     }
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    override var isHighlighted: Bool {
+        didSet { contentView.midgarShowsPress(isHighlighted) }
     }
     private func setupUI() {
         pill.translatesAutoresizingMaskIntoConstraints = false
