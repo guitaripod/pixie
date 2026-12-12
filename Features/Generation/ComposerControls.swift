@@ -190,6 +190,7 @@ final class ComposerOptionsButton: UIControl {
         isAccessibilityElement = true
         accessibilityTraits = .button
         applyState()
+        PointerInteractionHelper.attach(to: self, surface: disc)
     }
 
     @available(*, unavailable)
@@ -260,6 +261,7 @@ final class ComposerSendButton: UIControl {
         ])
         isAccessibilityElement = true
         apply(.disabled, animated: false)
+        PointerInteractionHelper.attach(to: self, surface: gradient)
     }
 
     @available(*, unavailable)
@@ -326,6 +328,12 @@ final class FootnoteLinkButton: UIButton {
         configuration = config
         setContentHuggingPriority(.required, for: .horizontal)
         setContentCompressionResistancePriority(.required, for: .horizontal)
+        isPointerInteractionEnabled = false
+        PointerInteractionHelper.attach(to: self) { button in
+            let width = max(button.bounds.width, 24)
+            let path = UIBezierPath(roundedRect: CGRect(x: -width / 2, y: -11, width: width, height: 22), cornerRadius: 11)
+            return UIPointerStyle(shape: .path(path))
+        }
     }
 
     @available(*, unavailable)

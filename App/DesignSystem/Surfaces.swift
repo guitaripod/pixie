@@ -206,6 +206,7 @@ final class ChipView: UIControl {
         self.isSelected = isSelected
         accessibilityLabel = title
         applyState()
+        PointerInteractionHelper.attach(to: self, outline: PointerInteractionHelper.capsuleOutline)
     }
 
     @available(*, unavailable)
@@ -279,6 +280,7 @@ final class CreditPill: UIControl {
         }, for: .touchUpInside)
         accessibilityTraits = .button
         isAccessibilityElement = true
+        PointerInteractionHelper.attach(to: self, outline: PointerInteractionHelper.capsuleOutline)
     }
 
     @available(*, unavailable)

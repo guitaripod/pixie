@@ -27,6 +27,9 @@ final class PackCardView: UIControl {
         super.init(frame: .zero)
         build(pack: pack, badge: badge)
         addAction(UIAction { [weak self] _ in self?.onTap?() }, for: .touchUpInside)
+        PointerInteractionHelper.attach(to: self, effect: .lift) { view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: Theme.Radius.lg)
+        }
     }
 
     @available(*, unavailable)

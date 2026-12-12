@@ -77,6 +77,9 @@ final class PosterCastSlot: UIControl {
         isAccessibilityElement = true
         accessibilityTraits = .button
         configure(photo: nil, check: .unknown)
+        PointerInteractionHelper.attach(to: self, surface: frameView) { view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: Theme.Radius.lg)
+        }
     }
 
     @available(*, unavailable)
@@ -214,6 +217,9 @@ final class PosterLayoutCard: UIControl {
         accessibilityLabel = layout.displayName
         accessibilityValue = EditPrice.label(edits: layout.panelCount)
         setChosen(false)
+        PointerInteractionHelper.attach(to: self) { view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: Theme.Radius.md)
+        }
     }
 
     @available(*, unavailable)
@@ -330,6 +336,9 @@ final class PosterSceneChip: UIControl {
         isAccessibilityElement = true
         accessibilityLabel = scene.title
         setOrder(nil)
+        PointerInteractionHelper.attach(to: self) { view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: Theme.Radius.md)
+        }
     }
 
     @available(*, unavailable)

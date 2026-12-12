@@ -57,7 +57,9 @@ final class StarterChipView: UIVisualEffectView {
         let button = UIButton(type: .custom, primaryAction: UIAction { _ in action() })
         button.translatesAutoresizingMaskIntoConstraints = false
         button.accessibilityLabel = prompt.text
-        PointerInteractionHelper.addPointerInteraction(to: button)
+        button.layer.cornerRadius = 21
+        button.layer.cornerCurve = .continuous
+        PointerInteractionHelper.attach(to: button)
         contentView.addSubview(button)
 
         NSLayoutConstraint.activate([

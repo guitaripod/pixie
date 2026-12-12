@@ -29,8 +29,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         CreditStoreStage.prepare()
         ReviewPrompt.start()
         _ = GenerationActivity.shared
+        AppCommands.configureMainMenu()
 
         return true
+    }
+
+    override func buildMenu(with builder: UIMenuBuilder) {
+        super.buildMenu(with: builder)
+        AppCommands.build(into: builder)
     }
 
     /// The cache can hold hundreds of megabytes from earlier sessions, so the sweep runs beside

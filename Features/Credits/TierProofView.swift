@@ -257,6 +257,9 @@ final class TierProofTeaser: UIControl {
         accessibilityTraits = .button
         accessibilityLabel = String(localized: "Same prompt, free and Max")
         accessibilityHint = String(localized: "Shows the free week next to what a pack buys")
+        PointerInteractionHelper.attach(to: self) { view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: Theme.Radius.lg)
+        }
     }
 
     @available(*, unavailable)

@@ -19,45 +19,34 @@ extension ChatGenerationViewController {
         }
     }
     
-    func setupKeyboardCommands() {
-        addKeyCommand(UIKeyCommand(title: String(localized: "New Chat"),
-                                  action: #selector(newChatTapped),
-                                  input: "N",
-                                  modifierFlags: .command))
-        
-        addKeyCommand(UIKeyCommand(title: String(localized: "Generate"),
-                                  action: #selector(generateWithKeyboard),
-                                  input: "\r",
-                                  modifierFlags: .command))
-        
-        addKeyCommand(UIKeyCommand(title: String(localized: "Open Gallery"),
-                                  action: #selector(galleryTapped),
-                                  input: "G",
-                                  modifierFlags: .command))
-        
-        addKeyCommand(UIKeyCommand(title: String(localized: "Save Image"),
-                                  action: #selector(saveCurrentImage),
-                                  input: "S",
-                                  modifierFlags: .command))
-        
-        addKeyCommand(UIKeyCommand(title: String(localized: "Focus Input"),
-                                  action: #selector(focusInputField),
-                                  input: "L",
-                                  modifierFlags: .command))
-        
-        addKeyCommand(UIKeyCommand(title: String(localized: "Toggle Sidebar"),
-                                  action: #selector(toggleSidebarShortcut),
-                                  input: "\\",
-                                  modifierFlags: .command))
-    }
-    
-    @objc private func generateWithKeyboard() {
+    func generateFromComposer() {
         if let text = inputBar.getCurrentText(), !text.isEmpty {
             handleSendPrompt(text)
         }
     }
-    
-    @objc private func saveCurrentImage() {
+
+    /// Escape belongs to the options panel only while it is open, so the key keeps its own meaning in the prompt.
+    func setOptionsEscapeCommand(active: Bool) {
+        if let optionsEscapeCommand {
+            removeKeyCommand(optionsEscapeCommand)
+            self.optionsEscapeCommand = nil
+        }
+        guard active else { return }
+        let command = UIKeyCommand(title: String(localized: "Close"), action: #selector(closeOptionsPanel), input: UIKeyCommand.inputEscape)
+        addKeyCommand(command)
+        optionsEscapeCommand = command
+    }
+
+    @objc private func closeOptionsPanel() {
+        inputBar.collapse()
+    }
+
+    var hasSavableImage: Bool {
+        guard let lastMessage = viewModel.messages.last, !lastMessage.isUser else { return false }
+        return !(lastMessage.images?.isEmpty ?? true)
+    }
+
+    func saveLatestImage() {
         guard let lastMessage = viewModel.messages.last,
               !lastMessage.isUser,
               let firstImage = lastMessage.images?.first else { return }
@@ -74,14 +63,9 @@ extension ChatGenerationViewController {
             }
         }
     }
-    
-    @objc private func focusInputField() {
+
+    func focusComposer() {
         inputBar.becomeFirstResponder()
-    }
-    
-    @objc private func toggleSidebarShortcut() {
-        guard let splitVC = splitViewController as? MainSplitViewController else { return }
-        splitVC.setSidebarHidden(!splitVC.isSidebarHidden)
     }
 
     /// The split view keeps the sidebar's own collapse button in the sidebar, so once it is put

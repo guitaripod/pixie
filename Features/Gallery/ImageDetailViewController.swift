@@ -279,8 +279,11 @@ final class ImageDetailViewController: UIViewController {
         closeButton.accessibilityLabel = String(localized: "Close")
         closeButton.translatesAutoresizingMaskIntoConstraints = false
         closeButton.addAction(UIAction { [weak self] _ in self?.dismissDetail() }, for: .touchUpInside)
-        closeButton.setupPointerInteraction()
         view.addSubview(closeButton)
+
+        PointerInteractionHelper.attach(to: closeButton) { view in
+            UIBezierPath(roundedRect: view.bounds.insetBy(dx: -8, dy: -8), cornerRadius: 8)
+        }
 
         closeTrailingConstraint = closeButton.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -Theme.Space.lg)
         closeLeadingConstraint = closeButton.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: Theme.Space.lg)
@@ -415,7 +418,9 @@ final class ImageDetailViewController: UIViewController {
         copyButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
         copyButton.setContentHuggingPriority(.required, for: .horizontal)
         copyButton.setContentCompressionResistancePriority(.required, for: .horizontal)
-        copyButton.setupPointerInteraction()
+        PointerInteractionHelper.attach(to: copyButton) { view in
+            UIBezierPath(roundedRect: view.bounds.insetBy(dx: -8, dy: -8), cornerRadius: 8)
+        }
 
         let header = UIStackView(arrangedSubviews: [titleLabel, UIView(), copyButton])
         header.axis = .horizontal
@@ -818,7 +823,9 @@ private final class ActionTile: UIButton {
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
         accessibilityLabel = spoken
-        setupPointerInteraction()
+        PointerInteractionHelper.attach(to: self) { view in
+            UIBezierPath(roundedRect: view.bounds.insetBy(dx: -8, dy: -8), cornerRadius: 8)
+        }
         configurationUpdateHandler = { button in
             guard !Motion.isReduced else { return }
             Motion.animate(0.15, options: [.allowUserInteraction, .beginFromCurrentState]) {

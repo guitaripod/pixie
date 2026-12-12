@@ -50,6 +50,7 @@ class ChatGenerationViewController: UIViewController {
     var comparisonTask: Task<Void, Never>?
     var leadingConstraint: NSLayoutConstraint!
     var trailingConstraint: NSLayoutConstraint!
+    var optionsEscapeCommand: UIKeyCommand?
     #if DEBUG
     enum DemoScenario {
         case edit, create, empty, fresh
@@ -68,7 +69,6 @@ class ChatGenerationViewController: UIViewController {
         setupHandlers()
         setupBindings()
         setupNotificationObserver()
-        setupKeyboardCommands()
         setupDragAndDrop()
         setupModelRegion()
         transitionToState(.suggestions, animated: false)
@@ -464,6 +464,9 @@ class ChatGenerationViewController: UIViewController {
         }
         inputBar.onLayoutChanged = { [weak self] in
             self?.updateSuggestionsInsets()
+        }
+        inputBar.onExpandedChanged = { [weak self] expanded in
+            self?.setOptionsEscapeCommand(active: expanded)
         }
         chatView.onStarterPromptSelected = { [weak self] prompt in
             guard let self else { return }

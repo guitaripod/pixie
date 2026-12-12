@@ -225,6 +225,9 @@ final class SettingsRowView: UIControl {
         isAccessibilityElement = true
         accessibilityTraits = showsChevron ? .button : .staticText
         refreshAccessibility()
+        PointerInteractionHelper.attach(to: self) { view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: Theme.Radius.md)
+        }
     }
 
     @available(*, unavailable)
@@ -369,6 +372,7 @@ final class SettingsOptionCard: UIControl {
         accessibilityLabel = title
         accessibilityValue = detail
         applyState()
+        PointerInteractionHelper.attach(to: self)
     }
 
     @available(*, unavailable)
@@ -555,6 +559,9 @@ final class SettingsAppearanceTile: UIControl {
         isAccessibilityElement = true
         accessibilityLabel = title
         applyState()
+        PointerInteractionHelper.attach(to: self) { view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: Theme.Radius.md)
+        }
     }
 
     @available(*, unavailable)
@@ -733,6 +740,7 @@ final class SettingsCopyableIDView: UIControl {
 
         addAction(UIAction { [weak self] _ in self?.copy() }, for: .touchUpInside)
         describe(title, hint: String(localized: "Copies your user ID"), value: value, traits: .button)
+        PointerInteractionHelper.attach(to: self)
     }
 
     @available(*, unavailable)

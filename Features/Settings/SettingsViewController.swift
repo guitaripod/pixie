@@ -364,6 +364,7 @@ class SettingsViewController: UIViewController {
         photoIdeasRow = ideas
 
         let cache = SettingsRowView(title: String(localized: "Image Cache"), symbol: "internaldrive.fill", value: cacheSize)
+        cache.isUserInteractionEnabled = false
         cacheRow = cache
 
         let clear = SettingsRowView(title: String(localized: "Clear Cache"), symbol: "trash.fill", colors: SettingsTint.solid(Theme.Color.danger), showsChevron: false)

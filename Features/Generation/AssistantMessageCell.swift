@@ -371,6 +371,9 @@ class AssistantMessageCell: ChatColumnCell {
         imageView.accessibilityCustomActions = customActions(forImageAt: index, in: imageView)
         imageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(imageTapped(_:))))
         imageView.addInteraction(UIContextMenuInteraction(delegate: self))
+        PointerInteractionHelper.attach(to: imageView, effect: .lift) { [weak self] view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: self?.imageCornerRadius ?? Theme.Radius.sm)
+        }
         return imageView
     }
 

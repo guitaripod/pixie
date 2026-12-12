@@ -29,6 +29,9 @@ final class GalleryPageViewController: UIViewController {
     private var dataSource: UICollectionViewDiffableDataSource<Int, ImageMetadata>!
     private var lastLayoutSize = CGSize.zero
     private var isCompactHeader: Bool?
+    private lazy var keyboardFocus = ListKeyboardFocus(collectionView: collectionView, cornerRadius: Theme.Radius.sm) { [weak self] indexPath in
+        self?.dataSource.itemIdentifier(for: indexPath)?.isSkeleton ?? true
+    }
     
     /// What the grid shows: everything loaded except the images waiting out their undo window,
     /// each id once even if two pages overlap after the gallery changed between requests.
@@ -39,6 +42,12 @@ final class GalleryPageViewController: UIViewController {
     
     var selectedImages: [ImageMetadata] {
         displayedImages.filter { selectedIDs.contains($0.id) }
+    }
+
+    /// Walks the grid with the arrow keys and opens the tile under them with Return, the way a tap would.
+    func handleKeyboardFocus(_ command: UIKeyCommand) {
+        guard viewIfLoaded?.window != nil, presentedViewController == nil else { return }
+        keyboardFocus.handle(command)
     }
     
     init() {
@@ -515,8 +524,10 @@ final class GalleryPageViewController: UIViewController {
         snapshot.appendItems(showsSkeleton ? skeletonItems : displayedImages, toSection: 0)
         dataSource.apply(snapshot, animatingDifferences: !Motion.isReduced && !showsSkeleton) { [weak self] in
             self?.refreshHeader()
+            self?.keyboardFocus.refresh()
         }
         refreshHeader()
+        keyboardFocus.refresh()
     }
     
     /// Enough loading squares to fill the screen, in the same grid the real thumbnails will use.

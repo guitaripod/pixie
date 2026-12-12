@@ -23,6 +23,7 @@ final class GalleryViewController: UIViewController {
     private var isBusy = false
     private var isSelecting = false
     private var isHeaderTitleHidden = true
+    private var escapeSelectionCommand: UIKeyCommand?
 
     private let selectionBar = GallerySelectionBar()
     private let navTitleLabel = UILabel()
@@ -48,6 +49,7 @@ final class GalleryViewController: UIViewController {
         setupUI()
         setupNavigationBar()
         setupSelectionBar()
+        setupKeyboardCommands()
         VerticalBar.observe(self) { gallery in gallery.applySelectionBarVisibility() }
 
         NotificationCenter.default.addObserver(
@@ -207,7 +209,34 @@ final class GalleryViewController: UIViewController {
         setSelectionBarVisible(selecting)
         updateSelectionUI(count: 0)
         sideBar.refresh()
+        updateSelectionEscapeCommand()
         Announce.layoutChanged()
+    }
+
+    private func setupKeyboardCommands() {
+        ListKeyboardFocus.keyCommands(action: #selector(handleListKey(_:))).forEach(addKeyCommand)
+    }
+
+    @objc private func handleListKey(_ command: UIKeyCommand) {
+        guard presentedViewController == nil else { return }
+        galleryPageVC.handleKeyboardFocus(command)
+    }
+
+    /// Escape leaves picking without touching a single picture, the same as the Done button.
+    @objc private func exitSelectionMode() {
+        HapticManager.shared.impact(.click)
+        setSelecting(false)
+    }
+
+    private func updateSelectionEscapeCommand() {
+        if let escapeSelectionCommand {
+            removeKeyCommand(escapeSelectionCommand)
+            self.escapeSelectionCommand = nil
+        }
+        guard isSelecting else { return }
+        let command = UIKeyCommand(title: String(localized: "Done"), action: #selector(exitSelectionMode), input: UIKeyCommand.inputEscape)
+        addKeyCommand(command)
+        escapeSelectionCommand = command
     }
 
     private func setSelectionBarVisible(_ visible: Bool) {

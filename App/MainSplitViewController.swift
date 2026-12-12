@@ -174,6 +174,71 @@ class MainSplitViewController: UISplitViewController {
         showViewController(viewController(for: section), animated: animated)
     }
 
+    @objc func commandNewChat(_ sender: Any?) {
+        navigateToSection(.chat)
+        chatViewController.newChatTapped()
+    }
+
+    @objc func commandShowPoster(_ sender: Any?) {
+        PosterStudioViewController.present(from: self)
+    }
+
+    @objc func commandShowChat(_ sender: Any?) {
+        navigateToSection(.chat)
+    }
+
+    @objc func commandShowGallery(_ sender: Any?) {
+        navigateToSection(.gallery)
+    }
+
+    @objc func commandShowEdits(_ sender: Any?) {
+        navigateToSection(.credits)
+    }
+
+    @objc func commandShowSettings(_ sender: Any?) {
+        navigateToSection(.settings)
+    }
+
+    @objc func commandToggleSidebar(_ sender: Any?) {
+        setSidebarHidden(!isSidebarHidden)
+    }
+
+    @objc func commandGenerate(_ sender: Any?) {
+        guard isShowingChat else { return }
+        chatViewController.generateFromComposer()
+    }
+
+    @objc func commandFocusPrompt(_ sender: Any?) {
+        navigateToSection(.chat)
+        DispatchQueue.main.async { [weak self] in
+            self?.chatViewController.focusComposer()
+        }
+    }
+
+    @objc func commandSaveImage(_ sender: Any?) {
+        chatViewController.saveLatestImage()
+    }
+
+    /// The shortcut a chat command answers to is only live on the chat: the same keys do nothing on the gallery.
+    override func canPerformAction(_ action: Selector, withSender sender: Any?) -> Bool {
+        switch action {
+        case #selector(commandGenerate(_:)):
+            return isShowingChat
+        case #selector(commandSaveImage(_:)):
+            return isShowingChat && chatViewController.hasSavableImage
+        case #selector(commandShowPoster(_:)):
+            return ModelFeatures.isAvailable
+        case #selector(commandToggleSidebar(_:)):
+            return !isCollapsed
+        default:
+            return super.canPerformAction(action, withSender: sender)
+        }
+    }
+
+    private var isShowingChat: Bool {
+        detailNavigationController.topViewController === chatViewController
+    }
+
     private func viewController(for section: SidebarSection) -> UIViewController {
         switch section {
         case .chat:

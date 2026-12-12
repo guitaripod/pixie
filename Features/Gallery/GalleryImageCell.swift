@@ -53,7 +53,7 @@ final class GalleryImageCell: UICollectionViewCell {
         contentView.backgroundColor = Theme.Color.canvas
         contentView.clipsToBounds = true
 
-        setupPointerInteraction()
+        PointerInteractionHelper.attach(to: self, effect: .lift)
 
         placeholder.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(placeholder)

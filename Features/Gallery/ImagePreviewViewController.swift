@@ -34,6 +34,11 @@ class ImagePreviewViewController: UIViewController {
         setupConstraints()
         setupGestures()
         setupModalPresentation()
+        addKeyCommand(UIKeyCommand(title: String(localized: "Close"), action: #selector(closePressed), input: UIKeyCommand.inputEscape))
+    }
+
+    @objc private func closePressed() {
+        dismiss(animated: true)
     }
     private func setupUI() {
         view.backgroundColor = .black
@@ -60,7 +65,9 @@ class ImagePreviewViewController: UIViewController {
         scrimView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(scrimView)
         editButton.accessibilityLabel = String(localized: "Edit this image")
-        editButton.setupPointerInteraction()
+        PointerInteractionHelper.attach(to: editButton) { view in
+            UIBezierPath(roundedRect: view.bounds.insetBy(dx: -8, dy: -8), cornerRadius: 8)
+        }
         view.addSubview(editButton)
         setEditHidden(!ModelFeatures.isAvailable)
         modelRegionObserver = ModelFeatureObservation { [weak self] in

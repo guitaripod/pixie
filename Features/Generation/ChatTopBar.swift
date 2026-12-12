@@ -69,6 +69,7 @@ final class GlassButton: UIControl {
         accessibilityLabel = spoken
         accessibilityTraits = .button
         applyBadgeAppearance()
+        PointerInteractionHelper.attach(to: self, outline: PointerInteractionHelper.capsuleOutline)
     }
 
     @available(*, unavailable)

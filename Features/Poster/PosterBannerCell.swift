@@ -34,6 +34,9 @@ final class PosterBannerCell: UICollectionViewCell {
         gradient.startPoint = CGPoint(x: 0, y: 0)
         gradient.endPoint = CGPoint(x: 1, y: 1)
         contentView.layer.addSublayer(gradient)
+        PointerInteractionHelper.attach(to: self, surface: contentView) { view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: Theme.Radius.lg)
+        }
 
         loadArtIfNeeded()
         art.contentMode = .scaleAspectFill

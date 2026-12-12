@@ -400,6 +400,7 @@ final class SelectedPhotoCell: UICollectionViewCell {
 
         let tap = UITapGestureRecognizer(target: self, action: #selector(cardTapped))
         cardView.addGestureRecognizer(tap)
+        PointerInteractionHelper.attach(to: self, surface: cardView)
 
         removeButton.translatesAutoresizingMaskIntoConstraints = false
         removeButton.accessibilityLabel = String(localized: "Remove photo")
@@ -577,6 +578,9 @@ final class PhotoDropZoneCell: UICollectionViewCell {
         card.layer.cornerCurve = .continuous
         contentView.addSubview(card)
         card.pinEdges(to: contentView)
+        PointerInteractionHelper.attach(to: self, surface: card) { view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: Self.cornerRadius)
+        }
 
         dashBorder.cornerRadius = Self.cornerRadius
         card.addSubview(dashBorder)

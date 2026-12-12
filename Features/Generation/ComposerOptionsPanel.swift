@@ -166,6 +166,9 @@ private class SelectableCard: UIControl {
         layer.cornerCurve = .continuous
         layer.borderWidth = 1.5
         applyState()
+        PointerInteractionHelper.attach(to: self) { view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: view.layer.cornerRadius)
+        }
     }
 
     @available(*, unavailable)
@@ -475,6 +478,9 @@ private final class DisclosureRow: UIControl {
         accessibilityLabel = title
         accessibilityTraits = .button
         accessibilityValue = String(localized: "Collapsed")
+        PointerInteractionHelper.attach(to: self) { view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: Theme.Radius.md)
+        }
     }
 
     @available(*, unavailable)
@@ -689,6 +695,12 @@ final class ComposerOptionsPanel: UIView {
         grabberArea.addSubview(grabber)
         grabberArea.accessibilityElementsHidden = true
         surface.contentView.addSubview(grabberArea)
+        PointerInteractionHelper.attach(to: grabber) { _ in
+            let shape = UIPointerShape.path(UIBezierPath(roundedRect: CGRect(x: -3.5, y: -15, width: 7, height: 30), cornerRadius: 3.5))
+            let style = UIPointerStyle(shape: shape)
+            style.accessories = [.arrow(.top), .arrow(.bottom)]
+            return style
+        }
 
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         scrollView.showsVerticalScrollIndicator = false

@@ -73,6 +73,9 @@ final class ListRowView: UIControl {
         accessibilityTraits = (showsChevron || onTap != nil) ? .button : .staticText
         accessibilityLabel = [title, subtitle].compactMap { $0 }.joined(separator: ", ")
         accessibilityValue = value
+        PointerInteractionHelper.attach(to: self) { view in
+            UIBezierPath(roundedRect: view.bounds, cornerRadius: Theme.Radius.md)
+        }
     }
 
     @available(*, unavailable)

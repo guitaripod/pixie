@@ -61,7 +61,9 @@ final class GalleryToastView: UIView {
             button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
             button.setContentHuggingPriority(.required, for: .horizontal)
             button.setContentCompressionResistancePriority(.required, for: .horizontal)
-            button.setupPointerInteraction()
+            PointerInteractionHelper.attach(to: button) { view in
+                UIBezierPath(roundedRect: view.bounds.insetBy(dx: -8, dy: -8), cornerRadius: 8)
+            }
             stack.addArrangedSubview(button)
         }
 
