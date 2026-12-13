@@ -50,7 +50,7 @@ enum AppCommands {
             command(SidebarSection.credits.title, #selector(MainSplitViewController.commandShowEdits(_:)), "3"),
             command(SidebarSection.settings.title, #selector(MainSplitViewController.commandShowSettings(_:)), "4"),
         ]
-        let galleryAlias = command(String(localized: "Gallery"), #selector(MainSplitViewController.commandShowGallery(_:)), "g")
+        let galleryAlias = command(String(localized: "Gallery"), #selector(MainSplitViewController.commandShowGallery(_:)), "g", alias: "gallery-alias")
         galleryAlias.attributes = .hidden
         let go = UIMenu(
             title: String(localized: "Go"),
@@ -93,7 +93,7 @@ enum AppCommands {
 
     private static func insertSettings(into builder: UIMenuBuilder) {
         let settings = UIMenu(options: .displayInline, children: [
-            command(String(localized: "Settings…"), #selector(MainSplitViewController.commandShowSettings(_:)), ","),
+            command(String(localized: "Settings…"), #selector(MainSplitViewController.commandShowSettings(_:)), ",", alias: "settings-menu"),
         ])
         if builder.menu(for: .preferences) != nil {
             builder.replace(menu: .preferences, with: settings)
@@ -102,12 +102,15 @@ enum AppCommands {
         }
     }
 
+    /// A key command for the menu bar. UIKit raises while building the menu when two commands share an action and
+    /// property list, so a second command for the same action passes its own `alias` as the property list.
     private static func command(
         _ title: String,
         _ action: Selector,
         _ input: String,
-        _ modifiers: UIKeyModifierFlags = .command
+        _ modifiers: UIKeyModifierFlags = .command,
+        alias: String? = nil
     ) -> UIKeyCommand {
-        UIKeyCommand(title: title, action: action, input: input, modifierFlags: modifiers)
+        UIKeyCommand(title: title, action: action, input: input, modifierFlags: modifiers, propertyList: alias)
     }
 }
