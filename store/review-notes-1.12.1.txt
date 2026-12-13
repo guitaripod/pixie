@@ -1,0 +1,19 @@
+What changed in 1.12.1 (1.12.0 is live):
+
+• iPad, landscape and iPhone Duo layouts: the store's packs two across from 600 points, an even-column gallery, the chat's suggestion chips in columns and a wide photo drop banner, the Movie Poster board beside its controls, and wide layouts for settings, sign-in and onboarding.
+• Trackpad and keyboard: pointer highlights on cards and controls, a focus ring through the lists, Escape and Command shortcuts on the sheets, and a menu bar (New Chat, Movie Poster, the rooms, Generate, Save Latest Image, Settings).
+• The sidebar's New Chat and Movie Poster rows open again (they did nothing in 1.12.0).
+• The Standard tier uses a newer Google image model; prices, edits per image and moderation are unchanged.
+• The system rating prompt (SKStoreReviewController) can appear after a finished movie poster or an image shared.
+Movie Poster itself is as approved in 1.12.0.
+
+How to test (iPhone or iPad):
+1. Finish the welcome pages and agree to send photos to the AI providers (Guideline 5.1.2(i)), as in earlier versions.
+2. On the main screen, tap the Movie Poster banner. Pick one photo, or two for a poster of two people, keep the suggested scenes and tap "Paint My Opening Scene". During the free week the first scene is painted free; the board then shows the other scenes locked with Finish My Poster, which opens the store.
+3. On the main screen, tap "Try a sample photo". The old photo is restored and colorized in about 15 seconds, with no error.
+
+Pixie Week: the first successful edit starts it; 1 Standard edit a day is free for 7 days, decided by our server. After the free edit of the day, the next edit opens the store.
+
+Prices (US), unchanged: Plus is a weekly auto-renewing subscription at $6.99 a week, 60 edits a week, no free trial. Packs: 10 edits $2.99, 40 edits $9.99, 120 edits $24.99. An image costs 1 edit on Standard, 5 on Max; each poster scene is one Standard edit.
+
+No account or sign-in is required; the app starts anonymously. Images are private to each user; there is no public gallery. Every request passes provider moderation.
