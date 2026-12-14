@@ -59,73 +59,73 @@
           "familySharable": false,
           "price": {
             "territory": "USA",
-            "amount": "6.99"
+            "amount": "1.99"
           },
           "introductoryOffers": [],
           "localizations": {
             "da": {
               "name": "Plus hver uge",
-              "description": "60 redigeringer hver uge, Standard eller Max."
+              "description": "15 redigeringer hver uge, Standard eller Max."
             },
             "de-DE": {
               "name": "Plus wöchentlich",
-              "description": "60 Bearbeitungen pro Woche, Standard oder Max."
+              "description": "15 Bearbeitungen pro Woche, Standard oder Max."
             },
             "en-US": {
               "name": "Plus Weekly",
-              "description": "60 edits every week, Standard or Max."
+              "description": "15 edits every week, Standard or Max."
             },
             "es-ES": {
               "name": "Plus semanal",
-              "description": "60 ediciones cada semana, Standard o Max."
+              "description": "15 ediciones cada semana, Standard o Max."
             },
             "fi": {
               "name": "Plus joka viikko",
-              "description": "60 muokkausta joka viikko, Standard tai Max."
+              "description": "15 muokkausta joka viikko, Standard tai Max."
             },
             "fr-FR": {
               "name": "Plus hebdomadaire",
-              "description": "60 retouches chaque semaine, Standard ou Max."
+              "description": "15 retouches chaque semaine, Standard ou Max."
             },
             "it": {
               "name": "Plus settimanale",
-              "description": "60 modifiche ogni settimana, Standard o Max."
+              "description": "15 modifiche ogni settimana, Standard o Max."
             },
             "ja": {
               "name": "Plus（週間）",
-              "description": "毎週60回の編集。StandardまたはMax。"
+              "description": "毎週15回の編集。StandardまたはMax。"
             },
             "ko": {
               "name": "Plus 주간",
-              "description": "매주 60회 편집, Standard 또는 Max."
+              "description": "매주 15회 편집, Standard 또는 Max."
             },
             "no": {
               "name": "Plus hver uke",
-              "description": "60 redigeringer hver uke, Standard eller Max."
+              "description": "15 redigeringer hver uke, Standard eller Max."
             },
             "pl": {
               "name": "Plus tygodniowo",
-              "description": "60 edycji co tydzień, Standard lub Max."
+              "description": "15 edycji co tydzień, Standard lub Max."
             },
             "pt-BR": {
               "name": "Plus semanal",
-              "description": "60 edições por semana, Standard ou Max."
+              "description": "15 edições por semana, Standard ou Max."
             },
             "sv": {
               "name": "Plus varje vecka",
-              "description": "60 redigeringar varje vecka, Standard eller Max."
+              "description": "15 redigeringar varje vecka, Standard eller Max."
             },
             "zh-Hans": {
               "name": "Plus 周订阅",
-              "description": "每周 60 次编辑，Standard 或 Max。"
+              "description": "每周 15 次编辑，Standard 或 Max。"
             },
             "zh-Hant": {
               "name": "Plus 週訂閱",
-              "description": "每週 60 次編輯，Standard 或 Max。"
+              "description": "每週 15 次編輯，Standard 或 Max。"
             }
           },
           "reviewScreenshot": "review/plus-weekly.png",
-          "reviewNote": "Weekly auto-renewing subscription with no free trial. While active, our server (mako) grants 60 image edits per week on either tier (Standard = 1 edit, Max = 5). Buy it from the Edits screen: tap the sparkle balance chip at the top right of the home screen; Plus is the first, preselected option."
+          "reviewNote": "Weekly auto-renewing subscription with no free trial. While active, our server (mako) grants 15 image edits per week on either tier (Standard = 1 edit, Max = 5). Buy it from the Edits screen: tap the sparkle balance chip at the top right of the home screen; Plus is the first, preselected option."
         }
       ]
     }

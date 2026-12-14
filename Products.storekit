@@ -103,14 +103,14 @@
         {
           "adHocOffers" : [],
           "codeOffers" : [],
-          "displayPrice" : "6.99",
+          "displayPrice" : "1.99",
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "B1C1E011",
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "60 edits every week, Standard or Max.",
+              "description" : "15 edits every week, Standard or Max.",
               "displayName" : "PixiePocket Plus",
               "locale" : "en_US"
             }

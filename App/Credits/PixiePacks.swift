@@ -46,8 +46,8 @@ nonisolated enum PixiePacks {
     /// PixiePocket Plus: a weekly subscription whose edits mako grants from the ledger's `plus` entitlement.
     static let plusProductID = "com.guitaripod.pixie.plus.weekly"
     static let plusEntitlement = "plus"
-    static let plusWeeklyEdits = 60
-    static let plusListPrice = "$6.99"
+    static let plusWeeklyEdits = 15
+    static let plusListPrice = "$1.99"
 
     /// The store sells the packs and Plus; Plus is the only product that grants an entitlement.
     static func storeConfiguration(directory: URL? = nil) -> MidgarStoreConfiguration {
