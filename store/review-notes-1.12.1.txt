@@ -14,6 +14,6 @@ How to test (iPhone or iPad):
 
 Pixie Week: the first successful edit starts it; 1 Standard edit a day is free for 7 days, decided by our server. After the free edit of the day, the next edit opens the store.
 
-Prices (US), unchanged: Plus is a weekly auto-renewing subscription at $6.99 a week, 60 edits a week, no free trial. Packs: 10 edits $2.99, 40 edits $9.99, 120 edits $24.99. An image costs 1 edit on Standard, 5 on Max; each poster scene is one Standard edit.
+Prices (US): Plus is a weekly auto-renewing subscription at $1.99 a week, 15 edits a week, no free trial. Packs: 10 edits $2.99, 40 edits $9.99, 120 edits $24.99. An image costs 1 edit on Standard, 5 on Max; each poster scene is one Standard edit.
 
 No account or sign-in is required; the app starts anonymously. Images are private to each user; there is no public gallery. Every request passes provider moderation.
