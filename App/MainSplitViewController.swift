@@ -43,8 +43,11 @@ class MainSplitViewController: UISplitViewController {
         displayModeButtonVisibility = .automatic
     }
     
+    /// UIKit can lay a split view out before `viewDidLoad` has installed its columns, so nothing
+    /// here touches a child until setup has assigned it.
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        guard chatViewController != nil else { return }
         alignColumnsToFold()
         alignTitleToContent()
         chatViewController.setShowsSidebarReveal(isSidebarHidden)
