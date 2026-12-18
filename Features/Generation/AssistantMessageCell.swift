@@ -95,12 +95,30 @@ private final class ResultActionButton: UIButton {
 /// the row share itself out by each title's own width when only the natural sizes fit, and fall back
 /// to icons alone, still spoken in full, when even those would be cut short.
 private final class ResultActionRow: UIStackView {
+    private var fittedWidth: CGFloat?
+
+    override var axis: NSLayoutConstraint.Axis {
+        didSet { fittedWidth = nil }
+    }
+
     override func layoutSubviews() {
         super.layoutSubviews()
         fitTitles()
     }
 
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        guard previousTraitCollection?.preferredContentSizeCategory != traitCollection.preferredContentSizeCategory else { return }
+        fittedWidth = nil
+        setNeedsLayout()
+    }
+
+    /// Decides titles or icons once per width: changing them invalidates this row's layout, so
+    /// deciding again on every pass could keep the main thread laying the row out.
     private func fitTitles() {
+        let width = axis == .horizontal ? bounds.width : 0
+        guard fittedWidth.map({ abs($0 - width) > 0.5 }) ?? true else { return }
+        fittedWidth = width
         let buttons = arrangedSubviews.compactMap { $0 as? ResultActionButton }
         guard axis == .horizontal, bounds.width > 0, !buttons.isEmpty else {
             setDistribution(.fillEqually)

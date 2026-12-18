@@ -299,8 +299,13 @@ class ChatTableView: UIView {
         return tableView.indexPathsForVisibleRows?.contains(IndexPath(row: lastRow, section: 0)) ?? false
     }
 
-    func setMessages(_ messages: [ChatMessage], animated: Bool = true) {
+    func setMessages(_ messages: [ChatMessage], animated requested: Bool = true) {
         let previous = dataSource.snapshot().itemIdentifiers
+        guard !isSameTranscript(previous, messages) else {
+            updateEmptyState(isEmpty: messages.isEmpty, animated: false)
+            return
+        }
+        let animated = requested && window != nil
         prepareReveal(of: messages.last, previous: previous, animated: animated)
         var snapshot = NSDiffableDataSourceSnapshot<Section, ChatMessage>()
         snapshot.appendSections([.messages])
@@ -312,6 +317,13 @@ class ChatTableView: UIView {
             self?.onResultWidthChange?()
         }
         updateEmptyState(isEmpty: messages.isEmpty, animated: animated)
+    }
+
+    /// Whether a published transcript is the one already shown, turn for turn. The view model
+    /// publishes on every write, including removals that removed nothing, and each apply lays
+    /// every visible row out again on the main thread.
+    private func isSameTranscript(_ shown: [ChatMessage], _ published: [ChatMessage]) -> Bool {
+        dataSource.snapshot().numberOfSections > 0 && shown.map(\.id) == published.map(\.id)
     }
 
     /// Only a result that arrives while the transcript is open gets the fade-in; opening a
