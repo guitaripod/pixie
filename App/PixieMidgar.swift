@@ -3,6 +3,7 @@ import MidgarCommerce
 import MidgarCore
 import MidgarCredits
 import MidgarPortal
+import MidgarUI
 
 /// The composition root of everything PixiePocket shares with the other Midgar apps: the Midgar ID, the gateway
 /// client built on it, the anonymous signals client, the purchase store, the credit wallet on it and the gateway
@@ -105,6 +106,7 @@ nonisolated final class PixieMidgar: Sendable {
             MidgarLog.info("Midgar services not started: test host or demo world", category: .account)
             return
         }
+        MidgarCrashReplyBanner.install()
         MidgarSignals.configure(configuration: MidgarHTTPConfiguration(appID: Self.appID))
         ModelFeatures.startTracking()
         let identity = identity
