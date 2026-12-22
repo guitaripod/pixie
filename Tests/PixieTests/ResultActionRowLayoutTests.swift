@@ -74,4 +74,37 @@ struct ResultActionRowLayoutTests {
             }
         }
     }
+
+    @Test func titlesShareTheRowEquallyWhileEachFitsItsShare() {
+        let fit = ResultActionRow.fit(titledWidths: [70, 80, 100], in: 300 + ResultActionRow.spacing * 2)
+        #expect(fit == ResultActionRow.Fit(widths: [100, 100, 100], showsTitles: true))
+    }
+
+    @Test func aLongTitleTakesTheRoomTheOthersLeave() {
+        let fit = ResultActionRow.fit(titledWidths: [60, 60, 130], in: 300 + ResultActionRow.spacing * 2)
+        #expect(fit.showsTitles)
+        #expect(zip(fit.widths, [60, 60, 130]).allSatisfy { $0 >= $1 })
+        #expect(abs(fit.widths.reduce(0, +) - 300) < 0.01)
+    }
+
+    @Test func iconsStandAloneWhenTheTitlesDoNotFitTogether() {
+        let fit = ResultActionRow.fit(titledWidths: [110, 100, 130], in: 300 + ResultActionRow.spacing * 2)
+        #expect(fit == ResultActionRow.Fit(widths: [100, 100, 100], showsTitles: false))
+    }
+
+    /// Placing the capsules may change their titles, but never asks for another pass over the row itself, which is
+    /// what kept 1.12.3 laying out German's row for good.
+    @Test func aPassOverTheRowNeverAsksForAnother() {
+        let row = ResultActionRow()
+        for title in ["Sichern", "Teilen", "Vergleichen"] {
+            row.add(ResultActionButton(title: title, symbol: "square.and.arrow.up", accessibilityLabel: title))
+        }
+        for width in stride(from: CGFloat(120), through: 700, by: 1) {
+            row.frame = CGRect(x: 0, y: 0, width: width, height: row.intrinsicContentSize.height)
+            row.layoutIfNeeded()
+            #expect(!row.layer.needsLayout())
+            #expect((row.buttons.last?.frame.maxX ?? 0) <= width + 0.01)
+            #expect(row.buttons.allSatisfy { $0.bounds.height >= 44 })
+        }
+    }
 }

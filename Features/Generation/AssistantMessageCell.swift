@@ -1,145 +1,5 @@
 import UIKit
 
-private final class ResultActionButton: UIButton {
-    private let action: ResultAction
-    private let symbol: String
-    private let caption: String
-    private var isSuccess = false {
-        didSet { setNeedsUpdateConfiguration() }
-    }
-    private var revertWork: DispatchWorkItem?
-    var showsTitle = true {
-        didSet {
-            guard oldValue != showsTitle else { return }
-            setNeedsUpdateConfiguration()
-        }
-    }
-
-    /// The width the icon, the gap and the full title need, which the row compares with the
-    /// share it can give this capsule.
-    var titledWidth: CGFloat {
-        Self.titledWidth(caption: caption, symbol: symbol)
-    }
-
-    static func titledWidth(caption: String, symbol: String) -> CGFloat {
-        let font = Theme.TextStyle.subhead.font
-        let title = (caption as NSString).size(withAttributes: [.font: font]).width.rounded(.up)
-        let icon = (UIImage(systemName: symbol, withConfiguration: symbolConfiguration)?.size.width ?? 0).rounded(.up)
-        return title + icon + imagePadding + horizontalInset * 2
-    }
-
-    private static let imagePadding: CGFloat = 5
-    private static let horizontalInset: CGFloat = 8
-    private static let symbolConfiguration = UIImage.SymbolConfiguration(textStyle: .subheadline, scale: .medium).applying(UIImage.SymbolConfiguration(weight: .semibold))
-
-    init(action: ResultAction, title: String, symbol: String, accessibilityLabel spoken: String) {
-        self.action = action
-        self.symbol = symbol
-        self.caption = title
-        super.init(frame: .zero)
-        translatesAutoresizingMaskIntoConstraints = false
-        accessibilityLabel = spoken
-        configurationUpdateHandler = { [weak self] _ in self?.refresh() }
-        heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
-        refresh()
-    }
-
-    @available(*, unavailable)
-    required init?(coder: NSCoder) { fatalError() }
-
-    override var isHighlighted: Bool {
-        didSet {
-            guard oldValue != isHighlighted, !Motion.isReduced else { return }
-            Motion.animate(0.15, options: [.allowUserInteraction, .beginFromCurrentState]) {
-                self.transform = self.isHighlighted ? CGAffineTransform(scaleX: 0.97, y: 0.97) : .identity
-            }
-        }
-    }
-
-    func showSuccess() {
-        revertWork?.cancel()
-        isSuccess = true
-        let work = DispatchWorkItem { [weak self] in self?.isSuccess = false }
-        revertWork = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: work)
-    }
-
-    func reset() {
-        revertWork?.cancel()
-        isSuccess = false
-    }
-
-    private func refresh() {
-        var config = UIButton.Configuration.plain()
-        config.cornerStyle = .capsule
-        config.imagePadding = Self.imagePadding
-        config.imagePlacement = .leading
-        config.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: Self.horizontalInset, bottom: 10, trailing: Self.horizontalInset)
-        config.title = showsTitle ? caption : nil
-        config.image = UIImage(systemName: isSuccess ? "checkmark" : symbol, withConfiguration: Self.symbolConfiguration)
-        config.titleLineBreakMode = .byTruncatingTail
-        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
-            var outgoing = incoming
-            outgoing.font = Theme.TextStyle.subhead.font
-            return outgoing
-        }
-        config.baseForegroundColor = isSuccess ? Theme.Color.success : Theme.Color.ink
-        config.background.backgroundColor = isSuccess ? Theme.Color.success.withAlphaComponent(0.16) : Theme.Color.surface
-        config.background.strokeColor = isSuccess ? Theme.Color.success.withAlphaComponent(0.4) : Theme.Color.line
-        config.background.strokeWidth = 1
-        configuration = config
-    }
-}
-
-/// Three capsules that keep their titles while every title fits in its share of the row, then let
-/// the row share itself out by each title's own width when only the natural sizes fit, and fall back
-/// to icons alone, still spoken in full, when even those would be cut short.
-private final class ResultActionRow: UIStackView {
-    private var fittedWidth: CGFloat?
-
-    override var axis: NSLayoutConstraint.Axis {
-        didSet { fittedWidth = nil }
-    }
-
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        fitTitles()
-    }
-
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        guard previousTraitCollection?.preferredContentSizeCategory != traitCollection.preferredContentSizeCategory else { return }
-        fittedWidth = nil
-        setNeedsLayout()
-    }
-
-    /// Decides titles or icons once per width: changing them invalidates this row's layout, so
-    /// deciding again on every pass could keep the main thread laying the row out.
-    private func fitTitles() {
-        let width = axis == .horizontal ? bounds.width : 0
-        guard fittedWidth.map({ abs($0 - width) > 0.5 }) ?? true else { return }
-        fittedWidth = width
-        let buttons = arrangedSubviews.compactMap { $0 as? ResultActionButton }
-        guard axis == .horizontal, bounds.width > 0, !buttons.isEmpty else {
-            setDistribution(.fillEqually)
-            buttons.forEach { $0.showsTitle = true }
-            return
-        }
-        let spacingTotal = spacing * CGFloat(buttons.count - 1)
-        let equalShare = (bounds.width - spacingTotal) / CGFloat(buttons.count)
-        let equalFits = buttons.allSatisfy { $0.titledWidth <= equalShare }
-        let naturalTotal = buttons.reduce(0) { $0 + $1.titledWidth } + spacingTotal
-        let naturalFits = naturalTotal <= bounds.width + 0.5
-        setDistribution(equalFits || !naturalFits ? .fillEqually : .fillProportionally)
-        buttons.forEach { $0.showsTitle = equalFits || naturalFits }
-    }
-
-    private func setDistribution(_ wanted: Distribution) {
-        guard distribution != wanted else { return }
-        distribution = wanted
-    }
-}
-
 class AssistantMessageCell: ChatColumnCell {
     static let identifier = "AssistantMessageCell"
     weak var delegate: AssistantMessageCellDelegate?
@@ -429,9 +289,6 @@ class AssistantMessageCell: ChatColumnCell {
 
     private func makeActionRow(canCompare: Bool) -> ResultActionRow {
         let row = ResultActionRow()
-        row.axis = .horizontal
-        row.spacing = Theme.Space.sm
-        row.distribution = .fillEqually
         let save = String(localized: "Save")
         let share = String(localized: "Share")
         addActionButton(to: row, action: .save, title: save, accessibilityLabel: save, symbol: "square.and.arrow.down")
@@ -442,15 +299,15 @@ class AssistantMessageCell: ChatColumnCell {
         return row
     }
 
-    private func addActionButton(to row: UIStackView, action: ResultAction, title: String, accessibilityLabel: String, symbol: String) {
-        let button = ResultActionButton(action: action, title: title, symbol: symbol, accessibilityLabel: accessibilityLabel)
+    private func addActionButton(to row: ResultActionRow, action: ResultAction, title: String, accessibilityLabel: String, symbol: String) {
+        let button = ResultActionButton(title: title, symbol: symbol, accessibilityLabel: accessibilityLabel)
         button.addAction(UIAction { [weak self, weak button] _ in
             guard let self, let button else { return }
             HapticManager.shared.impact(.click)
             self.delegate?.assistantMessageCell(self, didRequest: action, imageIndex: nil, from: button)
         }, for: .touchUpInside)
         actionButtons[action] = button
-        row.addArrangedSubview(button)
+        row.add(button)
     }
 
     @objc private func imageTapped(_ gesture: UITapGestureRecognizer) {
