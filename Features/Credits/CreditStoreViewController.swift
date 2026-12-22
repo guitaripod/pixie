@@ -8,6 +8,7 @@ final class CreditStoreViewController: UIViewController {
     private let viewModel = CreditsViewModel()
     private let shortfall: Int?
     private let poster: PosterOffer?
+    private let placement: MidgarSignal.Placement
     private var tierProofPack: TierProofView.Pack?
     private lazy var tierProofTeaser: TierProofTeaser = {
         let teaser = TierProofTeaser()
@@ -57,23 +58,30 @@ final class CreditStoreViewController: UIViewController {
     private var hasNotedShown = false
     private var modelRegionObserver: ModelFeatureObservation?
 
-    init(shortfall: Int? = nil, poster: PosterOffer? = nil) {
+    init(shortfall: Int? = nil, poster: PosterOffer? = nil, placement: MidgarSignal.Placement = .entry) {
         self.shortfall = shortfall
         self.poster = poster
+        self.placement = shortfall == nil ? placement : .limit
         super.init(nibName: nil, bundle: nil)
     }
 
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError() }
 
-    /// Opens the store; `shortfall` is how many edits the request in hand is short of, and `poster` the Movie Poster
-    /// it would finish.
-    static func present(from presenter: UIViewController, shortfall: Int? = nil, poster: PosterOffer? = nil) {
+    /// Opens the store; `shortfall` is how many edits the request in hand is short of, `poster` the Movie Poster it
+    /// would finish, and `placement` what brought the person here when nothing falls short: a button they pressed,
+    /// unless the caller says otherwise.
+    static func present(
+        from presenter: UIViewController,
+        shortfall: Int? = nil,
+        poster: PosterOffer? = nil,
+        placement: MidgarSignal.Placement = .entry
+    ) {
         guard ModelFeatures.isAvailable else {
             presentUnavailable(from: presenter)
             return
         }
-        let store = CreditStoreViewController(shortfall: shortfall, poster: poster)
+        let store = CreditStoreViewController(shortfall: shortfall, poster: poster, placement: placement)
         let navigation = UINavigationController(rootViewController: store)
         navigation.modalPresentationStyle = ModalPresentation.style(for: presenter)
         if let sheet = navigation.sheetPresentationController {
@@ -322,11 +330,11 @@ final class CreditStoreViewController: UIViewController {
         #endif
     }
 
-    /// Reports the store once per presentation as a `limit` when a request ran short of credits, otherwise as a `feature`.
+    /// Counts the store as shown once per presentation, with what brought the person here.
     private func noteShownOnce() {
         guard !hasNotedShown else { return }
         hasNotedShown = true
-        MidgarPaywallMoments.noteShown(placement: shortfall == nil ? .feature : .limit)
+        MidgarPaywallMoments.noteShown(placement: placement)
         if poster != nil {
             MidgarSignals.noteScreen("poster_unlock", feature: true)
         }

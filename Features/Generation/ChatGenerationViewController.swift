@@ -820,7 +820,7 @@ class ChatGenerationViewController: UIViewController {
     private func presentErrorAlert(_ error: GenerationError) {
         if case .insufficientCredits = error {
             Task { await creditsViewModel.loadBalance() }
-            CreditStoreViewController.present(from: self, shortfall: nil)
+            CreditStoreViewController.present(from: self, placement: .limit)
             return
         }
         let alert = UIAlertController(

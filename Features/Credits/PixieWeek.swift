@@ -80,7 +80,7 @@ final class PixieWeek {
             )
             alert.addAction(UIAlertAction(title: String(localized: "See options"), style: .default) { [weak presenter] _ in
                 guard let presenter else { return }
-                CreditStoreViewController.present(from: presenter)
+                CreditStoreViewController.present(from: presenter, placement: .moment)
             })
             alert.addAction(UIAlertAction(title: String(localized: "Not now"), style: .cancel))
             presenter.present(alert, animated: true)
