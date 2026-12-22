@@ -1,4 +1,5 @@
 import AuthenticationServices
+import MidgarBoardUI
 import MidgarCore
 import MidgarPortal
 import MidgarUI
@@ -37,6 +38,7 @@ class SettingsViewController: UIViewController {
     private var photoIdeasRow: UIView?
     private var defaultsSection: UIView?
     private var modelRegionObserver: ModelFeatureObservation?
+    private var bugBoardRow: ListRowView?
     private var cacheRow: SettingsRowView?
     private var connectionRow: SettingsRowView?
     private var deleteRow: SettingsRowView?
@@ -121,6 +123,11 @@ class SettingsViewController: UIViewController {
             name: ConfigurationManager.configurationDidChangeNotification,
             object: nil
         )
+        NotificationCenter.default.addObserver(self, selector: #selector(bugBoardDidChange), name: MidgarBugBoard.didChange, object: nil)
+    }
+
+    @objc private func bugBoardDidChange() {
+        bugBoardRow?.update(value: MidgarBugBoard.detail ?? "")
     }
 
     @objc private func configurationDidChange() {
@@ -385,13 +392,21 @@ class SettingsViewController: UIViewController {
         let help = ListRowView(title: String(localized: "Help"), subtitle: String(localized: "Learn how to use Pixie"), symbol: "questionmark.circle.fill", showsChevron: true)
         help.onTap = { [weak self] in self?.presentHelpDocumentation() }
 
+        let board = ListRowView(title: MidgarBugBoard.title, value: MidgarBugBoard.detail, symbol: "ladybug.fill", showsChevron: true)
+        board.onTap = { [weak self] in
+            guard let self else { return }
+            MidgarBugBoard.open(from: self)
+        }
+        board.accessibilityIdentifier = "settings.bugBoard"
+        bugBoardRow = board
+
         let contact = ListRowView(title: String(localized: "Contact"), subtitle: MidgarSupport.address, symbol: "envelope.fill", showsChevron: true)
         contact.onTap = { [weak self] in self?.openSupport() }
 
         let about = ListRowView(title: String(localized: "About"), value: MidgarVersionInfo().display, symbol: "info.circle.fill", showsChevron: true)
         about.onTap = { [weak self] in self?.presentAbout() }
 
-        return SettingsLayout.section(title: String(localized: "Support"), content: [SettingsLayout.card(rows: [help, contact, about])])
+        return SettingsLayout.section(title: String(localized: "Support"), content: [SettingsLayout.card(rows: [help, board, contact, about])])
     }
 
     private func makeAdminSection() -> UIView {

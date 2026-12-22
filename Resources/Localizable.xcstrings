@@ -8535,100 +8535,6 @@
         }
       }
     },
-    "Email %@ and we'll help you out." : {
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skriv en e-mail til %@, så hjælper vi dig."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schreib uns an %@, und wir helfen dir."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escríbenos a %@ y te ayudaremos."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lähetä sähköpostia osoitteeseen %@, niin autamme sinua."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Écrivez-nous à %@ et nous vous aiderons."
-          }
-        },
-        "is" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sendu okkur póst á %@ og við hjálpum þér."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scrivici a %@ e ti aiuteremo."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ までメールをお送りください。お手伝いします。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@(으)로 이메일을 보내 주시면 도와드리겠습니다."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send e-post til %@, så hjelper vi deg."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Napisz do nas na %@, a pomożemy."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escreva para %@ e vamos te ajudar."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skicka e-post till %@ så hjälper vi dig."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "发送邮件至 %@，我们会帮您解决。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "寫信到 %@，我們會協助你解決。"
-          }
-        }
-      }
-    },
     "Face found" : {
       "localizations" : {
         "da" : {
@@ -63591,6 +63497,100 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打開「設定」"
+          }
+        }
+      }
+    },
+    "Open Settings and tap %@. I read everything and answer there when I can. Or write to %@." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn Indstillinger, og tryk på %1$@. Jeg læser alt og svarer der, når jeg kan. Eller skriv til %2$@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne die Einstellungen und tippe auf „%1$@“. Ich lese alles und antworte dort, wenn ich kann. Oder schreib an %2$@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre Ajustes y toca «%1$@». Leo todo y respondo ahí cuando puedo. O escribe a %2$@."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa Asetukset ja napauta %1$@. Luen kaiken ja vastaan siellä, kun pystyn. Voit myös kirjoittaa osoitteeseen %2$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez Réglages et touchez « %1$@ ». Je lis tout et j’y réponds quand je peux. Ou écrivez à %2$@."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnaðu Stillingar og ýttu á %1$@. Ég les allt og svara þar þegar ég get. Eða skrifaðu á %2$@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Impostazioni e tocca «%1$@». Leggo tutto e rispondo lì quando posso. Oppure scrivi a %2$@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「設定」を開いて「%1$@」をタップしてください。すべて読んで、できる限りそこで返信します。%2$@ へのメールでも大丈夫です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정을 열고 ‘%1$@’ 항목을 탭하세요. 모두 읽고, 가능한 한 거기서 답해 드립니다. %2$@(으)로 메일을 보내셔도 됩니다."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne Innstillinger og trykk på %1$@. Jeg leser alt og svarer der når jeg kan. Eller skriv til %2$@."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz Ustawienia i stuknij „%1$@”. Czytam wszystko i odpowiadam tam, kiedy mogę. Możesz też napisać na %2$@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra Ajustes e toque em “%1$@”. Eu leio tudo e respondo por lá quando posso. Ou escreva para %2$@."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna Inställningar och tryck på %1$@. Jag läser allt och svarar där när jag kan. Eller skriv till %2$@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开“设置”，轻点“%1$@”。每一条我都会看，能回复的都会在那里回复。也可以写信到 %2$@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打開「設定」，點一下「%1$@」。每一則我都會看，能回覆的都會在那裡回覆。也可以寫信到 %2$@。"
           }
         }
       }

@@ -25,6 +25,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         clearSharedURLCache()
 
+        MidgarTheme.install(.pixie)
         PixieMidgar.shared.start()
         CreditStoreStage.prepare()
         ReviewPrompt.start()

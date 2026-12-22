@@ -1,3 +1,4 @@
+import MidgarBoardUI
 import MidgarCore
 import UIKit
 
@@ -115,7 +116,7 @@ class HelpViewController: UIViewController {
             (String(localized: "How do I delete my account?"),
              String(localized: "Open Settings and tap Delete Account at the bottom. Your edits, including any you bought, and every image you've made are permanently deleted from our servers. Deleting the account does not cancel Plus: cancel it in the App Store first. This can't be undone.")),
             (String(localized: "How do I report issues?"),
-             String(localized: "Email \(MidgarSupport.address) and we'll help you out.")),
+             String(localized: "Open Settings and tap \(MidgarBugBoard.title). I read everything and answer there when I can. Or write to \(MidgarSupport.address).")),
         ]
         var views: [UIView] = []
         for (index, entry) in faqs.enumerated() {
@@ -143,9 +144,14 @@ class HelpViewController: UIViewController {
     }
 
     private func contactCard() -> UIView {
+        let board = ListRowView(title: MidgarBugBoard.title, symbol: "ladybug.fill", showsChevron: true)
+        board.onTap = { [weak self] in
+            guard let self else { return }
+            MidgarBugBoard.open(from: self)
+        }
         let contact = ListRowView(title: String(localized: "Contact"), subtitle: MidgarSupport.address, symbol: "envelope.fill", showsChevron: true)
         contact.onTap = { [weak self] in self?.openSupport() }
-        return SettingsLayout.card(rows: [contact])
+        return SettingsLayout.card(rows: [board, contact])
     }
 
     private func makeAccordion(title: String, symbol: String?, expanded: Bool, points: [Point]) -> HelpAccordionView {

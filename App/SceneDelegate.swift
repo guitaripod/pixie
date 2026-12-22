@@ -1,10 +1,12 @@
 import UIKit
+import MidgarBoardUI
 import MidgarCore
 import MidgarUI
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
+    private var launchOptions: UIScene.ConnectionOptions?
 
     func scene(
         _ scene: UIScene, willConnectTo session: UISceneSession,
@@ -31,6 +33,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         splashViewController.view = splashView
         window?.rootViewController = splashViewController
         
+        launchOptions = connectionOptions
         Task {
             await checkAuthenticationState()
         }
@@ -43,6 +46,19 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         guard let url = URLContexts.first?.url else { return }
         handleUniversalLink(url)
+    }
+
+    /// The one quick action on the app's Home Screen icon opens the bug board.
+    func windowScene(
+        _ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void
+    ) {
+        completionHandler(MidgarBugBoard.handle(shortcutItem))
+    }
+
+    /// Opens the bug board for a launch by its quick action, once the splash made way for a screen that stays.
+    private func openBugBoardIfAsked() {
+        launchOptions.map { _ = MidgarBugBoard.handle($0) }
+        launchOptions = nil
     }
 
     /// Dissolves the old picture out over the new layout when the scene moves between the Duo's
@@ -215,6 +231,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 self.window?.rootViewController = viewController
             }
         }
+        openBugBoardIfAsked()
     }
 
     func showMainInterface() {
@@ -239,6 +256,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             }
         }
         print("DEBUG: Main interface shown")
+        openBugBoardIfAsked()
     }
     
     private func applyTheme() {

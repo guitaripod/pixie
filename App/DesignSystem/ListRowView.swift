@@ -116,7 +116,7 @@ final class ListRowView: UIControl {
         }
         if let value {
             valueLabel.text = value
-            valueLabel.isHidden = false
+            valueLabel.isHidden = value.isEmpty
         }
         accessibilityLabel = [titleLabel.text, subtitleLabel.isHidden ? nil : subtitleLabel.text].compactMap { $0 }.joined(separator: ", ")
         accessibilityValue = valueLabel.isHidden ? nil : valueLabel.text
