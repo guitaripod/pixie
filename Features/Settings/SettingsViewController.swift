@@ -38,7 +38,6 @@ class SettingsViewController: UIViewController {
     private var photoIdeasRow: UIView?
     private var defaultsSection: UIView?
     private var modelRegionObserver: ModelFeatureObservation?
-    private var bugBoardRow: ListRowView?
     private var cacheRow: SettingsRowView?
     private var connectionRow: SettingsRowView?
     private var deleteRow: SettingsRowView?
@@ -123,11 +122,6 @@ class SettingsViewController: UIViewController {
             name: ConfigurationManager.configurationDidChangeNotification,
             object: nil
         )
-        NotificationCenter.default.addObserver(self, selector: #selector(bugBoardDidChange), name: MidgarBugBoard.didChange, object: nil)
-    }
-
-    @objc private func bugBoardDidChange() {
-        bugBoardRow?.update(value: MidgarBugBoard.detail ?? "")
     }
 
     @objc private func configurationDidChange() {
@@ -188,7 +182,7 @@ class SettingsViewController: UIViewController {
         appearanceIsStacked = false
         modelsArePaired = false
 
-        column.stack.addArrangedSubview(makeMidgarEntry())
+        column.stack.addArrangedSubview(makeCards())
         column.stack.addArrangedSubview(makeAccountSection())
         column.stack.addArrangedSubview(makeAppearanceSection())
         let defaults = makeDefaultsSection()
@@ -224,10 +218,14 @@ class SettingsViewController: UIViewController {
         stack.pinEdges(to: card.contentView, insets: UIEdgeInsets(top: padding, left: padding, bottom: padding, right: padding))
     }
 
-    private func makeMidgarEntry() -> UIView {
+    /// The Midgar portal's card and, right under it, the bug board's.
+    private func makeCards() -> UIView {
         let entry = MidgarEntryView(config: PixieMidgar.shared.portalConfig)
         entry.heightAnchor.constraint(equalToConstant: MidgarEntryView.preferredHeight).isActive = true
-        return entry
+        let cards = UIStackView(arrangedSubviews: [entry, MidgarBugBoardEntryView()])
+        cards.axis = .vertical
+        cards.spacing = Theme.Space.md
+        return cards
     }
 
     private func makeAccountSection() -> UIView {
@@ -392,21 +390,10 @@ class SettingsViewController: UIViewController {
         let help = ListRowView(title: String(localized: "Help"), subtitle: String(localized: "Learn how to use Pixie"), symbol: "questionmark.circle.fill", showsChevron: true)
         help.onTap = { [weak self] in self?.presentHelpDocumentation() }
 
-        let board = ListRowView(title: MidgarBugBoard.title, value: MidgarBugBoard.detail, symbol: "ladybug.fill", showsChevron: true)
-        board.onTap = { [weak self] in
-            guard let self else { return }
-            MidgarBugBoard.open(from: self)
-        }
-        board.accessibilityIdentifier = "settings.bugBoard"
-        bugBoardRow = board
-
-        let contact = ListRowView(title: String(localized: "Contact"), subtitle: MidgarSupport.address, symbol: "envelope.fill", showsChevron: true)
-        contact.onTap = { [weak self] in self?.openSupport() }
-
         let about = ListRowView(title: String(localized: "About"), value: MidgarVersionInfo().display, symbol: "info.circle.fill", showsChevron: true)
         about.onTap = { [weak self] in self?.presentAbout() }
 
-        return SettingsLayout.section(title: String(localized: "Support"), content: [SettingsLayout.card(rows: [help, board, contact, about])])
+        return SettingsLayout.section(title: String(localized: "Support"), content: [SettingsLayout.card(rows: [help, about])])
     }
 
     private func makeAdminSection() -> UIView {
@@ -686,17 +673,6 @@ class SettingsViewController: UIViewController {
 
     private func presentAbout() {
         navigationController?.pushViewController(AboutSettings.makeViewController(), animated: true)
-    }
-
-    /// Starts an email to support, or copies the address where no mail app can take it.
-    private func openSupport() {
-        guard let url = URL(string: "mailto:\(MidgarSupport.address)?subject=PixiePocket") else { return }
-        UIApplication.shared.open(url) { opened in
-            guard !opened else { return }
-            UIPasteboard.general.string = MidgarSupport.address
-            HapticManager.shared.notification(.success)
-            Announce.say(String(localized: "Copied!"))
-        }
     }
 
     @objc private func clearCacheTapped() {

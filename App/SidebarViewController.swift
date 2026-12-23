@@ -1,3 +1,4 @@
+import MidgarBoardUI
 import UIKit
 
 nonisolated enum SidebarSection: Int, CaseIterable {
@@ -218,11 +219,24 @@ class SidebarViewController: UIViewController {
         }
 
         collectionView = UICollectionView(frame: view.bounds, collectionViewLayout: layout)
-        collectionView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        collectionView.translatesAutoresizingMaskIntoConstraints = false
         collectionView.backgroundColor = Theme.Color.canvas
         collectionView.delegate = self
-
+        view.backgroundColor = Theme.Color.canvas
         view.addSubview(collectionView)
+
+        let foot = MidgarBugBoard.sidebarFoot()
+        foot.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(foot)
+        NSLayoutConstraint.activate([
+            collectionView.topAnchor.constraint(equalTo: view.topAnchor),
+            collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            collectionView.bottomAnchor.constraint(equalTo: foot.topAnchor),
+            foot.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            foot.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            foot.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+        ])
     }
 
     private static func sectionLayout(_ section: Int, _ environment: NSCollectionLayoutEnvironment) -> NSCollectionLayoutSection {

@@ -1,5 +1,4 @@
 import MidgarBoardUI
-import MidgarCore
 import UIKit
 
 class HelpViewController: UIViewController {
@@ -94,7 +93,7 @@ class HelpViewController: UIViewController {
         column.stack.addArrangedSubview(topics)
 
         column.stack.addArrangedSubview(SettingsLayout.section(title: String(localized: "FAQ"), content: [faqCard()]))
-        column.stack.addArrangedSubview(contactCard())
+        column.stack.addArrangedSubview(MidgarBugBoardEntryView())
     }
 
     private func topicCard(title: String, symbol: String, expanded: Bool, points: [Point]) -> UIView {
@@ -116,7 +115,7 @@ class HelpViewController: UIViewController {
             (String(localized: "How do I delete my account?"),
              String(localized: "Open Settings and tap Delete Account at the bottom. Your edits, including any you bought, and every image you've made are permanently deleted from our servers. Deleting the account does not cancel Plus: cancel it in the App Store first. This can't be undone.")),
             (String(localized: "How do I report issues?"),
-             String(localized: "Open Settings and tap \(MidgarBugBoard.title). I read everything and answer there when I can. Or write to \(MidgarSupport.address).")),
+             String(localized: "Open Settings and tap \(MidgarBugBoard.callToAction). I read everything and answer there when I can.")),
         ]
         var views: [UIView] = []
         for (index, entry) in faqs.enumerated() {
@@ -133,25 +132,14 @@ class HelpViewController: UIViewController {
 
     /// The foot of the bar: the other rooms and the one press a help page owes a stuck person.
     private func barItems() -> [UIBarButtonItem] {
-        let contact = PixieBarItems.action(String(localized: "Contact"), "envelope.fill") { [weak self] in
-            self?.openSupport()
+        let board = PixieBarItems.action(MidgarBugBoard.title, MidgarBugBoard.symbolName) { [weak self] in
+            MidgarBugBoard.open(from: self)
         }
-        VerticalBar.rank(contact, .keep)
+        VerticalBar.rank(board, .keep)
         return PixieBarItems.rooms(without: .settings) { [weak self] section in
             guard let self, let split = self.splitViewController as? MainSplitViewController else { return }
             split.navigateToSection(section)
-        } + [contact]
-    }
-
-    private func contactCard() -> UIView {
-        let board = ListRowView(title: MidgarBugBoard.title, symbol: "ladybug.fill", showsChevron: true)
-        board.onTap = { [weak self] in
-            guard let self else { return }
-            MidgarBugBoard.open(from: self)
-        }
-        let contact = ListRowView(title: String(localized: "Contact"), subtitle: MidgarSupport.address, symbol: "envelope.fill", showsChevron: true)
-        contact.onTap = { [weak self] in self?.openSupport() }
-        return SettingsLayout.card(rows: [board, contact])
+        } + [board]
     }
 
     private func makeAccordion(title: String, symbol: String?, expanded: Bool, points: [Point]) -> HelpAccordionView {
@@ -215,17 +203,6 @@ class HelpViewController: UIViewController {
         row.alignment = .fill
         row.spacing = Theme.Space.md
         return row
-    }
-
-    /// Starts an email to support, or copies the address where no mail app can take it.
-    private func openSupport() {
-        guard let url = URL(string: "mailto:\(MidgarSupport.address)?subject=PixiePocket") else { return }
-        UIApplication.shared.open(url) { opened in
-            guard !opened else { return }
-            UIPasteboard.general.string = MidgarSupport.address
-            HapticManager.shared.notification(.success)
-            Announce.say(String(localized: "Copied!"))
-        }
     }
 }
 

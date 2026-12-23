@@ -108,7 +108,7 @@ nonisolated final class PixieMidgar: Sendable {
             return
         }
         MidgarCrashReplyBanner.install()
-        MidgarBugBoard.install(client: account) { [store] in await store?.purchaseSummary }
+        MidgarBugBoard.install(client: account, name: "PixiePocket") { [store] in await store?.purchaseSummary }
         MidgarSignals.configure(configuration: MidgarHTTPConfiguration(appID: Self.appID))
         ModelFeatures.startTracking()
         let identity = identity

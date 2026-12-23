@@ -35741,100 +35741,6 @@
         }
       }
     },
-    "Contact" : {
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kontakt"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kontakt"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contacto"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ota yhteyttä"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contact"
-          }
-        },
-        "is" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hafa samband"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contatti"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "お問い合わせ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "문의"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kontakt"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kontakt"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contato"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kontakt"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "联系"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "聯絡"
-          }
-        }
-      }
-    },
     "Content Moderation" : {
       "localizations" : {
         "da" : {
@@ -63501,96 +63407,96 @@
         }
       }
     },
-    "Open Settings and tap %@. I read everything and answer there when I can. Or write to %@." : {
+    "Open Settings and tap %@. I read everything and answer there when I can." : {
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn Indstillinger, og tryk på %1$@. Jeg læser alt og svarer der, når jeg kan. Eller skriv til %2$@."
+            "value" : "Åbn Indstillinger, og tryk på %@. Jeg læser alt og svarer der, når jeg kan."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne die Einstellungen und tippe auf „%1$@“. Ich lese alles und antworte dort, wenn ich kann. Oder schreib an %2$@."
+            "value" : "Öffne die Einstellungen und tippe auf „%@“. Ich lese alles und antworte dort, wenn ich kann."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Ajustes y toca «%1$@». Leo todo y respondo ahí cuando puedo. O escribe a %2$@."
+            "value" : "Abre Ajustes y toca «%@». Leo todo y respondo ahí cuando puedo."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa Asetukset ja napauta %1$@. Luen kaiken ja vastaan siellä, kun pystyn. Voit myös kirjoittaa osoitteeseen %2$@."
+            "value" : "Avaa Asetukset ja napauta %@. Luen kaiken ja vastaan siellä, kun pystyn."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Réglages et touchez « %1$@ ». Je lis tout et j’y réponds quand je peux. Ou écrivez à %2$@."
+            "value" : "Ouvrez Réglages et touchez « %@ ». Je lis tout et j’y réponds quand je peux."
           }
         },
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opnaðu Stillingar og ýttu á %1$@. Ég les allt og svara þar þegar ég get. Eða skrifaðu á %2$@."
+            "value" : "Opnaðu Stillingar og ýttu á %@. Ég les allt og svara þar þegar ég get."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri Impostazioni e tocca «%1$@». Leggo tutto e rispondo lì quando posso. Oppure scrivi a %2$@."
+            "value" : "Apri Impostazioni e tocca «%@». Leggo tutto e rispondo lì quando posso."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「設定」を開いて「%1$@」をタップしてください。すべて読んで、できる限りそこで返信します。%2$@ へのメールでも大丈夫です。"
+            "value" : "「設定」を開いて「%@」をタップしてください。すべて読んで、できる限りそこで返信します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "설정을 열고 ‘%1$@’ 항목을 탭하세요. 모두 읽고, 가능한 한 거기서 답해 드립니다. %2$@(으)로 메일을 보내셔도 됩니다."
+            "value" : "설정을 열고 ‘%@’ 항목을 탭하세요. 모두 읽고, 가능한 한 거기서 답해 드립니다."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne Innstillinger og trykk på %1$@. Jeg leser alt og svarer der når jeg kan. Eller skriv til %2$@."
+            "value" : "Åpne Innstillinger og trykk på %@. Jeg leser alt og svarer der når jeg kan."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz Ustawienia i stuknij „%1$@”. Czytam wszystko i odpowiadam tam, kiedy mogę. Możesz też napisać na %2$@."
+            "value" : "Otwórz Ustawienia i stuknij „%@”. Czytam wszystko i odpowiadam tam, kiedy mogę."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra Ajustes e toque em “%1$@”. Eu leio tudo e respondo por lá quando posso. Ou escreva para %2$@."
+            "value" : "Abra Ajustes e toque em “%@”. Eu leio tudo e respondo por lá quando posso."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna Inställningar och tryck på %1$@. Jag läser allt och svarar där när jag kan. Eller skriv till %2$@."
+            "value" : "Öppna Inställningar och tryck på %@. Jag läser allt och svarar där när jag kan."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开“设置”，轻点“%1$@”。每一条我都会看，能回复的都会在那里回复。也可以写信到 %2$@。"
+            "value" : "打开“设置”，轻点“%@”。每一条我都会看，能回复的都会在那里回复。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打開「設定」，點一下「%1$@」。每一則我都會看，能回覆的都會在那裡回覆。也可以寫信到 %2$@。"
+            "value" : "打開「設定」，點一下「%@」。每一則我都會看，能回覆的都會在那裡回覆。"
           }
         }
       }
