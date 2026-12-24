@@ -27,7 +27,7 @@ final class StarterChipView: UIVisualEffectView {
 
     init(prompt: StarterPrompt, accent: UIColor, action: @escaping () -> Void) {
         self.text = prompt.text
-        self.icon = UIImageView(image: UIImage(systemName: prompt.icon))
+        self.icon = UIImageView(image: UIImage(systemName: prompt.icon) ?? UIImage(systemName: "sparkles"))
         super.init(effect: nil)
         translatesAutoresizingMaskIntoConstraints = false
         layer.cornerRadius = 21
