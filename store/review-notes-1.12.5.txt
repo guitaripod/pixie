@@ -1,0 +1,14 @@
+WHAT'S NEW IN 1.12.5: the Background and Blur suggestions show their icons again. Products, prices and everything else are the same as in 1.12.4, which is live.
+
+REPORT A BUG: Report a Bug (the card with Write to Me at the top of Settings) replaces the support email. A person writes to me, the developer, can attach pictures and reads my answer there. Nothing is sent until they press send, and See What Goes Along lists every fact that is included. An AI helper (Anthropic's Claude) reads a report only after the person agrees to that on the page (Guideline 5.1.2(i)); they can take it back there. Conversations are private; nobody sees another person's words. The App Privacy label covers it (Customer Support, Photos or Videos, Other Diagnostic Data).
+
+How to test (iPhone or iPad):
+1. Finish the welcome pages and agree to send photos to the AI providers (Guideline 5.1.2(i)), as in earlier versions.
+2. On the main screen, tap the Movie Poster banner. Pick one photo, or two for a poster of two people, keep the suggested scenes and tap "Paint My Opening Scene". During the free week the first scene is painted free; the board then shows the other scenes locked with Finish My Poster, which opens the store.
+3. On the main screen, tap "Try a sample photo". The old photo is restored and colorized in about 15 seconds, with no error.
+
+Pixie Week: the first successful edit starts it; 1 Standard edit a day is free for 7 days, decided by our server. After the free edit of the day, the next edit opens the store.
+
+Prices (US): Plus is a weekly auto-renewing subscription at $1.99 a week, 15 edits a week, no free trial. Packs: 10 edits $2.99, 40 edits $9.99, 120 edits $24.99. An image costs 1 edit on Standard, 5 on Max; each poster scene is one Standard edit.
+
+No account or sign-in is required; the app starts anonymously. Images are private to each user; there is no public gallery. Every request passes provider moderation.
