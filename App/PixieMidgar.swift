@@ -18,6 +18,9 @@ nonisolated final class PixieMidgar: Sendable {
     /// the gateway and mako accept both spellings of the tenant.
     static let creditsAppID = "pixie"
 
+    /// The app's App Store id, for the card that opens its Write a Review page.
+    static let appStoreID = "6751730339"
+
     /// The bundle id the registry holds for the App Store record.
     static let bundleID = "com.guitaripod.Pixie"
 

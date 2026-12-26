@@ -218,11 +218,11 @@ class SettingsViewController: UIViewController {
         stack.pinEdges(to: card.contentView, insets: UIEdgeInsets(top: padding, left: padding, bottom: padding, right: padding))
     }
 
-    /// The Midgar portal's card and, right under it, the bug board's.
+    /// The Midgar portal's card and, right under it, the bug board's and the rating's side by side.
     private func makeCards() -> UIView {
         let entry = MidgarEntryView(config: PixieMidgar.shared.portalConfig)
         entry.heightAnchor.constraint(equalToConstant: MidgarEntryView.preferredHeight).isActive = true
-        let cards = UIStackView(arrangedSubviews: [entry, MidgarBugBoardEntryView()])
+        let cards = UIStackView(arrangedSubviews: [entry, MidgarFeedbackView(appStoreID: PixieMidgar.appStoreID)])
         cards.axis = .vertical
         cards.spacing = Theme.Space.md
         return cards
