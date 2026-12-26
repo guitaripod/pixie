@@ -225,14 +225,13 @@ class SidebarViewController: UIViewController {
         view.backgroundColor = Theme.Color.canvas
         view.addSubview(collectionView)
 
-        let foot = MidgarBugBoard.sidebarFoot()
+        let foot = MidgarBugBoard.sidebarFoot(over: collectionView)
         foot.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(foot)
         NSLayoutConstraint.activate([
             collectionView.topAnchor.constraint(equalTo: view.topAnchor),
             collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            collectionView.bottomAnchor.constraint(equalTo: foot.topAnchor),
             foot.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
             foot.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             foot.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
